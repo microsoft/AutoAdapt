@@ -1,0 +1,43 @@
+general:
+  project_path: /path/to/your/project_directory
+  task_description: "Question Answering"
+  output_path: "${general.project_path}/outputs"
+  logs_path: "${general.output_path}/logs" 
+  debug: true
+
+
+rag_data:
+  documents_path: "./data/rag_pw_context.csv"      # CSV containing the raw knowledge
+  documents_column: "text"                    # Column with the text to ingest
+  test_dataset: "./data/pw_test.jsonl"
+  test_input_column: "question"             # Column with the prompts
+  collection_name: "rag_pw_collection"
+  chroma_db_path: "./chroma_db"
+
+rag_params:
+  retriever_top_k: 1
+  embedding_model: "text-embedding-3-large"
+  base_model_path: "Qwen/Qwen2.5-Math-1.5B-Instruct"  # Path to the base model for RAG
+  # prompt_template: |
+  #   You are a helpful assistant, designed to answer pre-engineering math questions. Please reason step by step, and put your final answer within \\boxed. You may refer to the following sample questions and answers.
+  #   Context:
+  #   {context}
+  #   Question: {question}
+  #   Answer:
+
+llm:
+  api_type: "azure"
+  managed_identity: "insert-your-managed-identity-guid-here"
+
+  # LLM API for GPT-4 or the other models
+  llm_api_base: "insert-your-llm-api-base-url-here"
+  llm_api_version: "insert-your-llm-api-version-here"
+
+  # gpt-4/gpt-4; gpt-4-32k/gpt-4-32k; gpt-4o/gpt-4o; gpt-4o-mini/gpt-4o-mini; gpt-35-turbo/gpt-35-turbo
+  # Note that using a smaller model may result in some instruction-following issues.
+  deployment_name: "insert-your-deployment-name-here"
+  model: "insert-your-model-name-here"
+
+  # Text embedding API
+  embedding_api_base: "insert-your-llm-api-base-url-here"
+  embedding_api_version: "insert-your-llm-api-version-here"

@@ -1,0 +1,38 @@
+# ------------------------------------------------------------------------------
+# Code Mapping Configuration
+#
+# Maps strategy IDs to their corresponding implementation files.
+# 
+# Structure:
+#   - id: A comma-separated key with a required primary method and optional tags.
+#         Tags can be in any order. Only the primary method (first token) is required.
+#   - code_file: The Python file implementing the strategy.
+#
+# During resolution:
+#   1. Keys are normalized by sorting all tokens after the primary method.
+#   2. The system searches for the most specific match first.
+#   3. If not found, it falls back to simpler generalizations of the same primary method.
+# ------------------------------------------------------------------------------
+
+code_mapping:
+
+  # Base setup with SFT
+  - id: sft
+    code_base: sft
+
+  # SFT + LoRA 
+  - id: sft,lora
+    code_base: sft
+
+  # SFT + Prefix Tuning 
+  - id: sft,prefix_tuning
+    code_base: sft
+  
+  - id: rag
+    code_base: rag
+
+  - id: dpo
+    code_base: dpo
+# ------------------------------------------------------------------------------
+# You can add new mappings by appending entries under code_mapping.
+# ------------------------------------------------------------------------------

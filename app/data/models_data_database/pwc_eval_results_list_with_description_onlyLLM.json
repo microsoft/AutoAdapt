@@ -1,0 +1,1528 @@
+[
+    {
+        "id": "math-word-problem-solving-on-math23k",
+        "task": "math-word-problem-solving",
+        "dataset": "math23k",
+        "description": "\nMath23K is a dataset created for math word problem solving, contains 23, 162 Chinese problems crawled from the Internet. Refer to our paper for more details:\nThe dataset is originally introduced in the paper Deep Neural Solver for Math Word Problems.  The original files are originally split into train/test split, while other research efforts (https://github.com/2003pro/Graph2Tree) perform the train/dev/test split.\n",
+        "mirror_url": null,
+        "url": "https://ai.tencent.com/ailab/nlp/dialogue/#datasets",
+        "results": [
+            {
+                "id": "e39b765a-0ca2-4f79-a33b-32f365a08f3e",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (5-fold)": "94.3"
+                },
+                "methodology": "GPT-4 (Teaching-Inspired)",
+                "uses_additional_data": false,
+                "paper": "teaching-inspired-integrated-prompting",
+                "best_metric": null,
+                "evaluated_on": "2024-10-10",
+                "evaluation": "math-word-problem-solving-on-math23k"
+            },
+            {
+                "id": "8e50cace-d34c-44e9-a864-6f804ff79b0e",
+                "best_rank": 1,
+                "metrics": {
+                    "Accuracy (5-fold)": "83"
+                },
+                "methodology": "Roberta-DeductReasoner",
+                "uses_additional_data": false,
+                "paper": "learning-to-reason-deductively-math-word",
+                "best_metric": "Accuracy (5-fold)",
+                "evaluated_on": "2022-03-19",
+                "evaluation": "math-word-problem-solving-on-math23k"
+            },
+            {
+                "id": "cfe3f48a-d247-4377-a5dd-8155390ef6a3",
+                "best_rank": 1,
+                "metrics": {
+                    "Accuracy (5-fold)": "82.4",
+                    "Accuracy (training-test)": "84.7"
+                },
+                "methodology": "MWP-BERT",
+                "uses_additional_data": false,
+                "paper": "mwp-bert-a-strong-baseline-for-math-word",
+                "best_metric": "Accuracy (5-fold)",
+                "evaluated_on": "2021-07-28",
+                "evaluation": "math-word-problem-solving-on-math23k"
+            },
+            {
+                "id": "d1a004e1-4987-45d1-846f-188c5371376d",
+                "best_rank": 9,
+                "metrics": {
+                    "Accuracy (5-fold)": "76.6"
+                },
+                "methodology": "RoBERTaGen",
+                "uses_additional_data": false,
+                "paper": "mwptoolkit-an-open-source-framework-for-deep",
+                "best_metric": "Accuracy (5-fold)",
+                "evaluated_on": "2021-09-02",
+                "evaluation": "math-word-problem-solving-on-math23k"
+            },
+            {
+                "id": "85c0a423-956f-46d5-b320-9867a32010f4",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (training-test)": "86.5"
+                },
+                "methodology": "ATHENA (roberta-large)",
+                "uses_additional_data": false,
+                "paper": "athena-mathematical-reasoning-with-thought",
+                "best_metric": null,
+                "evaluated_on": "2023-11-02",
+                "evaluation": "math-word-problem-solving-on-math23k"
+            },
+            {
+                "id": "0b6d506f-ff33-450f-9b13-0c55a612b5d1",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (training-test)": "84.4"
+                },
+                "methodology": "ATHENA (roberta-base)",
+                "uses_additional_data": false,
+                "paper": "athena-mathematical-reasoning-with-thought",
+                "best_metric": null,
+                "evaluated_on": "2023-11-02",
+                "evaluation": "math-word-problem-solving-on-math23k"
+            }
+        ]
+    },
+    {
+        "id": "question-answering-on-mathematics-dataset",
+        "task": "question-answering",
+        "dataset": "mathematics",
+        "description": "\nThis dataset code generates mathematical question and answer pairs, from a range of question types at roughly school-level difficulty. This is designed to test the mathematical learning and algebraic reasoning skills of learning models.\n\n                            Source:  DeepMind\n\n",
+        "mirror_url": null,
+        "url": "https://github.com/deepmind/mathematics_dataset",
+        "results": []
+    },
+    {
+        "id": "math-word-problem-solving-on-mathqa",
+        "task": "math-word-problem-solving",
+        "dataset": "mathqa",
+        "description": "\nMathQA significantly enhances the AQuA dataset with fully-specified operational programs. \n\n                            Source:  MathQA: Towards Interpretable Math Word Problem Solving with Operation-Based Formalisms\n\n",
+        "mirror_url": null,
+        "url": "https://math-qa.github.io/math-QA/",
+        "results": [
+            {
+                "id": "ae5d1912-acb3-4f75-830e-914691a39c83",
+                "best_rank": 1,
+                "metrics": {
+                    "Answer Accuracy": "83.00"
+                },
+                "methodology": "ELASTIC (RoBERTa-large)",
+                "uses_additional_data": false,
+                "paper": "elastic-numerical-reasoning-with-adaptive",
+                "best_metric": "Answer Accuracy",
+                "evaluated_on": "2022-10-18",
+                "evaluation": "math-word-problem-solving-on-mathqa"
+            },
+            {
+                "id": "2ceab7f4-e17c-4efa-a674-dfc6e9538bc7",
+                "best_rank": 4,
+                "metrics": {
+                    "Answer Accuracy": "78.6"
+                },
+                "methodology": "Roberta-DeductReasoner",
+                "uses_additional_data": false,
+                "paper": "learning-to-reason-deductively-math-word",
+                "best_metric": "Answer Accuracy",
+                "evaluated_on": "2022-03-19",
+                "evaluation": "math-word-problem-solving-on-mathqa"
+            },
+            {
+                "id": "a564c2a7-e59c-4a33-a127-2c8ce24eb8a9",
+                "best_rank": 5,
+                "metrics": {
+                    "Answer Accuracy": "76.6"
+                },
+                "methodology": "MWP-BERT",
+                "uses_additional_data": false,
+                "paper": "mwp-bert-a-strong-baseline-for-math-word",
+                "best_metric": "Answer Accuracy",
+                "evaluated_on": "2021-07-28",
+                "evaluation": "math-word-problem-solving-on-mathqa"
+            }
+        ]
+    },
+    {
+        "id": "math-word-problem-solving-on-math",
+        "task": "math-word-problem-solving",
+        "dataset": "math",
+        "description": "\nMATH is a new dataset of 12,500 challenging competition mathematics problems. Each problem in MATH has a full step-by-step solution which can be used to teach models to generate answer derivations and explanations.\n\n                            Source:  Hendrycks et al.\n\n",
+        "mirror_url": null,
+        "url": "https://github.com/hendrycks/math/",
+        "results": [
+            {
+                "id": "1330cef8-df24-4f88-b599-f47989a697ee",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "89.7"
+                },
+                "methodology": "Gemini 2.0 Flash Experimental",
+                "uses_additional_data": false,
+                "paper": null,
+                "best_metric": null,
+                "evaluated_on": "2024-12-11",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "477a647c-56dc-4247-9599-04fbc57caacc",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "88.1",
+                    "Parameters (Billions)": "72"
+                },
+                "methodology": "Qwen2.5-Math-72B-Instruct(TIR,Greedy)",
+                "uses_additional_data": true,
+                "paper": "qwen2-5-math-technical-report-toward",
+                "best_metric": null,
+                "evaluated_on": "2024-09-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "a87f172d-526e-44f3-9a61-a65cc2ddcaab",
+                "best_rank": 3,
+                "metrics": {
+                    "Accuracy": "87.920"
+                },
+                "methodology": "GPT-4 Turbo (MACM, w/code, voting)",
+                "uses_additional_data": false,
+                "paper": "macm-utilizing-a-multi-agent-system-for",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2024-04-06",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "75ac9b0e-348f-48f2-900a-e3b45b2e35c2",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "85.9",
+                    "Parameters (Billions)": "72"
+                },
+                "methodology": "Qwen2.5-Math-72B-Instruct(COT,Greedy)",
+                "uses_additional_data": true,
+                "paper": "qwen2-5-math-technical-report-toward",
+                "best_metric": null,
+                "evaluated_on": "2024-09-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "0cf35790-0820-4a7c-8664-fcbeecd72f14",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "85.2",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "Qwen2.5-Math-7B-Instruct(TIR,Greedy)",
+                "uses_additional_data": true,
+                "paper": "qwen2-5-math-technical-report-toward",
+                "best_metric": null,
+                "evaluated_on": "2024-09-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "11585766-94a3-47e9-83d8-4050a3d05084",
+                "best_rank": 6,
+                "metrics": {
+                    "Accuracy": "84.3"
+                },
+                "methodology": "GPT-4-code model (CSV, w/ code, SC, k=16)",
+                "uses_additional_data": false,
+                "paper": "solving-challenging-math-word-problems-using",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2023-08-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "54a46494-7320-443f-bfb1-c079a9399d61",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "84.0",
+                    "Parameters (Billions)": "72"
+                },
+                "methodology": "Qwen2-Math-72B-Instruct(greedy)",
+                "uses_additional_data": true,
+                "paper": "qwen2-technical-report",
+                "best_metric": null,
+                "evaluated_on": "2024-07-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "07b689db-5500-4c8d-8b58-7b5c8918ee28",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "83.6",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "Qwen2.5-Math-7B-Instruct(COT,Greedy)",
+                "uses_additional_data": true,
+                "paper": "qwen2-5-math-technical-report-toward",
+                "best_metric": null,
+                "evaluated_on": "2024-09-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "f6e7559b-aaad-4587-94e0-168fc51cf299",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "79.9",
+                    "Parameters (Billions)": "1.5"
+                },
+                "methodology": "Qwen2.5-Math-1.5B-Instruct(TIR,Greedy)",
+                "uses_additional_data": true,
+                "paper": "qwen2-5-math-technical-report-toward",
+                "best_metric": null,
+                "evaluated_on": "2024-09-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "f3d07ee5-59ff-46a0-aa20-fd212b816f56",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "79.6"
+                },
+                "methodology": "OpenMath2-Llama3.1-70B (majority@256)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-2-accelerating-ai-for-math",
+                "best_metric": null,
+                "evaluated_on": "2024-10-02",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "5ac3f66c-2d6d-4d74-81f4-8c0ee6af7490",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "76.1"
+                },
+                "methodology": "OpenMath2-Llama3.1-8B (majority@256)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-2-accelerating-ai-for-math",
+                "best_metric": null,
+                "evaluated_on": "2024-10-02",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "73cc0abc-94cc-47e8-b025-3e3a037c3c0f",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "75.8",
+                    "Parameters (Billions)": "1.5"
+                },
+                "methodology": "Qwen2.5-Math-1.5B-Instruct(COT,Greedy)",
+                "uses_additional_data": true,
+                "paper": "qwen2-5-math-technical-report-toward",
+                "best_metric": null,
+                "evaluated_on": "2024-09-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "e716145f-e727-47a0-b1fc-519e2b7f0e7a",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "73.5"
+                },
+                "methodology": "GPT-4-code model (CSV, w/ code)",
+                "uses_additional_data": false,
+                "paper": "solving-challenging-math-word-problems-using",
+                "best_metric": null,
+                "evaluated_on": "2023-08-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "1676bca4-fe38-43be-969d-37e6d311ebe8",
+                "best_rank": 14,
+                "metrics": {
+                    "Accuracy": "72.2"
+                },
+                "methodology": "CR (GPT-4-turbo model, w/ code)",
+                "uses_additional_data": false,
+                "paper": "cumulative-reasoning-with-large-language",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2023-08-08",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "fed672f7-865a-432c-8ccc-70c87f3afb04",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "71.9"
+                },
+                "methodology": "OpenMath2-Llama3.1-70B",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-2-accelerating-ai-for-math",
+                "best_metric": null,
+                "evaluated_on": "2024-10-02",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "dd834af4-fdc9-4913-a678-76bf60744908",
+                "best_rank": 6,
+                "metrics": {
+                    "Accuracy": "70.8"
+                },
+                "methodology": "Qwen2-72B-Instruct-Step-DPO (0-shot CoT, w/o code)",
+                "uses_additional_data": true,
+                "paper": "step-dpo-step-wise-preference-optimization",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2024-06-26",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "d3da2b01-d62e-482d-a11a-5801e351355b",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "69.7"
+                },
+                "methodology": "GPT-4-code model (w/ code)",
+                "uses_additional_data": false,
+                "paper": "solving-challenging-math-word-problems-using",
+                "best_metric": null,
+                "evaluated_on": "2023-08-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "3842b2e1-60fa-49f8-a41d-feb2f44f2f78",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "67.8"
+                },
+                "methodology": "OpenMath2-Llama3.1-8B",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-2-accelerating-ai-for-math",
+                "best_metric": null,
+                "evaluated_on": "2024-10-02",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "95c69f75-d533-41ac-ad01-68ac951415fb",
+                "best_rank": 20,
+                "metrics": {
+                    "Accuracy": "66.3"
+                },
+                "methodology": "AlphaMath-7B-SBS@3",
+                "uses_additional_data": false,
+                "paper": "alphamath-almost-zero-process-supervision",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2024-05-06",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "8582c86e-b206-4c11-bc7d-c017353d8d4d",
+                "best_rank": 21,
+                "metrics": {
+                    "Accuracy": "64.9",
+                    "Parameters (Billions)": "62"
+                },
+                "methodology": "Minerva 62B (maj5@256)",
+                "uses_additional_data": false,
+                "paper": "solving-quantitative-reasoning-problems-with",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2022-06-29",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "10a4719d-5248-49bf-845e-f0b06a3044a8",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "64.5",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "DAMOMath-7B",
+                "uses_additional_data": true,
+                "paper": null,
+                "best_metric": null,
+                "evaluated_on": "2024-07-25",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "edae7a1e-c5fb-4575-8a39-129ae354d838",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "63.7",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "MMOS-DeepSeekMath-7B(0-shot,k=50)",
+                "uses_additional_data": true,
+                "paper": "an-empirical-study-of-data-ability-boundary",
+                "best_metric": null,
+                "evaluated_on": "2024-03-10",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "67670b13-85a9-4991-9a5d-bc73216abbb5",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "60.8"
+                },
+                "methodology": "GPT-4-code model (w/o code)",
+                "uses_additional_data": false,
+                "paper": "solving-challenging-math-word-problems-using",
+                "best_metric": null,
+                "evaluated_on": "2023-08-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "814d641c-5666-4776-ad2a-ff0ad14331c6",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "60.4",
+                    "Parameters (Billions)": "70"
+                },
+                "methodology": "OpenMath-CodeLlama-70B (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "eff547ce-333a-4599-b7f9-796175816cee",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "60.2",
+                    "Parameters (Billions)": "34"
+                },
+                "methodology": "OpenMath-CodeLlama-34B (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "2956bd8f-0c7a-4d42-b097-c774150368d4",
+                "best_rank": 25,
+                "metrics": {
+                    "Accuracy": "60.0",
+                    "Parameters (Billions)": "34"
+                },
+                "methodology": "ToRA-Code 34B model (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "tora-a-tool-integrated-reasoning-agent-for",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2023-09-29",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "b973e992-7429-489d-95b6-9fd2fde84135",
+                "best_rank": 26,
+                "metrics": {
+                    "Accuracy": "58.8",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "DeepSeekMATH-RL-7B (w/ code, greedy decoding)",
+                "uses_additional_data": true,
+                "paper": "deepseekmath-pushing-the-limits-of",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2024-02-05",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "9354650f-66d6-46c4-b350-0a9fa0b151c6",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "58.3",
+                    "Parameters (Billions)": "70"
+                },
+                "methodology": "OpenMath-Llama2-70B (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "83c9a27f-1d75-4d8f-9eed-3b7d6b7c5fef",
+                "best_rank": 5,
+                "metrics": {
+                    "Accuracy": "58.0"
+                },
+                "methodology": "CR (GPT-4 model, w/o code)",
+                "uses_additional_data": false,
+                "paper": "cumulative-reasoning-with-large-language",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2023-08-08",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "8955b9a2-7c6b-4193-b272-a7a48986df4f",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "57.6",
+                    "Parameters (Billions)": "13"
+                },
+                "methodology": "OpenMath-CodeLlama-13B (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "c5c22a30-a043-4a31-bb36-66423d279152",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "57.2",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "OpenMath-Mistral-7B (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "0f0c03d1-2b9d-45c7-abf0-b3456d71a2e7",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "56.9",
+                    "Parameters (Billions)": "70"
+                },
+                "methodology": "ToRA 70B (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "tora-a-tool-integrated-reasoning-agent-for",
+                "best_metric": null,
+                "evaluated_on": "2023-09-29",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "e7e4c040-9628-4851-a6b7-d190dc9be61c",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "56.4"
+                },
+                "methodology": "SKiC (GPT-4 model)",
+                "uses_additional_data": false,
+                "paper": "skills-in-context-prompting-unlocking",
+                "best_metric": null,
+                "evaluated_on": "2023-08-01",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "66f84f32-7cb3-453a-9334-c0b580983630",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "56.1",
+                    "Parameters (Billions)": "70"
+                },
+                "methodology": "DART-Math-Llama3-70B-Prop2Diff (0-shot CoT, w/o code)",
+                "uses_additional_data": true,
+                "paper": "dart-math-difficulty-aware-rejection-tuning-1",
+                "best_metric": null,
+                "evaluated_on": "2024-06-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "e5ef4493-3391-465f-8cfe-00e260647181",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "55.6",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "OpenMath-CodeLlama-7B (w/ code, SC, k=50)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "155afb10-61f4-460f-a12c-a31c160e1854",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "55.0",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "MMOS-DeepSeekMath-7B(0-shot)",
+                "uses_additional_data": true,
+                "paper": "an-empirical-study-of-data-ability-boundary",
+                "best_metric": null,
+                "evaluated_on": "2024-02-23",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "64ad666d-8bea-4cbd-92c1-3029e29d2848",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "54.9",
+                    "Parameters (Billions)": "70"
+                },
+                "methodology": "DART-Math-Llama3-70B-Uniform (0-shot CoT, w/o code)",
+                "uses_additional_data": true,
+                "paper": "dart-math-difficulty-aware-rejection-tuning-1",
+                "best_metric": null,
+                "evaluated_on": "2024-06-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "21825fc9-dca5-4ac5-a947-27b07945e9f3",
+                "best_rank": 2,
+                "metrics": {
+                    "Accuracy": "53.9"
+                },
+                "methodology": "PHP (GPT-4 model)",
+                "uses_additional_data": false,
+                "paper": "progressive-hint-prompting-improves-reasoning",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2023-04-19",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "6e904177-e850-4779-b761-3478381301dc",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "53.6",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "DART-Math-DSMath-7B-Prop2Diff (0-shot CoT, w/o code)",
+                "uses_additional_data": true,
+                "paper": "dart-math-difficulty-aware-rejection-tuning-1",
+                "best_metric": null,
+                "evaluated_on": "2024-06-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "5ff3de9c-40f6-4cbe-be2e-43305417260b",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "53.2"
+                },
+                "methodology": "Gemini Ultra (4-shot)",
+                "uses_additional_data": false,
+                "paper": "gemini-a-family-of-highly-capable-multimodal-1",
+                "best_metric": null,
+                "evaluated_on": "2023-12-19",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "ffd451cb-885c-4969-a9c3-1bfd5030e36b",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "52.9",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "DART-Math-DSMath-7B-Uniform (0-shot CoT, w/o code)",
+                "uses_additional_data": true,
+                "paper": "dart-math-difficulty-aware-rejection-tuning-1",
+                "best_metric": null,
+                "evaluated_on": "2024-06-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "d68e9a33-180e-4264-8126-4b8b82e13f12",
+                "best_rank": 43,
+                "metrics": {
+                    "Accuracy": "51.8"
+                },
+                "methodology": "GPT-4 model (w/ code, PAL)",
+                "uses_additional_data": false,
+                "paper": "pal-program-aided-language-models",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2022-11-18",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "62f5bbf6-f848-4b42-86fa-bfe9a2fa7e58",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "51.7",
+                    "Parameters (Billions)": "7"
+                },
+                "methodology": "DeepSeekMATH-RL-7B (greedy decoding)",
+                "uses_additional_data": true,
+                "paper": "deepseekmath-pushing-the-limits-of",
+                "best_metric": null,
+                "evaluated_on": "2024-02-05",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "2dddfa99-a858-4798-b456-7d9473ab6335",
+                "best_rank": 8,
+                "metrics": {
+                    "Accuracy": "50.8",
+                    "Parameters (Billions)": "34"
+                },
+                "methodology": "ToRA-Code 34B (w/ code)",
+                "uses_additional_data": true,
+                "paper": "tora-a-tool-integrated-reasoning-agent-for",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2023-09-29",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "ec81a940-9de7-44f9-9b85-e059e578d79f",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "50.7",
+                    "Parameters (Billions)": "70"
+                },
+                "methodology": "OpenMath-CodeLlama-70B (w/ code)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "50a127e5-485a-4599-ba7e-9fb93a18b982",
+                "best_rank": 25,
+                "metrics": {
+                    "Accuracy": "50.3"
+                },
+                "methodology": "Minerva 540B (maj1@k, k=64)",
+                "uses_additional_data": false,
+                "paper": "solving-quantitative-reasoning-problems-with",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2022-06-29",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "39d724ed-aea1-497a-af62-ed4e92499566",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "49.7",
+                    "Parameters (Billions)": "70"
+                },
+                "methodology": "ToRA 70B (w/ code)",
+                "uses_additional_data": true,
+                "paper": "tora-a-tool-integrated-reasoning-agent-for",
+                "best_metric": null,
+                "evaluated_on": "2023-09-29",
+                "evaluation": "math-word-problem-solving-on-math"
+            },
+            {
+                "id": "6bf1e61f-9689-47f7-a3f1-3f3446a01909",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "49.5",
+                    "Parameters (Billions)": "34"
+                },
+                "methodology": "MMOS-CODE-34B(0-shot)",
+                "uses_additional_data": true,
+                "paper": "an-empirical-study-of-data-ability-boundary",
+                "best_metric": null,
+                "evaluated_on": "2024-02-23",
+                "evaluation": "math-word-problem-solving-on-math"
+            }
+        ]
+    },
+    {
+        "id": "math-word-problem-solving-on-svamp",
+        "task": "math-word-problem-solving",
+        "dataset": "svamp",
+        "description": "\nA challenge set for elementary-level Math Word Problems (MWP). An MWP consists of a short Natural Language narrative that describes a state of the world and poses a question about some unknown quantities.\nThe examples in SVAMP test a model across different aspects of solving MWPs: 1) Is the model question sensitive? 2) Does the model have robust reasoning ability? 3) Is it invariant to structural alterations?\n",
+        "mirror_url": null,
+        "url": "https://github.com/arkilpatel/SVAMP",
+        "results": [
+            {
+                "id": "743bef44-3be8-4ad2-bc31-639c3a8065fd",
+                "best_rank": 1,
+                "metrics": {
+                    "Execution Accuracy": "93.9"
+                },
+                "methodology": "GPT-4 (Teaching-Inspired)",
+                "uses_additional_data": false,
+                "paper": "teaching-inspired-integrated-prompting",
+                "best_metric": "Execution Accuracy",
+                "evaluated_on": "2024-10-10",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "2867d710-59bf-4a37-bbdb-357af6f3bc72",
+                "best_rank": 2,
+                "metrics": {
+                    "Execution Accuracy": "93.7"
+                },
+                "methodology": "GPT-4 (Model Selection)",
+                "uses_additional_data": false,
+                "paper": "automatic-model-selection-with-large-language",
+                "best_metric": "Execution Accuracy",
+                "evaluated_on": "2023-05-23",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "07726798-f1c2-4ed1-8aeb-7ba8919d0069",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "92.3"
+                },
+                "methodology": "Qwen2(CoT + Code Interpreter)",
+                "uses_additional_data": false,
+                "paper": null,
+                "best_metric": null,
+                "evaluated_on": "2024-09-17",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "99b37ca1-d2ce-428c-bfe9-e1f9b56b8b20",
+                "best_rank": 4,
+                "metrics": {
+                    "Execution Accuracy": "91.9"
+                },
+                "methodology": "GPT-4 (PHP)",
+                "uses_additional_data": false,
+                "paper": "progressive-hint-prompting-improves-reasoning",
+                "best_metric": "Execution Accuracy",
+                "evaluated_on": "2023-04-19",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "1feaf319-4b2b-4c0b-8f8f-a44c20694485",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "87.8"
+                },
+                "methodology": "OpenMath-CodeLlama-70B (w/ code)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": null,
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "de07c809-e27b-4911-abb2-f14ea77ec5dd",
+                "best_rank": 6,
+                "metrics": {
+                    "Execution Accuracy": "84.9"
+                },
+                "methodology": "MathCoder-L-70B",
+                "uses_additional_data": true,
+                "paper": "mathcoder-seamless-code-integration-in-llms",
+                "best_metric": "Execution Accuracy",
+                "evaluated_on": "2023-10-05",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "f5243bcc-b1fb-4bcb-983e-b5a12d359da0",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "80.6"
+                },
+                "methodology": "MMOS-CODE-34B(0-shot)",
+                "uses_additional_data": true,
+                "paper": "an-empirical-study-of-data-ability-boundary",
+                "best_metric": null,
+                "evaluated_on": "2024-02-23",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "c8ac13cc-750b-42f3-8aa3-26fa766846d4",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "79.3"
+                },
+                "methodology": "MMOS-DeepSeekMath-7B(0-shot)",
+                "uses_additional_data": true,
+                "paper": "an-empirical-study-of-data-ability-boundary",
+                "best_metric": null,
+                "evaluated_on": "2024-02-23",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "1d7c77e7-819c-4ea0-b6ae-a8b8fafd525d",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "76.4"
+                },
+                "methodology": "MMOS-CODE-7B(0-shot)",
+                "uses_additional_data": true,
+                "paper": "an-empirical-study-of-data-ability-boundary",
+                "best_metric": null,
+                "evaluated_on": "2024-02-23",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "ba5ea02b-f9e1-44fa-b496-69f4401d1523",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "69.2"
+                },
+                "methodology": "LLaMA 2-Chat",
+                "uses_additional_data": false,
+                "paper": "llama-2-open-foundation-and-fine-tuned-chat",
+                "best_metric": null,
+                "evaluated_on": "2023-07-18",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "8e01d6d8-b456-487d-992b-894512fca981",
+                "best_rank": 6,
+                "metrics": {
+                    "Execution Accuracy": "62.1"
+                },
+                "methodology": "PaLM (zero-shot, CoT)",
+                "uses_additional_data": false,
+                "paper": "large-language-models-are-zero-shot-reasoners",
+                "best_metric": "Execution Accuracy",
+                "evaluated_on": "2022-05-24",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "7c0e9466-76fe-4bbf-8c50-dd659c19aa99",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "58.8"
+                },
+                "methodology": "PaLM (zero-shot)",
+                "uses_additional_data": false,
+                "paper": "large-language-models-are-zero-shot-reasoners",
+                "best_metric": null,
+                "evaluated_on": "2022-05-24",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "f04d3980-a456-499b-8b9a-1ed4a0581665",
+                "best_rank": 14,
+                "metrics": {
+                    "Execution Accuracy": "56.65"
+                },
+                "methodology": "SYRELM (Vicuna 13B)",
+                "uses_additional_data": true,
+                "paper": "frugal-lms-trained-to-invoke-symbolic-solvers",
+                "best_metric": "Execution Accuracy",
+                "evaluated_on": "2023-12-09",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "b131c1c5-804e-422f-b834-7b8ab7632d8c",
+                "best_rank": null,
+                "metrics": {
+                    "Execution Accuracy": "40.1"
+                },
+                "methodology": "SYRELM (GPT-J)",
+                "uses_additional_data": true,
+                "paper": "frugal-lms-trained-to-invoke-symbolic-solvers",
+                "best_metric": null,
+                "evaluated_on": "2023-12-09",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            },
+            {
+                "id": "98312008-2396-4c56-84bc-5845acf6f3f3",
+                "best_rank": 1,
+                "metrics": {
+                    "Accuracy": "94.2"
+                },
+                "methodology": "GPT-4 DUP",
+                "uses_additional_data": false,
+                "paper": "achieving-97-on-gsm8k-deeply-understanding",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2024-04-23",
+                "evaluation": "math-word-problem-solving-on-svamp"
+            }
+        ]
+    },
+    {
+        "id": "math-word-problem-solving-on-mawps",
+        "task": "math-word-problem-solving",
+        "dataset": "mawps",
+        "description": "\nMAWPS is an online repository of Math Word Problems, to provide a unified testbed to evaluate different algorithms.\nMAWPS allows for the automatic construction of datasets with particular characteristics, providing tools for tuning the lexical and template overlap of a dataset as well as for filtering ungrammatical problems from web-sourced corpora. The online nature of this repository facilitates easy community contribution. \nAmassed 3,320 problems, including the full datasets used in several previous works.\n",
+        "mirror_url": null,
+        "url": "https://github.com/sroy9/mawps",
+        "results": [
+            {
+                "id": "9db8dd7a-d2fe-4040-9958-4fab64dc0a43",
+                "best_rank": 1,
+                "metrics": {
+                    "Accuracy (%)": "95.7"
+                },
+                "methodology": "OpenMath-CodeLlama-70B (w/ code)",
+                "uses_additional_data": true,
+                "paper": "openmathinstruct-1-a-1-8-million-math",
+                "best_metric": "Accuracy (%)",
+                "evaluated_on": "2024-02-15",
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "d95e7a52-d36f-4187-909a-c880cecbd86a",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "82.4"
+                },
+                "methodology": "LLaMA 2-Chat",
+                "uses_additional_data": false,
+                "paper": "llama-2-open-foundation-and-fine-tuned-chat",
+                "best_metric": null,
+                "evaluated_on": "2023-07-18",
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "4deaceef-a397-4c0f-b0a7-2ed049f48597",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "80.3"
+                },
+                "methodology": "GPT-3.5 turbo (175B)",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "cd4a06af-4694-4b31-89c3-15cc16e7f056",
+                "best_rank": 15,
+                "metrics": {
+                    "Accuracy (%)": "44.0"
+                },
+                "methodology": "Toolformer",
+                "uses_additional_data": false,
+                "paper": null,
+                "best_metric": "Accuracy (%)",
+                "evaluated_on": null,
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "98611ae2-1805-4f13-bd01-2667df8a8e45",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "19.8"
+                },
+                "methodology": "GPT-3 (175B)",
+                "uses_additional_data": false,
+                "paper": null,
+                "best_metric": null,
+                "evaluated_on": null,
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "e6854fe9-13fb-494a-8140-6a1c55ff82f4",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "15.0"
+                },
+                "methodology": "Toolformer (disabled)",
+                "uses_additional_data": false,
+                "paper": null,
+                "best_metric": null,
+                "evaluated_on": null,
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "a2507487-22d9-4854-9109-8aba93de0311",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "9.9"
+                },
+                "methodology": "GPT-J",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "00d4ff1a-2a2e-4c93-9625-9d64c8af8006",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "9.3"
+                },
+                "methodology": "GPT-J + CC",
+                "uses_additional_data": false,
+                "paper": null,
+                "best_metric": null,
+                "evaluated_on": null,
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "927bc4d9-669e-4cdf-9a92-3f294b66f074",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "7.9"
+                },
+                "methodology": "OPT (66B)",
+                "uses_additional_data": false,
+                "paper": null,
+                "best_metric": null,
+                "evaluated_on": null,
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "d6ee7aeb-e73b-473d-9bfc-2d17ed7e203b",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "4.09"
+                },
+                "methodology": "GPT-3 text-curie-001 (13B)",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-mawps"
+            },
+            {
+                "id": "cb4187ba-113a-4857-a4ae-bced06639ed2",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "2.76"
+                },
+                "methodology": "GPT-3 text-babbage-001 (6.7B)",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-mawps"
+            }
+        ]
+    },
+    {
+        "id": "math-word-problem-solvingo-on-mawps",
+        "task": "math-word-problem-solvingo",
+        "dataset": "mawps",
+        "description": "\nMAWPS is an online repository of Math Word Problems, to provide a unified testbed to evaluate different algorithms.\nMAWPS allows for the automatic construction of datasets with particular characteristics, providing tools for tuning the lexical and template overlap of a dataset as well as for filtering ungrammatical problems from web-sourced corpora. The online nature of this repository facilitates easy community contribution. \nAmassed 3,320 problems, including the full datasets used in several previous works.\n",
+        "mirror_url": null,
+        "url": "https://github.com/sroy9/mawps",
+        "results": []
+    },
+    {
+        "id": "multi-task-language-understanding-on-mgsm",
+        "task": "multi-task-language-understanding",
+        "dataset": "mgsm",
+        "description": "\nMultilingual Grade School Math Benchmark (MGSM) is a benchmark of grade-school math problems. The same 250 problems from GSM8K are each translated via human annotators in 10 languages. GSM8K (Grade School Math 8K) is a dataset of 8.5K high-quality linguistically diverse grade school math word problems. The dataset was created to support the task of question answering on basic mathematical problems that require multi-step reasoning.\n",
+        "mirror_url": null,
+        "url": "https://github.com/google-research/url-nlp/tree/main/mgsm",
+        "results": [
+            {
+                "id": "5d1bef20-2426-4b14-b974-e7fa40fe4879",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "87.0"
+                },
+                "methodology": "PaLM 2 (few-shot, k=8, SC)",
+                "uses_additional_data": false,
+                "paper": "palm-2-technical-report-1",
+                "best_metric": null,
+                "evaluated_on": "2023-05-17",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "ea49095a-2106-40f3-94b9-b401a851850a",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "72.2"
+                },
+                "methodology": "PaLM 2 (8-shot, CoT)",
+                "uses_additional_data": false,
+                "paper": "palm-2-technical-report-1",
+                "best_metric": null,
+                "evaluated_on": "2023-05-17",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "9c5651af-187e-4719-9e95-eb6bc3e70e0c",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "72.0"
+                },
+                "methodology": "Flan-PaLM 540B (8-shot, fine-tuned, CoT + SC)",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "81f3d644-6a07-4c36-84d3-0dbd057bd668",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "60.4"
+                },
+                "methodology": "Flan-U-PaLM 540B (CoT)",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "ab6b2755-2f80-4be8-ab23-2cd0e3aae551",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "57.0"
+                },
+                "methodology": "Flan-PaLM 540B (8-shot, fine-tuned, CoT)",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "520c1045-d51c-46a8-8b3c-0ecbeb989ec8",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "55.0"
+                },
+                "methodology": "PaLM 540B",
+                "uses_additional_data": false,
+                "paper": "palm-scaling-language-modeling-with-pathways-1",
+                "best_metric": null,
+                "evaluated_on": "2022-04-05",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "4b5100d9-6b8f-411e-96ef-c56a7b43c5bb",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "49.9"
+                },
+                "methodology": "U-PaLM 540B (CoT)",
+                "uses_additional_data": false,
+                "paper": "transcending-scaling-laws-with-0-1-extra",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "be81c764-6ef3-4b48-b7e8-b8bbc73b6fdc",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "36"
+                },
+                "methodology": "text-davinci-003",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "a7541ccb-37bc-404d-bf20-c3b74280872d",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "35"
+                },
+                "methodology": "code-davinci-002",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "e347842b-c570-4f3a-9023-3a65c820dd65",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "23.7"
+                },
+                "methodology": "text-davinci-002",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "c4827995-40c3-4293-ad8d-ede487e81f1a",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "21.2"
+                },
+                "methodology": "Flan-PaLM 540B (8-shot, fine-tuned)",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            },
+            {
+                "id": "b5fbf8a5-029e-4040-b8f4-6905f87d1d79",
+                "best_rank": null,
+                "metrics": {
+                    "Average (%)": "5.7"
+                },
+                "methodology": "GPT-3 Davinci 175B",
+                "uses_additional_data": false,
+                "paper": "scaling-instruction-finetuned-language-models",
+                "best_metric": null,
+                "evaluated_on": "2022-10-20",
+                "evaluation": "multi-task-language-understanding-on-mgsm"
+            }
+        ]
+    },
+    {
+        "id": "multimodal-reasoning-on-math-v",
+        "task": "multimodal-reasoning",
+        "dataset": "math-v",
+        "description": "\nMath-Vision (Math-V) dataset is a meticulously curated collection of 3,040 high-quality mathematical problems with visual contexts sourced from real math competitions. Spanning 16 distinct mathematical disciplines and graded across 5 levels of difficulty, our dataset provides a comprehensive and diverse set of challenges for evaluating the mathematical reasoning abilities of LMMs.\nThrough extensive experimentation, we unveil a notable performance gap between current LMMs and human performance on Math-Vision, underscoring the imperative for further advancements in LMMs. Moreover, our detailed categorization allows for a thorough error analysis of LMMs, offering valuable insights to guide future research and development.\n",
+        "mirror_url": null,
+        "url": "https://mathvision-cuhk.github.io/",
+        "results": [
+            {
+                "id": "c1d13226-e4e7-47fb-a65c-017bc1536fe3",
+                "best_rank": 1,
+                "metrics": {
+                    "Accuracy": "22.76"
+                },
+                "methodology": "GPT4V",
+                "uses_additional_data": true,
+                "paper": "measuring-multimodal-mathematical-reasoning",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2024-02-22",
+                "evaluation": "multimodal-reasoning-on-math-v"
+            },
+            {
+                "id": "0b02d624-1658-4ce7-b13c-806279c9fed1",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "17.66"
+                },
+                "methodology": "Gemini Pro",
+                "uses_additional_data": true,
+                "paper": "measuring-multimodal-mathematical-reasoning",
+                "best_metric": null,
+                "evaluated_on": "2024-02-22",
+                "evaluation": "multimodal-reasoning-on-math-v"
+            },
+            {
+                "id": "99edbb98-d829-4cd2-a287-bab7bc28c51a",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "15.59"
+                },
+                "methodology": "Qwen-VL-Max",
+                "uses_additional_data": true,
+                "paper": "measuring-multimodal-mathematical-reasoning",
+                "best_metric": null,
+                "evaluated_on": "2024-02-22",
+                "evaluation": "multimodal-reasoning-on-math-v"
+            },
+            {
+                "id": "0acecb37-8d1c-4bb4-b964-f64c53987790",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "14.54"
+                },
+                "methodology": "InternLM-XComposer2-VL",
+                "uses_additional_data": true,
+                "paper": "measuring-multimodal-mathematical-reasoning",
+                "best_metric": null,
+                "evaluated_on": "2024-02-22",
+                "evaluation": "multimodal-reasoning-on-math-v"
+            }
+        ]
+    },
+    {
+        "id": "math-word-problem-solving-on-paramawps",
+        "task": "math-word-problem-solving",
+        "dataset": "paramawps",
+        "description": "\nThis repository contains the code, data, and models of the paper titled \"Math Word Problem Solving by Generating Linguistic Variants of Problem Statements\" published in the Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 4: Student Research Workshop).\nThe work is outlined in a more detailed and expository manner in our Bachelor of Science (B.Sc.) thesis titled \"Variational Mathematical Reasoning: Enhancing Math Word Problem Solvers with Linguistic Variants and Disentangled Attention\" which can be accessed from the Islamic University of Technology (IUT) Institutional Repository.\n\n\n\n\n\n\n\n\n\n\nLicense: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International\n\nDataset\nIn order to download our dataset P\u1d00\u0280\u1d00MAWPS, please navigate to the ParaMAWPS folder. We use an $80:10:10$ train-validation-test split for our P\u1d00\u0280\u1d00MAWPS dataset. The splits are available in .json format in the aforementioned folder.\nData Format\nEach row consists of a Math Word Problem (MWP). The table below describes what each column signifies.\n\n\n\nColumn Title\nDescription\n\n\n\n\nid\nThe unique identification number of the sample. Seed problems have id size of $\\leq 4$, whereas, variant problems have id size of $> 4$. The last variant of a seed problem (generally with the id \"$16000i$\", where $i$ is the id of the seed problem) is the inverse variant of the seed problem.\n\n\noriginal_text\nThe problem statement of the MWP. The seed problems have the same problem statement as present in the M\u1d00\u1d21\u1d18s dataset.\n\n\nequation\nThe equation with a variable \\(x\\) which solves the MWP\n\n\nquantity_tagged_text\nThe problem statement of the MWP, where each quantity is replaced with a unique tag \\([Q_i]\\)\n\n\nquantity_tagged_equation\nThe equation with a variable \\(x\\) which solves the MWP, but each quantity is replaced with its unique tag \\([Q_i]\\) in the problem statement\n\n\nhave_constant\nWhether the use of a constant value is required to solve the MWP  For an MWP sample \\(i\\) with have_constant label \\(C_i\\), the boolean label is,$C_i =\\begin{cases} \\text{FALSE}, & \\text{if $i$ requires $0$ constant values}\\\\ \\text{TRUE}, & \\text{if $i$ requires $\\geq 1$ constant values}\\end{cases}$\n\n\n\nTypes of Variations\n\nDataset Statistics\n\n\nMethodology\n\nResults\nTo reproduce the results, please refer to the documentation of MWPToolkit created by Yihuai Lan et al.\n\n\nCitation\nIf you find this work useful, please cite our paper:\n@inproceedings{raiyan-etal-2023-math,\n    title = \"Math Word Problem Solving by Generating Linguistic Variants of Problem Statements\",\n    author = \"Raiyan, Syed Rifat  and\n      Faiyaz, Md Nafis  and\n      Kabir, Shah Md. Jawad  and\n      Kabir, Mohsinul  and\n      Mahmud, Hasan  and\n      Hasan, Md Kamrul\",\n    booktitle = \"Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 4: Student Research Workshop)\",\n    month = jul,\n    year = \"2023\",\n    address = \"Toronto, Canada\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2023.acl-srw.49\",\n    doi = \"10.18653/v1/2023.acl-srw.49\",\n    pages = \"362--378\",\n    abstract = \"The art of mathematical reasoning stands as a fundamental pillar of intellectual progress and is a central catalyst in cultivating human ingenuity. Researchers have recently published a plethora of works centered around the task of solving Math Word Problems (MWP) {---} a crucial stride towards general AI. These existing models are susceptible to dependency on shallow heuristics and spurious correlations to derive the solution expressions. In order to ameliorate this issue, in this paper, we propose a framework for MWP solvers based on the generation of linguistic variants of the problem text. The approach involves solving each of the variant problems and electing the predicted expression with the majority of the votes. We use DeBERTa (Decoding-enhanced BERT with disentangled attention) as the encoder to leverage its rich textual representations and enhanced mask decoder to construct the solution expressions. Furthermore, we introduce a challenging dataset, ParaMAWPS, consisting of paraphrased, adversarial, and inverse variants of selectively sampled MWPs from the benchmark Mawps dataset. We extensively experiment on this dataset along with other benchmark datasets using some baseline MWP solver models. We show that training on linguistic variants of problem statements and voting on candidate predictions improve the mathematical reasoning and robustness of the model. We make our code and data publicly available.\",\n}\n\nYou can also cite our thesis:\n@phdthesis{raiyan2023variational,\n  type={Bachelor's Thesis},\n  title={Variational Mathematical Reasoning: Enhancing Math Word Problem Solvers with Linguistic Variants and Disentangled Attention},\n  author={Raiyan, Syed Rifat and Faiyaz, Md Nafis and Kabir, Shah Md Jawad},\n  year={2023},\n  school={Department of Computer Science and Engineering (CSE), Islamic University of Technology},\n  address={Board Bazar, Gazipur-1704, Dhaka, Bangladesh},\n  note={Available at \\url{http://103.82.172.44:8080/xmlui/handle/123456789/2092}}\n}\n\n",
+        "mirror_url": null,
+        "url": "https://github.com/Starscream-11813/Variational-Mathematical-Reasoning/",
+        "results": [
+            {
+                "id": "0c0bacd4-bf79-476a-b6eb-78294d1fe5eb",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "74.1"
+                },
+                "methodology": "DeBERTa",
+                "uses_additional_data": false,
+                "paper": "deberta-decoding-enhanced-bert-with",
+                "best_metric": null,
+                "evaluated_on": "2023-06-23",
+                "evaluation": "math-word-problem-solving-on-paramawps"
+            },
+            {
+                "id": "279aa8cc-d72a-4573-9fd1-6f2e41b29e37",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "73.0"
+                },
+                "methodology": "GPT-3.5 Turbo (175B)",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-paramawps"
+            },
+            {
+                "id": "be884660-6177-4808-8f4e-2a156cacd35d",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "5.9"
+                },
+                "methodology": "GPT-J (6B)",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-paramawps"
+            },
+            {
+                "id": "e87d9e7a-7a2a-4a18-8ad8-070cc61a4dcc",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "4.20"
+                },
+                "methodology": "GPT-3 text-curie-001 (13B)",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-paramawps"
+            },
+            {
+                "id": "27874ee3-fda6-4b63-9376-0632bcc11fef",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy (%)": "3.21"
+                },
+                "methodology": "GPT-3 text-babbage-001 (6.7B)",
+                "uses_additional_data": false,
+                "paper": "math-word-problem-solving-by-generating",
+                "best_metric": null,
+                "evaluated_on": "2023-06-24",
+                "evaluation": "math-word-problem-solving-on-paramawps"
+            }
+        ]
+    },
+    {
+        "id": "arithmetic-reasoning-on-mathmc",
+        "task": "arithmetic-reasoning",
+        "dataset": "mathmc",
+        "description": "\nExisting arithmetic benchmarks have a limited number of multiple-choice questions.  To address this gap, MathMC is created including 1,000 Chinese mathematical multiple-choice questions with detailed explanations and focusing on math problems typically encountered in grades 4 to 6.  It features a wide range of question types, including arithmetic, algebra, geometry, statistics, reasoning, and more, enhancing the diversity of current Chinese arithmetic datasets.\n",
+        "mirror_url": null,
+        "url": "",
+        "results": [
+            {
+                "id": "fe623178-95fa-4541-91ac-6d8dea98ec8a",
+                "best_rank": null,
+                "metrics": {
+                    "Accuracy": "92.2"
+                },
+                "methodology": "GPT-4 (Teaching-Inspired)",
+                "uses_additional_data": false,
+                "paper": "teaching-inspired-integrated-prompting",
+                "best_metric": null,
+                "evaluated_on": "2024-10-10",
+                "evaluation": "arithmetic-reasoning-on-mathmc"
+            }
+        ]
+    },
+    {
+        "id": "arithmetic-reasoning-on-mathtof",
+        "task": "arithmetic-reasoning",
+        "dataset": "mathtof",
+        "description": "\nExisting arithmetic benchmarks have a limited number of True-or-False questions. To address this gap, MathToF is created including 1,000 Chinese mathematical True-or-False questions with detailed explanations and focusing on math problems typically encountered in grades 4 to 6. It features a wide range of question types, including arithmetic, algebra, geometry, statistics, reasoning, and more, enhancing the diversity of current Chinese arithmetic datasets.\n",
+        "mirror_url": null,
+        "url": "",
+        "results": [
+            {
+                "id": "9895cd90-7885-4fb0-a70f-7d7d4225a1e1",
+                "best_rank": 1,
+                "metrics": {
+                    "Accuracy": "89.2"
+                },
+                "methodology": "GPT-4 (Teaching-Inspired)",
+                "uses_additional_data": false,
+                "paper": "teaching-inspired-integrated-prompting",
+                "best_metric": "Accuracy",
+                "evaluated_on": "2024-10-10",
+                "evaluation": "arithmetic-reasoning-on-mathtof"
+            }
+        ]
+    }
+]

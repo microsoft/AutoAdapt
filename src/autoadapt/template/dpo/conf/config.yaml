@@ -1,0 +1,99 @@
+general:
+  # Path to the main repository directory
+  # Replace with the path to your local or remote AutoAdapt project
+  project_path: /path/to/your/project
+
+  # task description
+  task_description: "Question Answering"
+
+  # domain description, E.g 'math', 'finance', 'healthcare'.
+  domain: "general"
+
+  # Path to the directory where the output files will be saved and used as the workspace for auto-adaptation
+  workspace_path: ${general.project_path}/workspace
+
+  # Path to saved model outputs
+  output_path: ${general.project_path}/outputs
+  
+  # Path to log
+  logs_path: ${general.output_path}/logs
+
+  # Path to cache directory
+  cache_path: ${general.output_path}/cache
+
+  # debug mode
+  debug: false
+
+  # save model
+  save_model: true
+
+  # gpu
+  # Set to true if you want to use GPU for training and inference
+  use_gpu: true
+
+agent:
+  # Path to the directory where the agent's data will be stored
+  # Replace with the path to the model database path
+  models_data_database_path: ${general.project_path}/../data/models_data_database
+
+data:
+  dataset_name_or_path: "weijie210/gsm8k_dpo"
+  dataset_train_split: "train"
+  dataset_test_split: "test"
+  dataset_eval_split: "validation"  # Split name for validation data
+  dataset_format: "hf_dataset" # Format of the dataset (hf_dataset or csv, etc.)
+  input_column: "prompt"
+  response_column: "chosen"
+  rejected_column: "rejected"
+  eval_strategy: "no"
+  seed: 42
+  test_ratio: 0.01
+  validation_ratio: 0.01
+
+dpo_train:
+  model_name_or_path: "Qwen/Qwen2.5-Math-1.5B-Instruct"
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 1
+  gradient_checkpointing: true
+  logging_steps: 25
+  eval_steps: 100
+  learning_rate: 1.0e-6
+  num_train_epochs: 3
+  packing: true
+  beta: 0.1
+
+lora:
+  lora: True
+  lora_r: 8
+  lora_alpha: 8
+  lora_dropout: 0.0
+  # quantization: True
+  # quantization_type: "int4"  
+  quantization: False
+  quantization_type: "int4"
+
+llm:
+  api_type: "azure"
+  managed_identity: "insert-your-managed-identity-guid-here"
+
+  # LLM API for GPT-4 or the other models
+  llm_api_base: "insert-your-llm-api-base-url-here"
+  llm_api_version: "insert-your-llm-api-version-here"
+
+  # gpt-4/gpt-4; gpt-4-32k/gpt-4-32k; gpt-4o/gpt-4o; gpt-4o-mini/gpt-4o-mini; gpt-35-turbo/gpt-35-turbo
+  # Note that using a smaller model may result in some instruction-following issues.
+  deployment_name: "insert-your-deployment-name-here"
+  model: "insert-your-model-name-here"
+
+  # Text embedding API
+  embedding_api_base: "insert your-embedding-api-base-url-here"
+  embedding_api_version: "insert-your-embedding-api-version-here"
+
+evaluation:
+  metrics:
+    - bleu
+  use_llm: True  # Whether to use the LLM for evaluation
+  base_llm_comparison: False  # Whether to use the base LLM for comparison
+
+hpo_runtime: False  # Whether this is being run in an HPO (hyperparameter optimization) context
