@@ -1,0 +1,9 @@
+include *.txt
+graft app
+include app/capybara/conf/*.yaml
+recursive-include src *.md
+recursive-include src *.json
+recursive-include src *.py
+recursive-include src *.yaml
+recursive-include src *.faiss
+recursive-include src *.pkl

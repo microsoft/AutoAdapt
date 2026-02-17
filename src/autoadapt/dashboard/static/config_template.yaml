@@ -1,0 +1,128 @@
+################################################################################
+# Configuration File Template for AutoAdapt Project                            #
+#                                                                              #
+# Description:                                                                 #
+# This file serves as a template for configuring the AutoAdapt application     #
+# Users should modify the values below according to their project-specific     # 
+# requirements.                                                                #
+#                                                                              #
+# Note:                                                                        #
+# - Use absolute paths where applicable.                                       #
+# - Ensure all referenced paths and resources exist before running the system. #
+# - Maintain consistent formatting to prevent parsing errors.                  #
+################################################################################
+
+# General configuration
+general:
+  # Path to the main project directory
+  # Replace with the path to your local or remote project folder
+  project_path: /home/azureuser/workspace/autoadapt/app/orca
+
+  # task description
+  task_description: "Question Answering"
+
+  # domain description, E.g 'math', 'finance', 'healthcare'.
+  domain: "general"
+
+  # Directory where output files (e.g., models, logs) will be saved
+  # This is typically a subdirectory of the project path
+  output_path: ${general.project_path}/artifacts
+
+  # Path to run the domain adaptation with code and config
+  # This folder will be automatically created by using the code template and config
+  code_path: ${general.project_path}/code
+
+  # Path to the directory where the cache will be saved
+  cache_path: ${general.project_path}/cache
+
+  # Path to log
+  logs_path: ${general.project_path}/logs
+
+  # Path to the directory where the evaluation results will be saved
+  eval_path: ${general.project_path}/eval
+
+  # debug mode
+  debug: true
+
+agent:
+
+  models_data_database_path: ${general.project_path}/cache/models_data_database
+
+data:
+  # Path to the directory containing the user data
+  dataset_name_or_path: microsoft/orca-math-word-problems-200k
+
+  # Train, validation and test splits
+  # Note that these splits should be defined in the dataset
+  dataset_train_split: "train"
+  dataset_validation_split: "validation"
+  dataset_test_split: "test"
+
+  # The ratio of the dataset to be used for testing
+  test_ratio: 0.2
+
+  # The ratio of the dataset to be used for validation
+  validation_ratio: 0.1
+
+  # Name of the column in the dataset that contains the input prompt
+  input_column: "question"
+
+  # Name of the column in the dataset that contains the ground truth answer for input prompt
+  response_column: "answer"
+  
+  # Whether to use the dataset for evaluation
+  eval_strategy: "no"
+  # eval_strategy: "epoch"
+
+  # Seed for the split
+  seed: 42
+
+llm:
+  api_type: "azure"
+  managed_identity: "<your-managed-identity-guid>"
+
+  # LLM API for GPT-4 or the other models
+  llm_api_base: "<your-llm-api-base-url>"
+  llm_api_version: "2024-08-01-preview"
+
+  # gpt-4/gpt-4; gpt-4-32k/gpt-4-32k; gpt-4o/gpt-4o; gpt-4o-mini/gpt-4o-mini; gpt-35-turbo/gpt-35-turbo
+  # Note that using a smaller model may result in some instruction-following issues.
+  deployment_name: "gpt-4o-2024-08-06"
+  model: "gpt-4o"
+
+  # Text embedding API
+  embedding_api_base: "<your-embedding-api-base-url>"
+  embedding_api_version: "2024-08-01-preview"
+
+user_task:
+  task: "We require a model which has been trained to answer grade school level math questions. The model should maintain an accuracy of over 90%. Please ensure that the total number of model parameters does not exceed 10 billion. Futhuremore, the model should be deployed on a GPU and process at least 200 words per minute."
+
+# Hyperparameter optimization settings
+# These settings will be used to optimize the model's performance
+# during training and evaluation
+hpo:
+  # Whether to enable hyperparameter optimization
+  enable: true
+
+  # Number of trials for hyperparameter optimization
+  n_trials: 2
+
+  # seed for HPO Sampler
+  seed: 42
+
+  # coreset
+  # coreset_train_ratio: 0.01
+  # coreset_val_ratio: 0.001
+
+  coreset_train_ratio: 0.0001
+  coreset_val_ratio: 0.0001
+
+
+evaluation:
+  # Whether to enable evaluation during hyperparameter optimization
+  enable: true
+
+  # Evaluation metric for hyperparameter optimization
+  metrics:
+    - bleu
+

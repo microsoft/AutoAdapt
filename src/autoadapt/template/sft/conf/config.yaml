@@ -1,0 +1,62 @@
+general:
+  project_path: "/path/to/your/project_directory"
+  output_path: "${general.project_path}/outputs"
+  logs_path: "${general.output_path}/logs" 
+  debug: true
+
+data:
+  dataset_name_or_path: "dataset name or path here"
+  test_dataset_name_or_path: "test dataset name or path here"
+  dataset_train_split: "train"
+  dataset_test_split: "test"
+  dataset_eval_split: "validation"  # Split name for validation data
+  dataset_format: "csv" # Format of the dataset (hf_dataset or csv, etc.)
+  input_column: "question"
+  response_column: "answer"
+  eval_strategy: "no"
+  seed: 42
+  test_ratio: 0.2
+  validation_ratio: 0.1
+
+sft_train:
+  model_name_or_path: "Qwen/Qwen2-1.5B-Instruct"
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  gradient_checkpointing: true
+  logging_steps: 25
+  eval_steps: 100
+  learning_rate: 2.0e-5
+  num_train_epochs: 1
+  packing: true
+
+lora:
+  lora: True
+  lora_r: 8
+  lora_alpha: 32
+  lora_dropout: 0.1
+  quantization: False
+  quantization_type: "int4"
+
+llm:
+  api_type: "azure"
+  managed_identity: "insert-your-managed-identity-guid-here"
+
+  # LLM API for GPT-4 or the other models
+  llm_api_base: "insert-your-llm-api-base-url-here"
+  llm_api_version: "insert-your-llm-api-version-here"
+  # gpt-4/gpt-4; gpt-4-32k/gpt-4-32k; gpt-4o/gpt-4o; gpt-4o-mini/gpt-4o-mini; gpt-35-turbo/gpt-35-turbo
+  # Note that using a smaller model may result in some instruction-following issues.
+  deployment_name: "insert-your-deployment-name-here"
+  model: "insert-your-model-name-here"
+  # Text embedding API
+  embedding_api_base: "insert-your-embedding-api-base-url-here"
+  embedding_api_version: "insert-your-embedding-api-version-here"
+
+evaluation:
+  metrics:
+    - bleu
+  use_llm: True  # Whether to use the LLM for evaluation
+  base_llm_comparison: False  # Whether to use the base LLM for comparison
+
+hpo_runtime: False  # Whether this is being run in an HPO (hyperparameter optimization) context
