@@ -77,7 +77,7 @@ Follow the steps below to configure and run AutoAdapt UI:
 
 4. Open browser and navigate to http://localhost:8080.
 
-Note: The templates provided in `src/autoadapt/template` can also be directly used by navigating to the required directory (e.g. `src/autoadapt/template\sft`) and changing the config file (e.g. `src/autoadapt/template\sft\conf\config.yaml`) within the directory, for domain-adaptation of LLM on hyperparameters chosen by the user.
+Note: The templates provided in `src/autoadapt/template` can also be directly used by navigating to the required directory (e.g. `src/autoadapt/template/sft`) and changing the config file (e.g. `src/autoadapt/template/sft/conf/config.yaml`) within the directory, for domain-adaptation of LLM on hyperparameters chosen by the user.
 
 ## Intended Use
 
