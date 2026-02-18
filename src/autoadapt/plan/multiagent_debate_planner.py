@@ -1,7 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
-
 from typing import Any
 from omegaconf import DictConfig
 from autoadapt.agents.aggregator_agent import AggregatorAgent
@@ -102,6 +101,9 @@ class MultiAgentDebatePlanner(BasePlanner):
             self.shared_memory.set("request_type", "parameter_range")
         else:
             raise ValueError("Unsupported request type.")
+
+        # Store the original request context so the aggregator can validate against it
+        self.shared_memory.set("current_request", request)
 
         # step-1: prepare the facts
 

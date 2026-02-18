@@ -1,6 +1,6 @@
 datasets
 transformers
-trl
+trl==0.28.0
 hydra-core
 pydantic
 rich
@@ -15,7 +15,7 @@ langchain_community
 colorama
 Levenshtein
 peft
-bitsandbytes==0.46.0
+bitsandbytes>=0.46.1
 optuna
 sentence_transformers
 faiss-cpu  # install faiss-gpu if you have a GPU
@@ -23,11 +23,11 @@ cmaes
 evaluate
 rouge_score
 bs4
-vllm
+vllm==0.11.2
 ray
 tqdm 
 accelerate
-pynvml
+nvidia-ml-py
 streamlit
 optunahub
 nltk
@@ -41,3 +41,5 @@ pdfminer.six
 rank_bm25
 serpapi
 google-search-results
+langchain-huggingface
+nest_asyncio

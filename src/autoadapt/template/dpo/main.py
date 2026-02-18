@@ -1,49 +1,36 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
-
-from typing import Any, Optional
+from typing import Any
 import sys, os
 import logging
 import torch
-from datasets import load_dataset
-from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import get_peft_model
 from omegaconf import DictConfig
 import evaluate
 import numpy as np
 from hydra.core.global_hydra import GlobalHydra
 from hydra import compose, initialize
-from typing import List
 import asyncio
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from utils import (
+from autoadapt.utils.template import (
+    evaluate_model_custom,
+    evaluate_model,
     load_user_data, 
     get_tokenizer, 
     get_peft_config, 
     get_model, 
     get_metrics, 
-    evaluate_model,
-    load_user_data,
-    evaluate_gsm
-)
-from autoadapt.utils.template import (
-    evaluate_model_v2,
-    evaluate_model_custom,
-    evaluate_model
 )
 from trl import DPOConfig, DPOTrainer
-import pandas as pd
-import os
 from accelerate import PartialState
-
-from peft import PeftConfig, PeftModel
 
 import contextlib
 import gc
 
 import traceback
 
+import autoadapt.utils.template as utils_template
 
 def run(cfg: DictConfig, **kwargs: Any):
     # config logging
@@ -92,7 +79,6 @@ def run(cfg: DictConfig, **kwargs: Any):
         try:
             hpo_metric = evaluate.load(cfg.hpo.hpo_metric)
         except Exception as e:
-            traceback.print_exc()
             hpo_metric = evaluate.load("bleu")
 
     def preprocess_logits_for_metrics(logits, labels):
@@ -216,7 +202,7 @@ def run(cfg: DictConfig, **kwargs: Any):
 
             print("Evaluating trained model for hpo...")
             if cfg.evaluation.get("eval_func") is None or cfg.evaluation.eval_func=="":
-                trained_model_accuracy = evaluate_model_v2(trained_model_dir, tokenizer, user_dataset["validation"], cfg, trained="trained")
+                trained_model_accuracy = evaluate_model(trained_model_dir, tokenizer, user_dataset["validation"], cfg, trained="trained")
             else:
                 eval_func_callable = getattr(utils_template, cfg.evaluation.eval_func)
                 trained_model_accuracy = evaluate_model_custom(trained_model_dir, tokenizer, user_dataset["validation"], cfg, eval_func_callable, trained="trained")
@@ -266,4 +252,4 @@ if __name__ == "__main__":
     cfg = compose(config_name="config")
 
     # Run the main function
-    result = asyncio.run(run(cfg))
+    result = run(cfg)

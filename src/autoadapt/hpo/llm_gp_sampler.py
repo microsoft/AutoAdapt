@@ -1,7 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
-
 from __future__ import annotations
 
 import asyncio
@@ -571,6 +570,11 @@ class LLMGPSampler(BaseSampler):
         if metric_desc is None:
             metric_desc = "higher the better"
 
+        if hasattr(self.code_config, "dpo_train"):
+            model_name = self.code_config.dpo_train.model_name_or_path
+        else:
+            model_name = self.code_config.sft_train.model_name_or_path
+
         llm_bootstrapped_results_list = []
         tried_approaches = []
         if len(study.get_trials()[:-1])>self.cfg.hpo.min_exploration_before_gp:
@@ -583,7 +587,7 @@ class LLMGPSampler(BaseSampler):
                             "metrics": metric,
                             "metrics_desc": metric_desc,
                             "hparam_knowledge": HPARAM_KNOWLEDGE,
-                            "model_name": self.code_config.sft_train.model_name_or_path,
+                            "model_name": model_name,
                             "optimizer": "AdamW", # TODO: set in config
                             "user_task": self.shared_memory.get("user_task"),
                             "data_stats": self.shared_memory.get("dataset_statistics"),
@@ -599,7 +603,7 @@ class LLMGPSampler(BaseSampler):
                     "metrics": metric,
                     "metrics_desc": metric_desc,
                     "hparam_knowledge": HPARAM_KNOWLEDGE,
-                    "model_name": self.code_config.sft_train.model_name_or_path,
+                    "model_name": model_name,
                     "optimizer": "AdamW", # TODO: set in config,
                     "user_task": self.shared_memory.get("user_task"),
                     "data_stats": self.shared_memory.get("dataset_statistics"),
@@ -691,8 +695,8 @@ class LLMGPSampler(BaseSampler):
                         "metrics": metric,
                         "metrics_desc": metric_desc,
                         "hparam_knowledge": HPARAM_KNOWLEDGE,
-                        "model_name": self.code_config.sft_train.model_name_or_path,
-                        "optimizer": "AdamW", # TODO: set in config,
+                        "model_name": model_name,
+                        "optimizer": "AdamW", 
                         "user_task": self.shared_memory.get("user_task"),
                         "data_stats": self.shared_memory.get("dataset_statistics"),
                         "paramwise_result_trends": paramwise_result_trends
@@ -718,7 +722,6 @@ class LLMGPSampler(BaseSampler):
             hpo_result[result.param_name] = result.param_value
 
         if len(study.get_trials()[:-1])==0 and self.cfg.hpo.use_default_params_to_bootstrap:
-            model_name = self.code_config.sft_train.model_name_or_path
             with open(DEFAULT_HPARAMS_PATH, 'r') as f:
                 default_params_dict = json.load(f)
             print(f"Checking default params in {DEFAULT_HPARAMS_PATH} for model {model_name}...")

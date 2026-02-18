@@ -89,6 +89,9 @@ data:
 
   # Name of the column in the dataset that contains the ground truth answer for input prompt
   response_column: "answer"
+
+  # Optional column name for rejected responses in DPO datasets
+  rejected_column: "rejected" 
   
   # Whether to use the dataset for evaluation
   eval_strategy: "no"
@@ -98,27 +101,26 @@ data:
   seed: 42
 
 llm:
-  api_type: "azure" #azure OR openai
+  api_type: "openai" #azure OR openai
 
-  managed_identity: "<INSERT MANAGED IDENTITY IF APPLICABLE>"
-
-  # LLM API for GPT-4 or the other models
-  llm_api_base: "https://aiops-llm-eus.openai.azure.com/"
-  llm_api_version: "2024-12-01-preview"
-
-  embedding_api_base: "https://aiops-llm-eus.openai.azure.com/"
-  embedding_api_version: "2024-12-01-preview"
+  # Deployment name and model 
+  deployment_name: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  model: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  reasoning_deployment_name: "o1"  # o1, o4-mini
+  reasoning_model: "o1"  # o1, o4-mini
 
   # OpenAI API Key for authentication
   # IMPORTANT: Set this via environment variable API_KEY
   api_key: ${oc.env:API_KEY,}
 
-  deployment_name: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
-  model: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  # For Azure OpenAI, set the following parameters. For OpenAI, these can be left as is or removed.
+  managed_identity: "<INSERT MANAGED IDENTITY IF APPLICABLE>"
 
-  # reasoning models
-  reasoning_deployment_name: "o1"  # o1, o4-mini
-  reasoning_model: "o1"  # o1, o4-mini
+  llm_api_base: "<INSERT LLM API BASE URL IF APPLICABLE>"
+  llm_api_version: "<INSERT LLM API VERSION IF APPLICABLE>"
+
+  embedding_api_base: "<INSERT EMBEDDING API BASE URL IF APPLICABLE>"
+  embedding_api_version: "<INSERT EMBEDDING API VERSION IF APPLICABLE>"
 
 plan:
   # planning strategy for the agent
@@ -158,6 +160,8 @@ hpo:
 evaluation:
   # Whether to enable evaluation during hyperparameter optimization
   enable: true
+  # Evaluation function to use during hyperparameter optimization
+  # Modify/Add this function in src/utils/template.py 
   eval_func: "evaluate"
 
   # Evaluation metric for hyperparameter optimization
@@ -167,18 +171,32 @@ evaluation:
 
   # Whether to use LLM for evaluation
   use_llm: True
-  llm_eval_system_prompt: "Given a medical domain problem, the correct answer, and the student's answer, determine if the student's answer is correct. You do not need to solve the problem; simply compare the student's answer with the correct answer and return 'yes' if they match and 'no' if they do not. The correct_answer and student_answer need not exactly match, even if they mean the same thing then return 'yes'. Also if either the option or the answer match between the two, then return 'yes'"
+  llm_eval_system_prompt: "Given a domain problem, the correct answer, and the student's answer, determine if the student's answer is correct. You do not need to solve the problem; simply compare the student's answer with the correct answer and return 'yes' if they match and 'no' if they do not. The correct_answer and student_answer need not exactly match, even if they mean the same thing then return 'yes'. Also if either the option or the answer match between the two, then return 'yes'"
   
   # Whether to compare with base LLM
   # If set to True, the evaluation will compare the model's performance with a base LLM
   base_llm_comparison: False
 
 rag_data:
-  documents_path: "<INSERT PATH TO DOCUMENTS CSV>"      # CSV containing the raw knowledge
-  documents_column: "<INSERT DOCUMENTS COLUMN NAME>"                    # Column with the text to ingest
-  test_dataset: "<INSERT PATH TO TEST DATASET>"
-  test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"             # Column with the prompts
+  # CSV containing the raw knowledge documents to be ingested into the RAG system
+  documents_path: "<INSERT PATH TO DOCUMENTS CSV>"  
+
+  # Column with the text to ingest
+  documents_column: "<INSERT DOCUMENTS COLUMN NAME>"    
+
+  # Path to the test dataset for evaluation of the RAG system         
+  test_dataset: "<INSERT PATH TO TEST DATASET>" 
+
+  # Column with the test prompts for evaluation of the RAG system
+  test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"  
+
+  # Column with ground truth answers for evaluation of the RAG system      
+  test_output_column: "<INSERT TEST OUTPUT COLUMN NAME>"    
+
+  # Name of the collection to be created in the Chroma database for storing the ingested documents  
   collection_name: "<INSERT COLLECTION NAME>"
+
+  # Path to create the Chroma database for the RAG system
   chroma_db_path: "<INSERT PATH TO CREATE CHROMA DATABASE>"
 
 serpapi:

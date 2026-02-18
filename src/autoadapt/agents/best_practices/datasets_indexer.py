@@ -70,8 +70,8 @@ def get_hugginface_embedding(
     :param model_name: The name of the model.
     :return: The Hugging Face embeddings.
     """
-    from langchain_community.embeddings import HuggingFaceEmbeddings
-
+    from langchain_huggingface import HuggingFaceEmbeddings
+    
     return HuggingFaceEmbeddings(model_name=model_name)
 
 def create_indexer(app: str, docs: str, format: str, incremental: bool, save_path: str) -> str:

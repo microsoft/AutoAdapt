@@ -1,7 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
-
 from pydantic import BaseModel, Field
 import requests
 from bs4 import BeautifulSoup
@@ -36,9 +35,14 @@ AGGREGATOR_AGENT_PROMPT = """
 ### Critiques from the Critique Agents
 {critiques}
 
+### Valid Candidates
+{valid_candidates}
+
 ### Instructions for Aggregator Agent
 You are an expert agent with deep domain knowledge in machine learning training pipelines. Your role is to aggregate the proposals from solver agents using your own reasoning capabilities. No external or retrieved knowledge is provided.
 Always prioritize preferences or constraints specified by the data agent or user above all other considerations.
+
+IMPORTANT: You MUST only select from the valid candidates listed above. Do not return any names that are not in the valid candidates list.
 
 Provide a concise and structured response that includes:
 1. Justification for the recommended approach based on logical reasoning and synthesis of the given proposals.
@@ -92,9 +96,17 @@ class AggregatorAgent(BaseWorker):
             for agent_name, critique in critique_results.items()
         )
 
+        # Get valid candidates from the current request
+        current_request = self.shared_memory.get("current_request", None)
+        if current_request is not None and hasattr(current_request, "candidates"):
+            valid_candidates = f"You must only choose from these candidates: {current_request.candidates}"
+        else:
+            valid_candidates = "No specific candidates provided."
+
         prompt = AGGREGATOR_AGENT_PROMPT.format(
             proposals=proposals,
             critiques=critiques,
+            valid_candidates=valid_candidates,
         )
         result = await self.client.invoke(prompt, response_format=SelectionAnswer)
 
@@ -118,6 +130,7 @@ class AggregatorAgent(BaseWorker):
         prompt = AGGREGATOR_AGENT_PROMPT.format(
             proposals=proposals,
             critiques=critiques,
+            valid_candidates="N/A (parameter task)",
         )
         result = await self.client.invoke(prompt, response_format=ParameterAnswer)
 
@@ -140,6 +153,7 @@ class AggregatorAgent(BaseWorker):
         prompt = AGGREGATOR_AGENT_PROMPT.format(
             proposals=proposals,
             critiques=critiques,
+            valid_candidates="N/A (parameter range task)",
         )
         result = await self.client.invoke(prompt, response_format=ParameterRangeAnswer)
 

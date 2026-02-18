@@ -1,96 +1,54 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
-
-import sys
-import logging
-import torch
-from datasets import load_dataset
-from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments, BitsAndBytesConfig
-from peft import get_peft_model, LoraConfig, TaskType, prepare_model_for_kbit_training, PrefixTuningConfig, PeftModel, PeftConfig
-from omegaconf import DictConfig, OmegaConf
-import evaluate
-from datasets import DatasetDict
-import numpy as np
-from hydra.core.global_hydra import GlobalHydra
-from hydra import compose, initialize
-from typing import List, Dict, Any, Optional, Union, Callable, Tuple
 import asyncio
+import contextlib
+import gc
 import json
-
-
-from torch.utils.data import DataLoader, TensorDataset
-import torch.nn.functional as F
-import pandas as pd
 import os
-# from vllm import LLM, SamplingParams
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
-import inspect
-from typing import Any, Optional, Sequence, Union, Dict
-from autogen_ext.models.openai import AzureOpenAIChatCompletionClient
-from autogen_core.models import UserMessage, LLMMessage
-from azure.identity import get_bearer_token_provider, ManagedIdentityCredential
-from pydantic import BaseModel, Field
-
+import evaluate
+import pandas as pd
+import pynvml
+import ray
+import torch
 from accelerate import Accelerator
 from accelerate.utils import gather_object
-
-from tqdm import tqdm
-from autoadapt.utils.llm import ChatCompletionModel, LLM_EVALUATION_PROMPT, LLM_EVALUATION_PROMPT_ResponseClass
-from torch.nn.parallel import DataParallel
-from torch.nn.parallel import DistributedDataParallel
-from vllm import LLM, SamplingParams
-from vllm.lora.request import LoRARequest
-from omegaconf import DictConfig
-
-import pynvml
-
-import gc
-from vllm.distributed.parallel_state import (
-    destroy_model_parallel,
-    destroy_distributed_environment,
-)
-import contextlib
-
-import ray
-import time
-
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from datasets import DatasetDict, load_dataset
+from omegaconf import DictConfig
+from peft import (
+    LoraConfig,
+    PrefixTuningConfig,
+    TaskType,
+    prepare_model_for_kbit_training,
+)
+from torch.nn.parallel import DataParallel, DistributedDataParallel
+from tqdm import tqdm
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from vllm import LLM, SamplingParams
+from vllm.distributed.parallel_state import (
+    destroy_distributed_environment,
+    destroy_model_parallel,
+)
+from vllm.lora.request import LoRARequest
 
+from autoadapt.utils.llm import (
+    ChatCompletionModel,
+    LLM_EVALUATION_PROMPT,
+    LLM_EVALUATION_PROMPT_ResponseClass,
+)
 
-def get_llm_config(model_name: str) -> Tuple[str, str]:
-    """
-    Return (endpoint, model_name) tuple for a logical model alias.
+import nest_asyncio
+nest_asyncio.apply()
 
-    Args:
-        model_name (str): Logical model alias.
-
-    Returns:
-        Tuple[str, str]: (endpoint, model_name)
-    """
-    if model_name == 'gpt4o':
-        return "https://aiops-llm-eus.openai.azure.com/", "gpt-4o"
-
-def get_managed_identity_token_provider():
-    """
-    Return a token provider for Azure Managed-Identity auth.
-
-    Returns:
-        Callable: Token provider function.
-    """
-    credential = DefaultAzureCredential(
-        managed_identity_client_id="insert managed identity here if using Azure OpenAI with Managed Identity authentication"
-    )
-    token_provider = get_bearer_token_provider(
-        credential, "https://cognitiveservices.azure.com/.default"
-    )
-    return token_provider
-
-def get_gpu_utilization() -> Dict[str, float]:
+def get_gpu_utilization() -> Union[Dict[str, float], str]:
     """Get the current GPU memory utilization.
 
     Returns:
-        Dict[str, float]: Dictionary mapping GPU indices to memory utilization percentages.
+        Union[Dict[str, float], str]: Dictionary mapping GPU indices to memory
+            utilization ratios (0.0-1.0), or an error string if NVML fails.
     """
     try:
         # Initialize NVML
@@ -216,16 +174,19 @@ def load_model(
         return model, tokenizer
 
 def evaluate_with_llm(cfg: DictConfig, prompts: List[str], predictions: List[str], ground_truth: List[str]) -> float:
-    """Evaluate the predictions against the ground truth using an LLM.
+    """Evaluate predictions against ground truth using an LLM-as-judge approach.
+
+    Each prediction is independently compared to the corresponding ground truth
+    by invoking the LLM evaluator, and the fraction of correct answers is returned.
 
     Args:
-        cfg (DictConfig): The configuration object.
-        prompts (List[str]): The input prompts.
-        predictions (List[str]): The generated predictions.
-        ground_truth (List[str]): The actual ground truth responses.
+        cfg (DictConfig): The configuration object containing LLM settings.
+        prompts (List[str]): The original input prompts.
+        predictions (List[str]): The model-generated predictions.
+        ground_truth (List[str]): The expected ground truth responses.
 
     Returns:
-        float: The computed accuracy score.
+        float: The accuracy score (0.0-1.0).
     """
     # Use LLM for evaluation
     llm = ChatCompletionModel(cfg)
@@ -261,24 +222,27 @@ def evaluate_with_llm(cfg: DictConfig, prompts: List[str], predictions: List[str
     return correct_count / total if total > 0 else 0.0
 
 def evaluate_with_llm_v2(cfg: DictConfig, prompts: List[str], predictions: List[str], ground_truth: List[str]) -> float:
-    """Evaluate the predictions against the ground truth using an LLM.
+    """Evaluate predictions against ground truth using an LLM-as-judge approach (v2).
+
+    Uses the Azure OpenAI client directly (instead of the autogen wrapper) for
+    evaluation.  Each prediction is compared to the corresponding ground truth
+    and the fraction of correct answers is returned.
 
     Args:
-        cfg (DictConfig): The configuration object.
-        prompts (List[str]): The input prompts.
-        predictions (List[str]): The generated predictions.
-        ground_truth (List[str]): The actual ground truth responses.
+        cfg (DictConfig): The configuration object containing LLM settings.
+        prompts (List[str]): The original input prompts.
+        predictions (List[str]): The model-generated predictions.
+        ground_truth (List[str]): The expected ground truth responses.
 
     Returns:
-        float: The computed accuracy score.
+        float: The accuracy score (0.0-1.0).
     """
-    # Use LLM for evaluation
-    from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+    # Use Azure OpenAI client directly for LLM evaluation
     from openai import AzureOpenAI
 
-    def get_managed_identity_token_provider() -> str:
+    def get_managed_identity_token_provider() -> Callable:
         credential = DefaultAzureCredential(
-            managed_identity_client_id="insert managed identity here if using Azure OpenAI with Managed Identity authentication"
+            managed_identity_client_id=cfg.llm.managed_identity
         )
         token_provider = get_bearer_token_provider(
             credential, "https://cognitiveservices.azure.com/.default"
@@ -287,8 +251,8 @@ def evaluate_with_llm_v2(cfg: DictConfig, prompts: List[str], predictions: List[
 
     token_provider = get_managed_identity_token_provider()
     client = AzureOpenAI(
-        api_version="insert your Azure OpenAI API version here, e.g. '2024-12-01-preview'",
-        azure_endpoint="insert your Azure OpenAI endpoint here",
+        api_version=cfg.llm.llm_api_version,
+        azure_endpoint=cfg.llm.llm_api_base,
         azure_ad_token_provider=token_provider,
     )
     correct_count = 0
@@ -304,7 +268,7 @@ def evaluate_with_llm_v2(cfg: DictConfig, prompts: List[str], predictions: List[
                 "generated_response": predictions[i]                
             })
             response = client.chat.completions.create(
-                model="gpt-4o",  # model = "deployment_name".
+                model=cfg.llm.deployment_name,  # model = "deployment_name".
                 messages=[
                     {"role": "user", "content": prompt},
                 ],
@@ -411,9 +375,15 @@ def get_model(
                 quantization_config = None
 
     token = os.environ.get("HF_ACCESS_TOKEN", "")
+    
+    if hasattr(cfg, "sft_train"):
+        model_name_or_path = cfg.sft_train.model_name_or_path
+    else:
+        model_name_or_path = cfg.dpo_train.model_name_or_path
+
     if token=="":
         model = AutoModelForCausalLM.from_pretrained(
-            cfg.sft_train.model_name_or_path,
+            model_name_or_path,
             quantization_config=quantization_config,
             trust_remote_code=True,
             torch_dtype="auto",
@@ -421,7 +391,7 @@ def get_model(
         )
     else:
         model = AutoModelForCausalLM.from_pretrained(
-            cfg.sft_train.model_name_or_path,
+            model_name_or_path,
             token=token,
             quantization_config=quantization_config,
             trust_remote_code=True,
@@ -460,27 +430,25 @@ def evaluate_model(
     cfg: DictConfig, 
     trained: str = "trained"
 ) -> float:
-    """
-    Evaluate a model on the test set in batches, print predictions, save CSV, and return LLM accuracy.
+    """Evaluate a model on the test set, save predictions to CSV, and return LLM accuracy.
 
     Args:
-        model_path (Any): The path or name of model to evaluate.
+        model_path (str): The path or name of the model to evaluate.
         tokenizer (Any): The tokenizer to use.
-        tokenize (Callable): The tokenization function.
-        user_dataset (DatasetDict): The dataset to evaluate on.
-        cfg (DictConfig): The configuration object.
-        batch_size (int, optional): The batch size for evaluation. Defaults to 16.
-        trained (str, optional): The training status of the model. Defaults to "trained".
+        user_dataset (DatasetDict): The dataset containing 'prompt' and 'completion' fields.
+        cfg (DictConfig): The configuration object (must have general.use_gpu, general.output_path).
+        trained (str, optional): Label for the model status ('trained' or 'base'). Defaults to "trained".
 
     Returns:
-        float: The LLM evaluation accuracy.
+        float: The LLM evaluation accuracy (0.0-1.0).
     """
 
     prompts = user_dataset["prompt"]
     completions = user_dataset["completion"]
 
     if cfg.general.use_gpu:
-        predictions = get_predictions_vllm(prompts, model_path, tensor_parallelism=True if trained == "base" else False) #Tensor Parallelism does not work with quantized models
+        # Tensor parallelism does not work with quantized models
+        predictions = get_predictions_vllm(prompts, model_path, tensor_parallelism=(trained == "base"))
     else:
         predictions = get_predictions_cpu(prompts, model_path, tokenizer)
 
@@ -490,6 +458,7 @@ def evaluate_model(
         "ground_truth": completions
     })
 
+    # Save predictions alongside ground truth for inspection
     df.to_csv(os.path.join(cfg.general.output_path, f"{trained}_{os.path.basename(model_path)}_test_predictions.csv"), index=False)
     result = evaluate_with_llm(cfg, prompts, predictions, completions)
 
@@ -502,27 +471,27 @@ def evaluate_model_v2(
     cfg: DictConfig, 
     trained: str = "trained"
 ) -> float:
-    """
-    Evaluate a model on the test set in batches, print predictions, save CSV, and return LLM accuracy.
+    """Evaluate a model on the test set, save predictions to CSV, and return LLM accuracy (v2).
+
+    Uses the v2 LLM evaluator (Azure OpenAI client directly).
 
     Args:
-        model_path (Any): The path or name of model to evaluate.
+        model_path (str): The path or name of the model to evaluate.
         tokenizer (Any): The tokenizer to use.
-        tokenize (Callable): The tokenization function.
-        user_dataset (DatasetDict): The dataset to evaluate on.
-        cfg (DictConfig): The configuration object.
-        batch_size (int, optional): The batch size for evaluation. Defaults to 16.
-        trained (str, optional): The training status of the model. Defaults to "trained".
+        user_dataset (DatasetDict): The dataset containing 'prompt' and 'completion' fields.
+        cfg (DictConfig): The configuration object (must have general.use_gpu, general.output_path).
+        trained (str, optional): Label for the model status ('trained' or 'base'). Defaults to "trained".
 
     Returns:
-        float: The LLM evaluation accuracy.
+        float: The LLM evaluation accuracy (0.0-1.0).
     """
 
     prompts = user_dataset["prompt"]
     completions = user_dataset["completion"]
 
     if cfg.general.use_gpu:
-        predictions = get_predictions_vllm(prompts, model_path, tensor_parallelism=True if trained == "base" else False) #Tensor Parallelism does not work with quantized models
+        # Tensor parallelism does not work with quantized models
+        predictions = get_predictions_vllm(prompts, model_path, tensor_parallelism=(trained == "base"))
     else:
         predictions = get_predictions_cpu(prompts, model_path, tokenizer)
 
@@ -532,6 +501,7 @@ def evaluate_model_v2(
         "ground_truth": completions
     })
 
+    # Save predictions alongside ground truth for inspection
     df.to_csv(os.path.join(cfg.general.output_path, f"{trained}_{os.path.basename(model_path)}_test_predictions.csv"), index=False)
     result = evaluate_with_llm_v2(cfg, prompts, predictions, completions)
 
@@ -542,6 +512,7 @@ def load_user_data(
     test_dataset: Optional[str] = None,
     prompt_column: str = "question",
     completion_column: str = "answer",
+    rejected_column: Optional[str] = None,
     test_ratio: float = 0.2,
     validation_ratio: float = 0.1,
     seed: int = 42,
@@ -554,25 +525,27 @@ def load_user_data(
     cfg: DictConfig = None
 ) -> DatasetDict:
     """
-    Load and prepare dataset for SFT with prompt and completion format.
+    Load and prepare dataset for SFT/DPO with prompt and completion format.
     
     Args:
-        dataset_name: Name or path of the dataset
-        test_dataset: Optional separate test dataset path
-        prompt_column: Column to use as prompt
-        completion_column: Column to use as completion
-        test_ratio: Ratio for test set if splitting is needed
-        validation_ratio: Ratio for validation set if splitting is needed
-        seed: Random seed for reproducibility
-        debug: If True, loads a small subset for debugging
-        data_filter_fn: Optional function to filter dataset
-        dataset_format: Format of the dataset ("hf_dataset" or other)
-        train_split: Name of train split
-        validation_split: Name of validation split
-        test_split: Name of test split
+        dataset_name (str): Name or path of the dataset.
+        test_dataset (Optional[str]): Optional separate test dataset path.
+        prompt_column (str): Column name to use as prompt.
+        completion_column (str): Column name to use as completion.
+        test_ratio (float): Ratio for test set if splitting is needed.
+        validation_ratio (float): Ratio for validation set if splitting is needed.
+        seed (int): Random seed for reproducibility.
+        debug (bool): If True, loads a small subset for debugging.
+        data_filter_fn (Optional[Callable]): Optional function to filter the dataset.
+        dataset_format (str): Format of the dataset ("hf_dataset" or other, e.g. "csv").
+        train_split (str): Name of the train split.
+        validation_split (str): Name of the validation split.
+        test_split (str): Name of the test split.
+        rejected_column (Optional[str]): Column name to use as rejected responses.
+        cfg (DictConfig): Configuration object (currently unused, reserved for future use).
     
     Returns:
-        DatasetDict with formatted train, validation, and test splits
+        DatasetDict: Dataset with formatted train, validation, and test splits.
     """
     # Load dataset with appropriate format
     if dataset_format == "hf_dataset":
@@ -580,12 +553,13 @@ def load_user_data(
     else:
         dataset = load_dataset(dataset_format, data_files=dataset_name)
     
-    # Function to format dataset for SFT
-    def format_for_sft(dataset):
+    # Function to format dataset for SFT/DPO
+    def format_data(dataset):
         return dataset.map(
             lambda example: {
                 "prompt": example[prompt_column],
-                "completion": example[completion_column]
+                "completion": example[completion_column],
+                "rejected": example[rejected_column] if rejected_column else None
             }
         )
     
@@ -614,9 +588,9 @@ def load_user_data(
             validation_dataset = dataset[validation_split]
         
         # Format all splits
-        train_dataset = format_for_sft(train_dataset)
-        validation_dataset = format_for_sft(validation_dataset)
-        test_dataset = format_for_sft(test_dataset)
+        train_dataset = format_data(train_dataset)
+        validation_dataset = format_data(validation_dataset)
+        test_dataset = format_data(test_dataset)
 
         # Create final dataset dictionary
         result = DatasetDict({
@@ -639,9 +613,9 @@ def load_user_data(
         validation_dataset = train_val_split["test"]
         
         # Format all splits
-        train_dataset = format_for_sft(train_dataset)
-        validation_dataset = format_for_sft(train_val_split["test"])
-        test_dataset = format_for_sft(test_data["train"])
+        train_dataset = format_data(train_dataset)
+        validation_dataset = format_data(train_val_split["test"])
+        test_dataset = format_data(test_data["train"])
 
         # Create dataset with train, validation, and test
         result = DatasetDict({
@@ -664,14 +638,73 @@ def load_user_data(
 
     return result
 
-def get_tokenizer(model_name_or_path):
+def load_test_data(
+    test_dataset: Optional[str] = None,
+    prompt_column: str = "question",
+    completion_column: str = "answer",
+    seed: int = 42,
+    debug: bool = False,
+    data_filter_fn: Optional[Callable] = None,
+    dataset_format: str = "csv",
+    cfg: DictConfig = None
+) -> DatasetDict:
+    """Load and prepare a test dataset with prompt and completion format.
+    
+    Args:
+        test_dataset (Optional[str]): Path to the test dataset.
+        prompt_column (str): Column name to use as prompt.
+        completion_column (str): Column name to use as completion.
+        seed (int): Random seed for reproducibility (unused, kept for API consistency).
+        debug (bool): If True, loads a small subset for debugging.
+        data_filter_fn (Optional[Callable]): Optional function to filter the dataset.
+        dataset_format (str): Format of the dataset ("hf_dataset" or other, e.g. "csv").
+        cfg (DictConfig): Configuration object (currently unused, reserved for future use).
+    
+    Returns:
+        DatasetDict: Dataset with a formatted 'test' split.
+    """
+    # Load dataset with appropriate format
+    if dataset_format == "hf_dataset":
+        dataset = load_dataset(test_dataset)
+    else:
+        dataset = load_dataset(dataset_format, data_files=test_dataset)
+    
+    # Function to format dataset
+    def format_data(dataset):
+        return dataset.map(
+            lambda example: {
+                "prompt": example[prompt_column],
+                "completion": example[completion_column]
+            }
+        )
+
+    test_dataset = format_data(dataset)
+
+    # Create test dataset
+    result = DatasetDict({
+        "test": test_dataset
+    })
+
+    # Create smaller subset for debugging
+    if debug:
+        result = DatasetDict({
+            "test": result["test"].select(range(5)),
+        })
+    
+    # Apply filter if provided
+    if data_filter_fn:
+        result = data_filter_fn(result)
+
+    return result
+
+def get_tokenizer(model_name_or_path: str) -> Any:
     """Get tokenizer for the specified model.
     
     Args:
         model_name_or_path (str): Name or path of the model.
         
     Returns:
-        Any: The loaded tokenizer.
+        Any: The loaded tokenizer with pad_token set to eos_token.
     """
     token = os.environ.get("HF_ACCESS_TOKEN", "")
     if token=="":
@@ -730,7 +763,7 @@ def get_predictions_cpu(prompts: List[str], model_path: str, tokenizer: Any) -> 
         # Generate responses
         with torch.no_grad():
             generated_ids = model.generate(
-                **model.inputs,
+                **model_inputs,
                 max_new_tokens=32768
             )
         
@@ -738,7 +771,7 @@ def get_predictions_cpu(prompts: List[str], model_path: str, tokenizer: Any) -> 
         all_generated_parts = []
         for i, output_ids in enumerate(generated_ids):
             # Extract only the generated part (excluding the prompt)
-            prompt_length = model.inputs["input_ids"][i].size(0)
+            prompt_length = model_inputs["input_ids"][i].size(0)
             generated_part = output_ids[prompt_length:].tolist()
             all_generated_parts.append(generated_part)
             
@@ -747,7 +780,7 @@ def get_predictions_cpu(prompts: List[str], model_path: str, tokenizer: Any) -> 
         predictions.extend(batch_predictions)
         
         # Free up memory
-        del model.inputs, generated_ids, all_generated_parts
+        del model_inputs, generated_ids, all_generated_parts
         torch.cuda.empty_cache()
 
     return predictions
@@ -825,8 +858,8 @@ def get_predictions_vllm(
         List[str]: List of generated answer texts.
     """
     model, tokenizer = load_model(baseModelPath, gpu_id=None, tensor_parallelism=tensor_parallelism)
-    answers = []
     
+    # Build input texts by applying chat template where available
     all_input_texts = []
     all_output_texts = []
     for i in range(len(questions)):
@@ -859,75 +892,6 @@ def get_predictions_vllm(
 
     return all_output_texts
 
-def get_llm_output(endpoint: str, model_name: str, messages: List[Dict[str, Any]]) -> str:
-    """
-    Robust wrapper around AzureOpenAI chat completion with retries.
-
-    Args:
-        endpoint (str): Azure endpoint.
-        model_name (str): Model name.
-        messages (List[Dict[str, Any]]): List of chat messages.
-
-    Returns:
-        str: LLM output string.
-    """
-    from openai import AzureOpenAI
-    token_provider = get_managed_identity_token_provider()
-    client = AzureOpenAI(
-        api_version="2025-01-01-preview",
-        azure_endpoint=endpoint,
-        azure_ad_token_provider=token_provider
-    )
-    retry = 20
-    response = None
-    while retry > 0:
-        try:
-            response = client.chat.completions.create(
-                model=model_name,
-                messages=messages,
-                temperature=0,
-            )
-            break
-        except Exception as e:
-            if "InvalidRequestError" in str(type(e)) or "invalid_request_error" in str(e).lower():
-                print(f"Invalid Request Error: {e}")
-                print("Token length exceeded. Query skipped.")
-                return None
-            elif "RateLimitError" in str(type(e)) or "rate_limit" in str(e).lower():
-                if "Please retry after " in str(e):
-                    try:
-                        extracted_sleep_time = int(str(e).split('after ')[-1].split()[0])
-                        print(f"\nWaiting for {extracted_sleep_time} seconds due to rate limit")
-                        time.sleep(extracted_sleep_time)
-                    except (ValueError, IndexError):
-                        print(f"Rate limit error: {e}. Waiting for 10 seconds.")
-                        time.sleep(10)
-                else:
-                    print(f"Rate limit error: {e}. Waiting for 10 seconds.")
-                    time.sleep(10)
-            elif "ServiceUnavailableError" in str(type(e)) or "service_unavailable" in str(e).lower():
-                print(f"Service Unavailable: {e}. Waiting for 5 seconds.")
-                time.sleep(5)
-            elif "Timeout" in str(type(e)) or "timeout" in str(e).lower():
-                print(f"Request timed out: {e}")
-                retry -= 1
-            elif "AuthenticationError" in str(type(e)) or "authentication" in str(e).lower():
-                print(f"OpenAI API returned an Authentication Error: {e}")
-                retry -= 1
-            elif "APIConnectionError" in str(type(e)) or "connection" in str(e).lower():
-                print(f"Failed to connect to OpenAI API: {e}")
-                retry -= 1
-            else:
-                print(f"API Error: {e}")
-                retry -= 1
-                time.sleep(2)
-    if response and hasattr(response, 'choices') and len(response.choices) > 0:
-        return response.choices[0].message.content
-    else:
-        print("Failed to get a valid response after multiple retries")
-        return "no"
-
-
 def evaluate_model_custom(
     model_path: str, 
     tokenizer: Any, 
@@ -956,7 +920,8 @@ def evaluate_model_custom(
     completions = user_dataset["completion"]
 
     if cfg.general.use_gpu:
-        predictions = get_predictions_vllm(prompts, model_path, tensor_parallelism=True if trained == "base" else False) #Tensor Parallelism does not work with quantized models
+        # Tensor parallelism does not work with quantized models
+        predictions = get_predictions_vllm(prompts, model_path, tensor_parallelism=(trained == "base"))
     else:
         predictions = get_predictions_cpu(prompts, model_path, tokenizer)
 
@@ -966,17 +931,18 @@ def evaluate_model_custom(
         "ground_truth": completions
     })
 
+    # Save predictions alongside ground truth for inspection
     df.to_csv(os.path.join(cfg.general.output_path, f"{trained}_{os.path.basename(model_path)}_test_predictions.csv"), index=False)
 
+    # Re-read from DataFrame to ensure consistent list types for the eval function
     prompts = df["prompt"].tolist()
     predictions = df["predicted_response"].tolist()
     completions = df["ground_truth"].tolist()
-    result = eval_func(prompts, predictions, completions, system_prompt=cfg.evaluation.get("llm_eval_system_prompt",""))
+    result = eval_func(cfg, prompts, predictions, completions, system_prompt=cfg.evaluation.get("llm_eval_system_prompt",""))
 
     return result
 
-
-def evaluate(prompts: List[str], predictions: List[str], completions: List[str], system_prompt: str = "") -> float:
+def evaluate(cfg: DictConfig, prompts: List[str], predictions: List[str], completions: List[str], system_prompt: str = "") -> float:
     """Evaluate predictions against ground truth using LLM-based answer matching.
 
     Args:
@@ -987,12 +953,11 @@ def evaluate(prompts: List[str], predictions: List[str], completions: List[str],
 
     Returns:
         float: Accuracy score as a ratio of correct answers to total questions.
-    """
-    endpoint, model_name = get_llm_config("gpt4o")
-   
-    # df = pd.read_csv('./data/test.csv')
+    """   
     prompts = prompts
     gt_answers = completions
+
+    llm = ChatCompletionModel(cfg)
    
     from tqdm import tqdm
     total = 0
@@ -1016,7 +981,16 @@ def evaluate(prompts: List[str], predictions: List[str], completions: List[str],
             {'role': 'user', 'content': f'Problem: {question}\n\nCorrect Answer: {gt_answer}\n\nStudent Answer: {output}'}
         ]
         try:
-            output = get_llm_output(endpoint, model_name, prompt)
+            output = asyncio.run(llm.invoke(
+                LLM_EVALUATION_PROMPT,
+                prompt_args={
+                    "question": prompts[i] if i < len(prompts) else "",
+                    "ground_truth": gt_answers[i] if i < len(gt_answers) else "",
+                    "generated_response": predictions[i] if i < len(predictions) else ""
+                },
+                response_format=LLM_EVALUATION_PROMPT_ResponseClass,
+                source="Evaluator"
+            ))
         except:
             output = "no"
         if output.strip().lower() == 'yes':

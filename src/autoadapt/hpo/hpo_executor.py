@@ -1,7 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
-
 import code
 import contextlib
 import copy
@@ -271,7 +270,7 @@ class HpoExecutor(Executor):
             DEFAULT_HPARAMS_PATH = os.path.join(BASE_DIR, "../config/default_params_to_bootstrap.json")
             with open(DEFAULT_HPARAMS_PATH, 'r') as f:
                 default_params_dict = json.load(f)
-            model_name = code_config.sft_train.model_name_or_path
+            model_name = code_config.dpo_train.model_name_or_path if step.name == "dpo" else code_config.sft_train.model_name_or_path
             default_config = default_params_dict.get(model_name, {})
         else:
             default_config = {}

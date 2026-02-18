@@ -1,50 +1,18 @@
 general:
-  # Path to the main repository directory
-  # Replace with the path to your local or remote AutoAdapt project
-  project_path: /path/to/your/project
-
-  # task description
-  task_description: "Question Answering"
-
-  # domain description, E.g 'math', 'finance', 'healthcare'.
-  domain: "general"
-
-  # Path to the directory where the output files will be saved and used as the workspace for auto-adaptation
-  workspace_path: ${general.project_path}/workspace
-
-  # Path to saved model outputs
-  output_path: ${general.project_path}/outputs
-  
-  # Path to log
-  logs_path: ${general.output_path}/logs
-
-  # Path to cache directory
-  cache_path: ${general.output_path}/cache
-
-  # debug mode
-  debug: false
-
-  # save model
-  save_model: true
-
-  # gpu
-  # Set to true if you want to use GPU for training and inference
-  use_gpu: true
-
-agent:
-  # Path to the directory where the agent's data will be stored
-  # Replace with the path to the model database path
-  models_data_database_path: ${general.project_path}/../data/models_data_database
+  project_path: "/path/to/your/project_directory"
+  output_path: "${general.project_path}/outputs"
+  logs_path: "${general.output_path}/logs" 
+  debug: true
 
 data:
-  dataset_name_or_path: "weijie210/gsm8k_dpo"
-  dataset_train_split: "train"
-  dataset_test_split: "test"
+  dataset_name_or_path: "<INSERT DATASET NAME OR PATH HERE>"
+  dataset_train_split: "train" # Split name for training data
+  dataset_test_split: "test" # Split name for test data
   dataset_eval_split: "validation"  # Split name for validation data
-  dataset_format: "hf_dataset" # Format of the dataset (hf_dataset or csv, etc.)
-  input_column: "prompt"
-  response_column: "chosen"
-  rejected_column: "rejected"
+  dataset_format: "csv" # Format of the dataset (hf_dataset or csv, etc.)
+  input_column: "prompt" # Column name for input questions
+  response_column: "chosen" # Column name for ground truth responses for training and evaluation
+  rejected_column: "rejected" # Column name for rejected responses for training
   eval_strategy: "no"
   seed: 42
   test_ratio: 0.01
@@ -68,32 +36,49 @@ lora:
   lora_r: 8
   lora_alpha: 8
   lora_dropout: 0.0
-  # quantization: True
-  # quantization_type: "int4"  
   quantization: False
-  quantization_type: "int4"
+  quantization_type: "int4" # Set to int4 or int8 if quantization is enabled
 
 llm:
-  api_type: "azure"
-  managed_identity: "insert-your-managed-identity-guid-here"
+  api_type: "openai" #azure OR openai
 
-  # LLM API for GPT-4 or the other models
-  llm_api_base: "insert-your-llm-api-base-url-here"
-  llm_api_version: "insert-your-llm-api-version-here"
+  # Deployment name and model 
+  deployment_name: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  model: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  reasoning_deployment_name: "o1"  # o1, o4-mini
+  reasoning_model: "o1"  # o1, o4-mini
 
-  # gpt-4/gpt-4; gpt-4-32k/gpt-4-32k; gpt-4o/gpt-4o; gpt-4o-mini/gpt-4o-mini; gpt-35-turbo/gpt-35-turbo
-  # Note that using a smaller model may result in some instruction-following issues.
-  deployment_name: "insert-your-deployment-name-here"
-  model: "insert-your-model-name-here"
+  # OpenAI API Key for authentication
+  # IMPORTANT: Set this via environment variable API_KEY
+  api_key: ${oc.env:API_KEY,}
 
-  # Text embedding API
-  embedding_api_base: "insert your-embedding-api-base-url-here"
-  embedding_api_version: "insert-your-embedding-api-version-here"
+  # For Azure OpenAI, set the following parameters. For OpenAI, these can be left as is or removed.
+  managed_identity: "<INSERT MANAGED IDENTITY IF APPLICABLE>"
+
+  llm_api_base: "<INSERT LLM API BASE URL IF APPLICABLE>"
+  llm_api_version: "<INSERT LLM API VERSION IF APPLICABLE>"
+
+  embedding_api_base: "<INSERT EMBEDDING API BASE URL IF APPLICABLE>"
+  embedding_api_version: "<INSERT EMBEDDING API VERSION IF APPLICABLE>"
 
 evaluation:
+  # Whether to enable evaluation during hyperparameter optimization
+  enable: true
+  # Evaluation function to use during hyperparameter optimization
+  # Modify/Add this function in src/utils/template.py 
+  eval_func: "evaluate"
+
+  # Evaluation metric for hyperparameter optimization
   metrics:
-    - bleu
-  use_llm: True  # Whether to use the LLM for evaluation
-  base_llm_comparison: False  # Whether to use the base LLM for comparison
+    #- bleu
+    - trained_model_accuracy
+
+  # Whether to use LLM for evaluation
+  use_llm: True
+  llm_eval_system_prompt: "Given a domain problem, the correct answer, and the student's answer, determine if the student's answer is correct. You do not need to solve the problem; simply compare the student's answer with the correct answer and return 'yes' if they match and 'no' if they do not. The correct_answer and student_answer need not exactly match, even if they mean the same thing then return 'yes'. Also if either the option or the answer match between the two, then return 'yes'"
+  
+  # Whether to compare with base LLM
+  # If set to True, the evaluation will compare the model's performance with a base LLM
+  base_llm_comparison: False
 
 hpo_runtime: False  # Whether this is being run in an HPO (hyperparameter optimization) context

@@ -5,39 +5,51 @@ general:
   logs_path: "${general.output_path}/logs" 
   debug: true
 
-
 rag_data:
-  documents_path: "./data/rag_pw_context.csv"      # CSV containing the raw knowledge
-  documents_column: "text"                    # Column with the text to ingest
-  test_dataset: "./data/pw_test.jsonl"
-  test_input_column: "question"             # Column with the prompts
-  collection_name: "rag_pw_collection"
-  chroma_db_path: "./chroma_db"
+  # CSV containing the raw knowledge documents to be ingested into the RAG system
+  documents_path: "<INSERT PATH TO DOCUMENTS CSV>"  
+
+  # Column with the text to ingest
+  documents_column: "<INSERT DOCUMENTS COLUMN NAME>"    
+
+  # Path to the test dataset for evaluation of the RAG system         
+  test_dataset: "<INSERT PATH TO TEST DATASET>" 
+
+  # Column with the test prompts for evaluation of the RAG system
+  test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"  
+
+  # Column with ground truth answers for evaluation of the RAG system      
+  test_output_column: "<INSERT TEST OUTPUT COLUMN NAME>"    
+
+  # Name of the collection to be created in the Chroma database for storing the ingested documents  
+  collection_name: "<INSERT COLLECTION NAME>"
+
+  # Path to create the Chroma database for the RAG system
+  chroma_db_path: "<INSERT PATH TO CREATE CHROMA DATABASE>"
 
 rag_params:
   retriever_top_k: 1
   embedding_model: "text-embedding-3-large"
   base_model_path: "Qwen/Qwen2.5-Math-1.5B-Instruct"  # Path to the base model for RAG
-  # prompt_template: |
-  #   You are a helpful assistant, designed to answer pre-engineering math questions. Please reason step by step, and put your final answer within \\boxed. You may refer to the following sample questions and answers.
-  #   Context:
-  #   {context}
-  #   Question: {question}
-  #   Answer:
 
 llm:
-  api_type: "azure"
-  managed_identity: "insert-your-managed-identity-guid-here"
+  api_type: "openai" #azure OR openai
 
-  # LLM API for GPT-4 or the other models
-  llm_api_base: "insert-your-llm-api-base-url-here"
-  llm_api_version: "insert-your-llm-api-version-here"
+  # Deployment name and model 
+  deployment_name: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  model: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  reasoning_deployment_name: "o1"  # o1, o4-mini
+  reasoning_model: "o1"  # o1, o4-mini
 
-  # gpt-4/gpt-4; gpt-4-32k/gpt-4-32k; gpt-4o/gpt-4o; gpt-4o-mini/gpt-4o-mini; gpt-35-turbo/gpt-35-turbo
-  # Note that using a smaller model may result in some instruction-following issues.
-  deployment_name: "insert-your-deployment-name-here"
-  model: "insert-your-model-name-here"
+  # OpenAI API Key for authentication
+  # IMPORTANT: Set this via environment variable API_KEY
+  api_key: ${oc.env:API_KEY,}
 
-  # Text embedding API
-  embedding_api_base: "insert-your-llm-api-base-url-here"
-  embedding_api_version: "insert-your-llm-api-version-here"
+  # For Azure OpenAI, set the following parameters. For OpenAI, these can be left as is or removed.
+  managed_identity: "<INSERT MANAGED IDENTITY IF APPLICABLE>"
+
+  llm_api_base: "<INSERT LLM API BASE URL IF APPLICABLE>"
+  llm_api_version: "<INSERT LLM API VERSION IF APPLICABLE>"
+
+  embedding_api_base: "<INSERT EMBEDDING API BASE URL IF APPLICABLE>"
+  embedding_api_version: "<INSERT EMBEDDING API VERSION IF APPLICABLE>"
