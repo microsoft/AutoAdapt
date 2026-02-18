@@ -8,7 +8,13 @@ Large language models (LLMs) excel in open domains but struggle in specialized s
 
 ## Installation and Quick Start
 
-To install AutoAdapt, execute the following command:
+We recommend using a conda environment:
+
+```bash
+conda create --name autoadapt python=3.12.3
+```
+
+To install AutoAdapt, execute the following command, after cloning the repository:
 
 ```bash
 pip install .
@@ -16,18 +22,28 @@ pip install .
 
 ## Usage
 
+AutoAdapt supports **two ways of usage**:
+1. A **Command Line Interface (CLI)** 
+2. A **React-based UI** that runs locally in your browser
+
+Choose the option that best fits your needs.
+
+### Option 1: Use AutoAdapt via CLI
+
 Follow the steps below to configure and run AutoAdapt:
 
-1. Navigate to the `app/sample` directory and create a `data` subdirectory. Place your training dataset, test dataset, and RAG context files within this folder.
+1. Navigate to the `app/sample` directory and create a `data` subdirectory. Place your training dataset, test dataset, and RAG context files (if needed) within this folder.
 
 2. Update the configuration file located at `app/sample/conf/config.yaml` with the following:
    - Path to the project directory
-   - Paths to the respective datasets
+   - Paths to the respective datasets and context documents
    - Column nomenclature specifications
+   - Other optional configurations
 
-3. Set the OpenAI API and Serp API Key:
+3. Set the Hugging Face access token, OpenAI API Key and Serp API Key:
 
    ```bash
+   export HF_ACCESS_TOKEN="your_hf_token"
    export API_KEY="your_openai_key"
    export SERPAPI_KEY="your_serpapi_key"
    ```
@@ -41,6 +57,27 @@ Follow the steps below to configure and run AutoAdapt:
    ```bash
    python3 run.py
    ```
+
+### Option 2: Use AutoAdapt via the UI 
+
+Follow the steps below to configure and run AutoAdapt UI:
+
+1. Ensure that [Node.js](https://nodejs.org/en/download) and [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) is installed.
+
+2. Navigate to `app/react` and run the `setup.sh` file:
+   ```bash
+   cd app/react
+   bash setup.sh
+   ```
+
+3. Once the servers have started, run the following command:
+   ```bash
+   bash start.sh
+   ```
+
+4. Open browser and navigate to http://localhost:8080.
+
+Note: The templates provided in `src/autoadapt/template` can also be directly used by navigating to the required directory (e.g. `src/autoadapt/template\sft`) and changing the config file (e.g. `src/autoadapt/template\sft\conf\config.yaml`) within the directory, for domain-adaptation of LLM on hyperparameters chosen by the user.
 
 ## Intended Use
 
