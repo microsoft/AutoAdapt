@@ -32,7 +32,7 @@ fi
 
 python main.py &
 BACKEND_PID=$!
-echo -e "${GREEN}Backend running on http://localhost:5000 (PID: $BACKEND_PID)${NC}"
+echo -e "${GREEN}Backend running on http://localhost:5001 (PID: $BACKEND_PID)${NC}"
 
 # Wait for backend to start
 sleep 2
@@ -40,28 +40,16 @@ sleep 2
 # Start Frontend
 echo -e "${BLUE}Starting Frontend...${NC}"
 cd "$SCRIPT_DIR/frontend"
-
-if [ ! -d "node_modules" ]; then
-    echo -e "${YELLOW}node_modules missing - installing dependencies...${NC}"
-    npm install
-
-    if [ $? -ne 0 ]; then
-        echo -e "${RED}✗ Failed to install frontend dependencies${NC}"
-        kill $BACKEND_PID 2>/dev/null
-        exit 1
-    fi
-fi
-
 npm run dev &
 FRONTEND_PID=$!
-echo -e "${GREEN}Frontend running on http://localhost:5173 (PID: $FRONTEND_PID)${NC}"
+echo -e "${GREEN}Frontend running on http://localhost:8080 (PID: $FRONTEND_PID)${NC}"
 
 echo ""
 echo -e "${YELLOW}======================================"
 echo "  AutoAdapt UI is running!"
 echo "======================================"
-echo -e "Backend:  http://localhost:5000"
-echo -e "Frontend: http://localhost:5173"
+echo -e "Backend:  http://localhost:5001"
+echo -e "Frontend: http://localhost:8080"
 echo ""
 echo "Press Ctrl+C to stop both servers"
 echo -e "======================================${NC}"
