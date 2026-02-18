@@ -1,4 +1,4 @@
-## General Training Hyperparameters
+## General Training Hyperparameters for Supervised Finetuning (SFT) and Direct Preference Optimization (DPO)
 
 ### per_device_train_batch_size
 
@@ -68,3 +68,33 @@ Typical range: 3–10.
     * Use quantization for efficiency.
     * Ensure compatibility with your framework and hardware.
     * Common options: None, int8, nf4, fp4.
+
+## DPO-Specific Hyperparameter
+
+### DPO Beta (dpo_train.beta)
+
+* Description: Scaling factor that controls the strength of preference optimization in Direct Preference Optimization (DPO). It balances how strongly the model is pushed to prefer “chosen” responses over “rejected” ones relative to the reference model.
+
+* Impact: Acts like a temperature / weighting on the preference loss.
+Lower beta → softer preference updates, model stays closer to the reference model.
+Higher beta → stronger preference pressure, model more aggressively fits the preference data.
+Directly affects training stability, overfitting risk, and how much the model deviates from its original behavior.
+
+* Best Practices:
+    * Start with beta = 0.1, which is a widely used and stable default.
+    * Increase beta if:
+        * Preference data is high-quality, consistent, and low-noise.
+        * You want stronger alignment with human or task-specific preferences.
+
+    * Decrease beta if:
+        * Preference data is noisy, sparse, or partially inconsistent.
+        * You observe training instability or degraded generalization.
+
+    * Tune beta jointly with:
+        * learning_rate (higher beta often benefits from slightly lower LR).
+        * LoRA capacity (lora_r, lora_alpha), since higher-capacity adapters can absorb stronger preference signals.
+
+    * Typical range: 0.1 – 1.0
+        * 0.1–0.3: conservative, stable alignment
+        * 0.3–0.7: moderate preference shaping
+        * 0.7–1.0: aggressive preference enforcement (use with caution)

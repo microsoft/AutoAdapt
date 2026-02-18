@@ -32,7 +32,7 @@ from autoadapt.utils.llm import ChatCompletionModel
 
 # Get the absolute path to acg.json relative to this script
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-KNOWLEDGE_PATH = os.path.join(BASE_DIR, "../config/knowledge_sft.md")
+KNOWLEDGE_PATH = os.path.join(BASE_DIR, "../config/knowledge.md")
 
 RESEARCH_AGENT_PROMPT = """
 ### Task Description
