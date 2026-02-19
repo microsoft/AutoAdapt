@@ -41,7 +41,7 @@ def run(cfg: DictConfig, **kwargs: Any):
     print(f"Average Accuracy: {eval_score:.3f}")
 
     result = {
-        "average_accuracy": acc,
+        "average_accuracy": eval_score,
     }
 
     return result

@@ -220,7 +220,12 @@ def create_indexer_from_documents(app: str, docs: str, format: str, incremental:
     return db_file_path
 
 if __name__=="__main__":
-    data_file_path = "C:\\Users\\ansonbastos\\OneDrive - Microsoft\\Desktop\\projects\\AutoAdapt\\AutoAdaptv1\\hf_datasets\\datasets_with_eval_question-answering_math_100_sample.json"
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data_file_path", type=str, required=True, help="Path to the dataset JSON file")
+    args = parser.parse_args()
+
+    data_file_path = args.data_file_path
     save_path = "./vectordb"
     format = 'json'
     create_indexer('AutoAdapt', data_file_path, format, False, save_path)

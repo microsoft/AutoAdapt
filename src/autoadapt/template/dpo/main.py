@@ -152,6 +152,9 @@ def run(cfg: DictConfig, **kwargs: Any):
         processing_class=tokenizer,
     )
 
+    use_lora = hasattr(cfg, "lora") and hasattr(cfg.lora, "lora") and bool(cfg.lora.lora)
+    use_prefix = hasattr(cfg, "prefix_tuning") and hasattr(cfg.prefix_tuning, "prefix_tuning") and bool(cfg.prefix_tuning.prefix_tuning)
+
     if not getattr(cfg, "hpo_runtime", False):
         # Dictionary to store results
         result = {}
@@ -166,7 +169,10 @@ def run(cfg: DictConfig, **kwargs: Any):
         # Train the model
         trainer.train()
         model = trainer.model
-        model = model.merge_and_unload()
+
+        if use_lora or use_prefix:
+            model = model.merge_and_unload()
+
         tokenizer = trainer.tokenizer
         trained_model_dir = os.path.join(cfg.general.output_path, f"trained-{os.path.basename(cfg.dpo_train.model_name_or_path)}-epochs={cfg.dpo_train.num_train_epochs}")
         model.save_pretrained(trained_model_dir)
@@ -186,7 +192,10 @@ def run(cfg: DictConfig, **kwargs: Any):
             # Train the model
             trainer.train()
             model = trainer.model
-            model = model.merge_and_unload()
+
+            if use_lora or use_prefix:
+                model = model.merge_and_unload()
+
             tokenizer = trainer.tokenizer
             trained_model_dir = os.path.join(cfg.general.output_path, f"trained-{os.path.basename(cfg.dpo_train.model_name_or_path)}-epochs={cfg.dpo_train.num_train_epochs}")
             model.save_pretrained(trained_model_dir)
