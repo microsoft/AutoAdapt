@@ -14,12 +14,29 @@ from tqdm import tqdm
 
 from autoadapt.utils.template import (
     evaluate_with_llm,
-    get_managed_identity_token_provider,
     get_predictions_vllm,
     load_test_data,
 )
 
 from autoadapt.utils.llm import ChatCompletionModel
+
+from openai import AzureOpenAI, OpenAI, RateLimitError
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+
+def _get_embedding_client(cfg):
+    """Return a native OpenAI / AzureOpenAI client suitable for embeddings."""
+    if cfg.llm.api_type == "openai":
+        return OpenAI(api_key=cfg.llm.api_key)
+    else:
+        token_provider = get_bearer_token_provider(
+            DefaultAzureCredential(managed_identity_client_id=cfg.llm.managed_identity),
+            "https://cognitiveservices.azure.com/.default",
+        )
+        return AzureOpenAI(
+            azure_endpoint=cfg.llm.embedding_api_base,
+            api_version=cfg.llm.embedding_api_version,
+            azure_ad_token_provider=token_provider,
+        )
 
 def chunk(text: str, size: int, overlap: int) -> Iterator[str]:
     """Yield fixed-size word chunks with a given overlap.
@@ -47,8 +64,8 @@ def embed(texts: List[str], cfg) -> List[List[float]]:
     Returns:
         List of embedding vectors, one per input text.
     """
-    llm = ChatCompletionModel(cfg)
-    client = llm.client
+    
+    client = _get_embedding_client(cfg)
     model = cfg.rag_params.embedding_model
     batch_size = 100
 

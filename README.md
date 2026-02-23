@@ -64,18 +64,26 @@ Follow the steps below to configure and run AutoAdapt UI:
 
 1. Ensure that [Node.js](https://nodejs.org/en/download) and [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) is installed.
 
-2. Navigate to `app/react` and run the `setup.sh` file:
+2. Set the Hugging Face access token, OpenAI API Key and Serp API Key:
+
+   ```bash
+   export HF_ACCESS_TOKEN="your_hf_token"
+   export API_KEY="your_openai_key"
+   export SERPAPI_KEY="your_serpapi_key"
+   ```
+
+3. Navigate to `app/react` and run the `setup.sh` file:
    ```bash
    cd app/react
    bash setup.sh
    ```
 
-3. Once the servers have started, run the following command:
+4. Once the servers have started, run the following command:
    ```bash
    bash start.sh
    ```
 
-4. Open browser and navigate to http://localhost:8080.
+5. Open browser and navigate to http://localhost:8080.
 
 Note: The templates provided in `src/autoadapt/template` can also be directly used by navigating to the required directory (e.g. `src/autoadapt/template/sft`) and changing the config file (e.g. `src/autoadapt/template/sft/conf/config.yaml`) within the directory, for domain-adaptation of LLM on hyperparameters chosen by the user.
 
