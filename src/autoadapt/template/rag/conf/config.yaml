@@ -15,6 +15,9 @@ rag_data:
   # Path to the test dataset for evaluation of the RAG system         
   test_dataset: "<INSERT PATH TO TEST DATASET>" 
 
+  # Format of the test dataset - can be "hf_dataset", "json", "csv", or "jsonl"
+  test_dataset_format: "<INSERT TEST DATASET FORMAT>" 
+
   # Column with the test prompts for evaluation of the RAG system
   test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"  
 

@@ -1,6 +1,8 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
+import json
+import logging
 from typing import Any
 from omegaconf import DictConfig
 from autoadapt.agents.aggregator_agent import AggregatorAgent
@@ -12,6 +14,9 @@ from autoadapt.agents.user_preference_agent import UserPreferenceAgent
 from autoadapt.plan.base_planner import BasePlanner
 from autoadapt.utils.llm import ChatCompletionModel
 from autoadapt.agents.messages import (
+    DirectParameterAnswer,
+    DirectParameterRequest,
+    ParameterAnswer,
     ParameterRangeAnswer,
     ParameterRequest,
     ParameterRangeRequest,
@@ -99,6 +104,9 @@ class MultiAgentDebatePlanner(BasePlanner):
         elif isinstance(request, ParameterRangeRequest):
             message_content = self._format_parameter_range_request(request)
             self.shared_memory.set("request_type", "parameter_range")
+        elif isinstance(request, DirectParameterRequest):
+            message_content = self._format_direct_parameter_request(request)
+            self.shared_memory.set("request_type", "direct_parameter")
         else:
             raise ValueError("Unsupported request type.")
 
@@ -152,5 +160,14 @@ class MultiAgentDebatePlanner(BasePlanner):
             result = result.next_nodes
         elif isinstance(result, ParameterRangeAnswer):
             result = result.parameter_range
+        elif isinstance(result, DirectParameterAnswer):
+            # Parse the JSON string into a dict
+            try:
+                result = json.loads(result.parameters)
+            except json.JSONDecodeError:
+                logging.error("Failed to parse direct parameters from the result.")
+                result = {}
+        elif isinstance(result, ParameterAnswer):
+            result = result.parameters
 
         return result

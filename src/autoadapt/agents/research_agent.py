@@ -26,7 +26,7 @@ from omegaconf import DictConfig
 
 from autoadapt.agents.base_worker import BaseWorker
 from autoadapt.utils import llm
-from autoadapt.agents.messages import ParameterAnswer, ParameterRangeAnswer, SelectionAnswer, UserContent
+from autoadapt.agents.messages import DirectParameterAnswer, ParameterAnswer, ParameterRangeAnswer, SelectionAnswer, UserContent
 
 from autoadapt.utils.llm import ChatCompletionModel
 
@@ -105,6 +105,10 @@ class ResearchAgent(BaseWorker):
         if request_type == "selection":
             response_format = SelectionAnswer
         elif request_type == "parameter_range":
+            response_format = ParameterRangeAnswer
+        elif request_type == "direct_parameter":
+            response_format = DirectParameterAnswer
+        else:
             response_format = ParameterRangeAnswer
 
         # prepare the last round proposals

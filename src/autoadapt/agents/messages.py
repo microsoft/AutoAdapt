@@ -72,6 +72,17 @@ class ParameterRangeRequest:
     cur_node_parameter_defaults: Dict[str, Any]
     model_card_options: List[Dict[str, Any]]
 
+@dataclass
+class DirectParameterRequest:
+    """Direct parameter request used to select exact parameter values (no ranges)"""
+
+    user_task: str
+    dataset_statistics: Dict[str, Any]
+    base_llm: str
+    configs_selected_sofar: Dict[str, Any]
+    cur_node_parameter_defaults: Dict[str, Any]
+    model_card_options: List[Dict[str, Any]]
+
 # result classes
 
 
@@ -111,6 +122,17 @@ class ParameterRangeAnswer(FinalAnswer):
     )
     parameter_range: str = Field(
         description="A JSON object specifying each parameter key and its value range recommended by the agent. The range can be expressed as a list, interval, or categorical options, depending on the parameter type."
+    )
+
+
+class DirectParameterAnswer(FinalAnswer):
+    """Final answer for direct parameter value tasks (not ranges)"""
+
+    justification: str = Field(
+        description="Justification for the parameter recommendation, explaining why the selected parameter values are appropriate for the task."
+    )
+    parameters: str = Field(
+        description="A JSON object specifying each parameter key and its recommended single value."
     )
 
 

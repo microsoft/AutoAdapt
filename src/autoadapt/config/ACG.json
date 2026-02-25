@@ -21,7 +21,7 @@
     },
     {
       "name": "rag_params",
-      "type": "parameter",
+      "type": "direct_parameter",
       "description": "Configuration settings for a Retrieval-Augmented Generation (RAG)-based adaptation approach.",
       "parameters": {
         "retriever_top_k": {
@@ -34,7 +34,7 @@
           "default": "text-embedding-3-large",
           "type": "string"
         },
-        "base_model_path": {
+        "model_name_or_path": {
           "description": "The file path or identifier of the base model used for generating responses after retrieval.",
           "default": "Qwen/Qwen2.5-Math-1.5B-Instruct",
           "type": "string"

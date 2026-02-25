@@ -275,25 +275,29 @@ class AutoAdaptExecutor(Executor):
             logger.info(f"Executing step: {step.name}")
 
             # hyperparameter optimization
-            status = self.hpo_executor.get_execution_status(step)
-            logger.info(f"Step {step.name} HPO status: {status}")
-            if status == "Failed" or status == "Not started" or force_run:
-                self.hpo_executor.run_step(step)
+            if step.skip_hpo:
+                logger.info(f"Step {step.name} uses direct parameters, skipping HPO.")
+                self.ui_event_handler(f"Step {step.name} uses direct parameters — skipping HPO.", type="info")
+            else:
                 status = self.hpo_executor.get_execution_status(step)
-                if status == "Failed":
-                    logger.error(f"Step {step.name} HPO failed.")
-                    write_status(status_file, "Failed")
-                else:
-                    pipeline_path = os.path.join(self.planner.get_plan_path(), "pipeline.pkl")
-                    # load pipeline from pickle file if it exists
-                    if os.path.exists(pipeline_path):
-                        with open(pipeline_path, "rb") as f:
-                            pipeline_data = pickle.load(f)
-                        logger.info(f"Pipeline loaded from: {pipeline_path}")
-                    step_insights = await generate_insights(self.shared_memory, self.model_client, step.name, pipeline_data)
+                logger.info(f"Step {step.name} HPO status: {status}")
+                if status == "Failed" or status == "Not started" or force_run:
+                    self.hpo_executor.run_step(step)
+                    status = self.hpo_executor.get_execution_status(step)
+                    if status == "Failed":
+                        logger.error(f"Step {step.name} HPO failed.")
+                        write_status(status_file, "Failed")
+                    else:
+                        pipeline_path = os.path.join(self.planner.get_plan_path(), "pipeline.pkl")
+                        # load pipeline from pickle file if it exists
+                        if os.path.exists(pipeline_path):
+                            with open(pipeline_path, "rb") as f:
+                                pipeline_data = pickle.load(f)
+                            logger.info(f"Pipeline loaded from: {pipeline_path}")
+                        step_insights = await generate_insights(self.shared_memory, self.model_client, step.name, pipeline_data)
 
-                if run_single_step or status == "Failed":
-                    return
+                    if run_single_step or status == "Failed":
+                        return
 
             # execute the step
             status = self.pipeline_executor.get_execution_status(step)

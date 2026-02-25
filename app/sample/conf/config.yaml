@@ -193,6 +193,9 @@ rag_data:
   # Column with ground truth answers for evaluation of the RAG system      
   test_output_column: "<INSERT TEST OUTPUT COLUMN NAME>"    
 
+  # Format of the test dataset - can be "hf_dataset", "json", "csv", or "jsonl"
+  test_dataset_format: "<INSERT TEST DATASET FORMAT>"
+
   # Name of the collection to be created in the Chroma database for storing the ingested documents  
   collection_name: "<INSERT COLLECTION NAME>"
 

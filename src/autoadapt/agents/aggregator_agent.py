@@ -24,7 +24,7 @@ from omegaconf import DictConfig
 
 from autoadapt.agents.base_worker import BaseWorker
 from autoadapt.utils import llm
-from autoadapt.agents.messages import FinalAnswer, ParameterAnswer, ParameterRangeAnswer, SelectionAnswer, UserContent
+from autoadapt.agents.messages import DirectParameterAnswer, FinalAnswer, ParameterAnswer, ParameterRangeAnswer, SelectionAnswer, UserContent
 
 from autoadapt.utils.llm import ChatCompletionModel
 
@@ -168,6 +168,29 @@ class AggregatorAgent(BaseWorker):
 
         return result
 
+    async def gen_direct_parameter_answer(
+        self, solver_results: Dict[str, str], critique_results: Dict[str, str]
+    ) -> FinalAnswer:
+        """ Generate a direct parameter answer based on the task description and solver results.
+        Unlike parameter range answers, this returns exact values for each parameter.
+        """
+        proposals = "\n".join(
+            f"[{agent_name}] {proposal}"
+            for agent_name, proposal in solver_results.items()
+        )
+        critiques = "\n".join(
+            f"[{agent_name}] {critique}"
+            for agent_name, critique in critique_results.items()
+        )
+        prompt = AGGREGATOR_AGENT_PROMPT.format(
+            proposals=proposals,
+            critiques=critiques,
+            valid_candidates="N/A (direct parameter task)",
+        )
+        result = await self.client.invoke(prompt, response_format=DirectParameterAnswer)
+
+        return result
+
     async def aggregate(
         self, solver_results: Dict[str, str], critique_results: Dict[str, str]
     ) -> FinalAnswer:
@@ -183,6 +206,11 @@ class AggregatorAgent(BaseWorker):
             return result
         elif request_type == "parameter_range":
             result = await self.gen_parameter_range_answer(
+                solver_results, critique_results
+            )
+            return result
+        elif request_type == "direct_parameter":
+            result = await self.gen_direct_parameter_answer(
                 solver_results, critique_results
             )
             return result

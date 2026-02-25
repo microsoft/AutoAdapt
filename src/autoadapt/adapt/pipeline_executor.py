@@ -193,6 +193,8 @@ class PipelineExecutor(Executor):
             "hpo": self.cfg["hpo"],
             "evaluation": self.cfg["evaluation"],
         }
+        if "rag_data" in self.cfg:
+            default_config["rag_data"] = self.cfg["rag_data"]
         default_config = OmegaConf.create(default_config)
 
         # merge the default configuration with the step configuration

@@ -16,7 +16,7 @@ import torch
 from accelerate import Accelerator
 from accelerate.utils import gather_object
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-from datasets import DatasetDict, load_dataset
+from datasets import DatasetDict, load_dataset, Dataset
 from omegaconf import DictConfig
 from peft import (
     LoraConfig,
@@ -549,6 +549,22 @@ def load_user_data(
     """
     # Load dataset with appropriate format
     if dataset_format == "hf_dataset":
+        dataset = load_dataset(test_dataset)
+    elif dataset_format == "json":
+        with open(test_dataset) as f:
+            dataset = json.load(f)
+        dataset = Dataset.from_list(dataset)
+        dataset = DatasetDict({"train": dataset})
+    elif dataset_format == "jsonl":
+        with open(test_dataset) as f:
+            dataset = [json.loads(line) for line in f if line.strip()]
+        dataset = Dataset.from_list(dataset)
+        dataset = DatasetDict({"train": dataset})
+    else:
+        dataset = load_dataset(dataset_format, data_files=test_dataset)
+
+    # Load dataset with appropriate format
+    if dataset_format == "hf_dataset":
         dataset = load_dataset(dataset_name)
     else:
         dataset = load_dataset(dataset_format, data_files=dataset_name)
@@ -666,8 +682,20 @@ def load_test_data(
     # Load dataset with appropriate format
     if dataset_format == "hf_dataset":
         dataset = load_dataset(test_dataset)
+        split_name = "test" if "test" in dataset else list(dataset.keys())[0]
+        dataset = dataset[split_name]
+    elif dataset_format == "json":
+        with open(test_dataset) as f:
+            dataset = json.load(f)
+        dataset = Dataset.from_list(dataset)
+    elif dataset_format == "jsonl":
+        with open(test_dataset) as f:
+            dataset = [json.loads(line) for line in f if line.strip()]
+        dataset = Dataset.from_list(dataset)
     else:
         dataset = load_dataset(dataset_format, data_files=test_dataset)
+        split_name = "test" if "test" in dataset else list(dataset.keys())[0]
+        dataset = dataset[split_name]
     
     # Function to format dataset
     def format_data(dataset):

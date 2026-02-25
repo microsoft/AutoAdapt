@@ -29,7 +29,7 @@ set_seed(seed)
 def run(cfg: DictConfig, **kwargs: Any):
     
     coll = build_or_load_index(cfg)
-    base_model_path = cfg.rag_params.base_model_path
+    base_model_path = cfg.rag_params.model_name_or_path
 
     eval_score = evaluate_rag(
         coll=coll, 

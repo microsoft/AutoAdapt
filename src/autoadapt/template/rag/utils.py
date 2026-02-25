@@ -188,6 +188,8 @@ def evaluate_rag(
         prompt_column=cfg.rag_data.test_input_column,
         completion_column=cfg.rag_data.test_output_column,
         data_filter_fn=data_filter_fn,
+        debug=cfg.general.debug,
+        dataset_format=cfg.rag_data.test_dataset_format,
     )
 
     prompts = [entry["prompt"] for entry in test_dataset_dict["test"]]

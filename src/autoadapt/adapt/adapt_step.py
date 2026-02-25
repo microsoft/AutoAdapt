@@ -32,12 +32,16 @@ class AdaptStep(BaseModel):
     step_hparam_config: DictConfig = None
     """The hyperparameter range configuration of the step."""
 
+    skip_hpo: bool = False
+    """Whether to skip HPO for this step (e.g., for direct_parameter nodes with fixed values)."""
+
     def __init__(
         self,
         name: str,
         description: str = "",
         step_config: DictConfig = None,
         step_hparam_config: DictConfig = None,
+        skip_hpo: bool = False,
         **kwargs: Any,
     ):
         super().__init__(**kwargs)
@@ -45,6 +49,7 @@ class AdaptStep(BaseModel):
         self.description = description
         self.step_config = step_config
         self.step_hparam_config = step_hparam_config
+        self.skip_hpo = skip_hpo
 
     def __str__(self):
         # Generate a formatted string representation

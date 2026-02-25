@@ -14,6 +14,7 @@ from autoadapt.memory.shared_memory import SharedMemory
 from autoadapt.plan.adapt_config_graph import AdaptConfigGraph, AdaptConfigNode
 from autoadapt.utils.llm import ChatCompletionModel
 from autoadapt.agents.messages import (
+    DirectParameterRequest,
     ParameterRequest,
     ParameterRangeRequest,
     SelectionRequest,
@@ -32,6 +33,64 @@ HPARAMS_KNOWLEDGE_PATH = os.path.join(BASE_DIR, "../config/model_selection_kb.md
 with open(HPARAMS_KNOWLEDGE_PATH, 'r') as f:
     MODEL_SELECTION_KB = f.read()
 
+
+DIRECT_PARAMS_PROMPT = """
+You are an expert in machine learning.
+Your task is to help with selecting the optimal parameter values for a given user task/dataset, with a selected configuration. Unlike hyperparameter tuning where ranges are needed, here you must return a single best value for each parameter. You will be given the candidate LLMs and parameter values of models performing similar tasks along with the default parameter values. You have to return the optimal single value for each parameter for the task in a JSON format. Please think step by step and use your best reasoning from your pretraining and the provided best practices from model card to identify the optimal parameter values for the task.
+
+Below is a sample input and output for the task:
+Sample input:
+User task: I have a dataset of math qa containing around 1k samples
+Dataset Summary and Statistics: {{}}
+Base LLM: Qwen/Qwen2.5-Math-1.5B-Instruct
+Model card parameters of related models:
+{{}}
+Configs selected thus far:
+{{}}
+Parameters to select from with default values:
+{{
+    "retriever_top_k": {{
+        "description": "The number of top-ranked documents or contexts to retrieve.",
+        "default": 1,
+        "type": "integer"
+    }},
+    "embedding_model": {{
+        "description": "The embedding model used to generate vector representations.",
+        "default": "text-embedding-3-large",
+        "type": "string"
+    }},
+    "model_name_or_path": {{
+        "description": "The base model used for generating responses.",
+        "default": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+        "type": "string"
+    }}
+}}
+
+Sample output:
+{{
+    "parameters": {{
+        "retriever_top_k": 3,
+        "embedding_model": "text-embedding-3-large",
+        "model_name_or_path": "Qwen/Qwen2.5-Math-1.5B-Instruct"
+    }}
+}}
+
+
+Now, for the current case the parameters to be selected from with their default values and configurations are given below:
+User task: {user_task}
+Dataset Summary and Statistics: {dataset_statistics}
+Base LLM: {base_llm}
+Model card parameters of related models:
+{model_card_options}
+Configs selected thus far:
+{configs_selected_sofar}
+Parameters to select from with default values:
+{cur_node_parameter_defaults}
+
+Please output the best identified single value for each parameter for optimal performance/accuracy in the JSON format mentioned above. Do NOT return ranges or choices; return exactly one value per parameter.
+Begin:
+
+"""
 
 PARAMS_RANGE_PROMPT = """
 You are an expert in machine learning.
@@ -430,6 +489,41 @@ class BasePlanner(Executor):
 
         return user_message
 
+    def _format_direct_parameter_request(
+        self,
+        request: DirectParameterRequest,
+    ) -> str:
+        """
+        Formats the direct parameter request message for the agent.
+        This function takes the user task, dataset statistics, base LLM, configurations,
+        parameter defaults, and model card options, and formats them into a user message
+        for direct parameter value selection (not ranges).
+
+        Args:
+            request (DirectParameterRequest): The direct parameter request containing all needed info.
+        Returns:
+            str: The formatted user message.
+        """
+
+        user_task = request.user_task
+        dataset_statistics = request.dataset_statistics
+        base_llm = request.base_llm
+        configs_selected_sofar = request.configs_selected_sofar
+        cur_node_parameter_defaults = request.cur_node_parameter_defaults
+        model_card_options = request.model_card_options
+
+        prompt_args = {
+            "user_task": user_task,
+            "dataset_statistics": dataset_statistics,
+            "base_llm": base_llm,
+            "configs_selected_sofar": configs_selected_sofar,
+            "cur_node_parameter_defaults": cur_node_parameter_defaults,
+            "model_card_options": model_card_options,
+        }
+        user_message = DIRECT_PARAMS_PROMPT.format(**prompt_args)
+
+        return user_message
+
     def _format_select_request(
         self,
         request: SelectionRequest,
@@ -642,6 +736,125 @@ class BasePlanner(Executor):
 
         return selected_children  # Return the selected children list
 
+    async def _handle_direct_parameter_request(self, node: AdaptConfigNode, results_by_node: Dict[str, Any] = None, hparam_results_by_node: Dict[str, Any] = None) -> List[str]:
+        """
+        Handles the direct parameter request for a node in the graph.
+        Unlike _handle_parameter_request which obtains hyperparameter ranges for HPO,
+        this function obtains direct single values for each parameter.
+        Args:
+            node (AdaptConfigNode): The node for which the direct parameter request is being handled.
+            results_by_node (Dict[str, Any]): A dictionary to store results by node.
+            hparam_results_by_node (Dict[str, Any]): A dictionary to store hyperparameter results by node.
+        Returns:
+            List[str]: A list of children nodes that are selected based on the parameter request.
+        """
+
+        children = node.children
+        parameters = node.parameters
+
+        self.shared_memory.set("cur_node_parameter_defaults", parameters)
+        user_query = self.shared_memory.get("user_task")
+        base_llm = self.shared_memory.get("selected_base_llm", "")
+        configs_selected_sofar = self.shared_memory.get("configs_selected_sofar")
+        model_card_options = self.shared_memory._data.get('base_llm_options', {})
+
+        direct_parameter_request = DirectParameterRequest(
+            user_task=user_query,
+            dataset_statistics=self.shared_memory.get("dataset_statistics"),
+            base_llm=base_llm,
+            configs_selected_sofar=configs_selected_sofar,
+            cur_node_parameter_defaults=parameters,
+            model_card_options=model_card_options,
+        )
+        self.shared_memory.set("update_task", True)
+        result = await self.launch_agent_discussion(direct_parameter_request)
+
+        # Post validation: extract direct values from LLM result
+        direct_params = {}
+        for param, details in parameters.items():
+            if param in result:
+                if param == "model_name_or_path":
+                    selected_model = result[param]
+                    # For direct_parameter nodes, use the model selection pipeline
+                    # similar to _handle_parameter_request if base_llm is not set
+                    if not base_llm:
+                        try:
+                            reasoning_prompt_args = {
+                                "user_task": user_query,
+                                "model_selection_kb": MODEL_SELECTION_KB,
+                                "dataset_statistics": self.shared_memory.get("dataset_statistics"),
+                                "base_llm_list": self.shared_memory.get("base_llm_list"),
+                                "topk": self.cfg.hpo.get('model_topk', 1),
+                            }
+                            base_llm_reasoning_response = await self._model_client.invoke(
+                                input=BASE_LLM_PROMPT_REASONING,
+                                prompt_args=reasoning_prompt_args,
+                            )
+                            if os.path.exists(self.cfg.data.user_preference_file):
+                                with open(self.cfg.data.user_preference_file, 'r') as f:
+                                    user_preference = f.read()
+                            else:
+                                user_preference = "User has not specified any preference."
+
+                            class BASE_LLM_PROMPT_v3_ResponseClass(BaseModel):
+                                """Class for json response from llms"""
+                                recommended_base_llm_list: List[str] = Field(
+                                    description="A list of string describing the base llm model names."
+                                )
+
+                            prompt_args = {
+                                "user_task": user_query,
+                                "topk": self.cfg.hpo.get('model_topk', 1),
+                                "model_selection_kb": MODEL_SELECTION_KB,
+                                "dataset_statistics": self.shared_memory.get("dataset_statistics"),
+                                "base_llm_list": self.shared_memory.get("base_llm_list"),
+                                "model_name_or_path": selected_model,
+                                "base_llm_reasoning": base_llm_reasoning_response,
+                                "user_preference": user_preference,
+                            }
+                            model_name_response = await self._model_client.invoke(
+                                input=BASE_LLM_PROMPT_v3,
+                                prompt_args=prompt_args,
+                                response_format=BASE_LLM_PROMPT_v3_ResponseClass,
+                            )
+                            final_selected_model = model_name_response.recommended_base_llm_list[0]
+                        except Exception as e:
+                            print("Exception: ", e)
+                            traceback.print_exc()
+                            final_selected_model = selected_model
+                    else:
+                        final_selected_model = selected_model
+
+                    direct_params["model_name_or_path"] = final_selected_model
+                    self.shared_memory.set("selected_base_llm", final_selected_model)
+                else:
+                    # For direct parameters, accept the value as-is (single value, not a range)
+                    if isinstance(result[param], dict):
+                        # LLM may have wrapped value in a dict; extract the value
+                        if "value" in result[param]:
+                            direct_params[param] = result[param]["value"]
+                        elif "default" in result[param]:
+                            direct_params[param] = result[param]["default"]
+                        else:
+                            direct_params[param] = result[param]
+                    else:
+                        direct_params[param] = result[param]
+            else:
+                # Use default value if LLM did not return this parameter
+                direct_params[param] = parameters[param]["default"]
+
+        # Store results (direct params go into results_by_node but NOT hparam_results_by_node
+        # since these are fixed values, not ranges for HPO)
+        results_by_node[node.name] = direct_params
+        hparam_results_by_node[node.name] = direct_params
+        configs_selected_sofar = self.shared_memory.get("configs_selected_sofar")
+        if configs_selected_sofar is None:
+            configs_selected_sofar = {}
+        configs_selected_sofar.update(direct_params)
+        self.shared_memory.set("configs_selected_sofar", configs_selected_sofar)
+
+        return children
+
     async def _handle_parameter_request(self, node: AdaptConfigNode, results_by_node: Dict[str, Any] = None, hparam_results_by_node: Dict[str, Any] = None) -> List[str]:
         """
         Handles the parameter request for a node in the graph.
@@ -824,6 +1037,9 @@ class BasePlanner(Executor):
         elif node_type == "parameter":
             return await self._handle_parameter_request(node, results_by_node, hparam_results_by_node)
 
+        elif node_type == "direct_parameter":
+            return await self._handle_direct_parameter_request(node, results_by_node, hparam_results_by_node)
+
         return None
 
     async def generate_pipeline(self):
@@ -886,16 +1102,47 @@ class BasePlanner(Executor):
                     node_name, results_by_node, hparam_results_by_node
                 )
 
+                # Check if all descendant parameter nodes are direct_parameter type
+                # If so, skip HPO since we have fixed values, not ranges
+                skip_hpo = self._should_skip_hpo(node_name)
+
                 # prepare the adapt step
                 adapt_step = AdaptStep(
                     name=node_name,
                     description=node.description,
                     step_config=child_results,
                     step_hparam_config=child_hparam_results,
+                    skip_hpo=skip_hpo,
                 )
                 pipeline.add_step(adapt_step)
 
         return pipeline
+
+    def _should_skip_hpo(self, node_name: str) -> bool:
+        """
+        Check whether HPO should be skipped for a given executable node.
+        HPO is skipped when all descendant parameter nodes are of type 'direct_parameter',
+        meaning they produce fixed values rather than ranges for optimization.
+        Args:
+            node_name (str): The name of the executable node.
+        Returns:
+            bool: True if HPO should be skipped, False otherwise.
+        """
+        def _collect_param_node_types(name: str) -> List[str]:
+            node = self.graph.get_node(name)
+            types = []
+            if node.type in ("parameter", "direct_parameter"):
+                types.append(node.type)
+            children = node.runtime_children or []
+            for child in children:
+                types.extend(_collect_param_node_types(child))
+            return types
+
+        param_types = _collect_param_node_types(node_name)
+        # Skip HPO if there are parameter nodes and ALL of them are direct_parameter
+        if param_types and all(t == "direct_parameter" for t in param_types):
+            return True
+        return False
 
     # Helper to recursively collect all descendant results
     def collect_descendant_results(
