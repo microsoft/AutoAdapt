@@ -91,6 +91,9 @@ data:
 
   # Name of the column in the dataset that contains the ground truth answer for input prompt
   response_column: "answer"
+
+  # Name of the column in the dataset that contains the rejected answer for input prompt, for DPO
+  rejected_column: "rejected"
   
   # Whether to use the dataset for evaluation
   eval_strategy: "no"
@@ -175,11 +178,28 @@ evaluation:
   base_llm_comparison: False
 
 rag_data:
-  documents_path: "<INSERT PATH TO DOCUMENTS CSV>"      # CSV containing the raw knowledge
-  documents_column: "<INSERT DOCUMENTS COLUMN NAME>"                    # Column with the text to ingest
-  test_dataset: "<INSERT PATH TO TEST DATASET>"
-  test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"             # Column with the prompts
+  # CSV containing the raw knowledge documents to be ingested into the RAG system
+  documents_path: "<INSERT PATH TO DOCUMENTS CSV>"  
+
+  # Column with the text to ingest
+  documents_column: "<INSERT DOCUMENTS COLUMN NAME>"    
+
+  # Path to the test dataset for evaluation of the RAG system         
+  test_dataset: "<INSERT PATH TO TEST DATASET>" 
+
+  # Column with the test prompts for evaluation of the RAG system
+  test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"  
+
+  # Column with ground truth answers for evaluation of the RAG system      
+  test_output_column: "<INSERT TEST OUTPUT COLUMN NAME>"    
+
+  # Format of the test dataset - can be "hf_dataset", "json", "csv", or "jsonl"
+  test_dataset_format: "<INSERT TEST DATASET FORMAT>"
+
+  # Name of the collection to be created in the Chroma database for storing the ingested documents  
   collection_name: "<INSERT COLLECTION NAME>"
+
+  # Path to create the Chroma database for the RAG system
   chroma_db_path: "<INSERT PATH TO CREATE CHROMA DATABASE>"
 
 serpapi:

@@ -20,12 +20,24 @@ interface FormData {
   validationRatio: string
   inputColumn: string
   responseColumn: string
+  rejectedColumn: string
   nTrials: string
   coresetTrainRatio: string
   coresetValRatio: string
   hpoMetric: string
   llmEvalSystemPrompt: string
   roundDebate: string
+  // RAG Data fields
+  ragDocumentsFile: File | null
+  ragDocumentsFileName: string
+  ragDocumentsColumn: string
+  ragTestDatasetFile: File | null
+  ragTestDatasetFileName: string
+  ragTestInputColumn: string
+  ragTestOutputColumn: string
+  ragTestDatasetFormat: string
+  ragCollectionName: string
+  ragChromaDbPath: string
 }
 
 interface NewInstancePageProps {
@@ -124,17 +136,30 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
     validationRatio: '0.1',
     inputColumn: '',
     responseColumn: '',
+    rejectedColumn: '',
     nTrials: '2',
     coresetTrainRatio: '0.01',
     coresetValRatio: '0.01',
     hpoMetric: 'bleu',
     llmEvalSystemPrompt: '',
-    roundDebate: '1'
+    roundDebate: '1',
+    // RAG Data defaults
+    ragDocumentsFile: null,
+    ragDocumentsFileName: '',
+    ragDocumentsColumn: '',
+    ragTestDatasetFile: null,
+    ragTestDatasetFileName: '',
+    ragTestInputColumn: '',
+    ragTestOutputColumn: '',
+    ragTestDatasetFormat: 'csv',
+    ragCollectionName: '',
+    ragChromaDbPath: ''
   })
 
   const [isValidating, _setIsValidating] = useState(false)
   const [showConfirmationModal, setShowConfirmationModal] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
+  const [adaptationTechnique, setAdaptationTechnique] = useState<'sft' | 'dpo' | 'rag' | ''>('')
   const userTaskTextareaRef = React.useRef<HTMLTextAreaElement>(null)
   const userPreferenceTextareaRef = React.useRef<HTMLTextAreaElement>(null)
   const llmEvalSystemPromptRef = React.useRef<HTMLTextAreaElement>(null)
@@ -194,29 +219,38 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
     return 'csv' // default to CSV
   }
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, fileType: 'train' | 'test' | 'ACG') => {
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, fileType: 'train' | 'test' | 'ACG' | 'ragDocuments' | 'ragTestDataset') => {
     const file = e.target.files?.[0]
     if (file) {
       if (fileType === 'train') {
-        // Clear any previous train dataset and set the new one
         setFormData(prev => ({
           ...prev,
           trainDataset: file,
           trainDatasetName: file.name
         }))
       } else if (fileType === 'test') {
-        // Clear any previous test dataset and set the new one
         setFormData(prev => ({
           ...prev,
           testDataset: file,
           testDatasetName: file.name
         }))
       } else if (fileType === 'ACG') {
-        // Clear any previous ACG graph and set the new one
         setFormData(prev => ({
           ...prev,
           acgGraph: file,
           acgGraphName: file.name
+        }))
+      } else if (fileType === 'ragDocuments') {
+        setFormData(prev => ({
+          ...prev,
+          ragDocumentsFile: file,
+          ragDocumentsFileName: file.name
+        }))
+      } else if (fileType === 'ragTestDataset') {
+        setFormData(prev => ({
+          ...prev,
+          ragTestDatasetFile: file,
+          ragTestDatasetFileName: file.name
         }))
       }
       // Reset the input value so the same file can be re-uploaded if needed
@@ -224,7 +258,7 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
     }
   }
 
-  const handleClearFile = (fileType: 'train' | 'test' | 'ACG') => {
+  const handleClearFile = (fileType: 'train' | 'test' | 'ACG' | 'ragDocuments' | 'ragTestDataset') => {
     if (fileType === 'train') {
       setFormData(prev => ({
         ...prev,
@@ -242,6 +276,18 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
         ...prev,
         acgGraph: null,
         acgGraphName: ''
+      }))
+    } else if (fileType === 'ragDocuments') {
+      setFormData(prev => ({
+        ...prev,
+        ragDocumentsFile: null,
+        ragDocumentsFileName: ''
+      }))
+    } else if (fileType === 'ragTestDataset') {
+      setFormData(prev => ({
+        ...prev,
+        ragTestDatasetFile: null,
+        ragTestDatasetFileName: ''
       }))
     }
   }
@@ -264,13 +310,29 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
       addToast('error', 'Please enter a detailed user task description')
       return
     }
-    if (!formData.trainDataset) {
-      addToast('error', 'Please upload a train dataset before saving the configuration')
+    if (!adaptationTechnique) {
+      addToast('error', 'Please select a domain adaptation technique')
       return
     }
-    if (!formData.inputColumn.trim() || !formData.responseColumn.trim()) {
-      addToast('error', 'Please enter both input and response column names')
-      return
+    if (adaptationTechnique !== 'rag') {
+      if (!formData.trainDataset) {
+        addToast('error', 'Please upload a train dataset before saving the configuration')
+        return
+      }
+      if (!formData.inputColumn.trim() || !formData.responseColumn.trim()) {
+        addToast('error', 'Please enter both input and response column names')
+        return
+      }
+      if (adaptationTechnique === 'dpo' && !formData.rejectedColumn.trim()) {
+        addToast('error', 'Please enter the rejected column name for DPO')
+        return
+      }
+    }
+    if (adaptationTechnique === 'rag') {
+      if (!formData.ragDocumentsFile) {
+        addToast('error', 'Please upload a RAG documents file')
+        return
+      }
     }
 
     if (!formData.coresetValRatio.trim()) {
@@ -310,9 +372,11 @@ Guidelines:
 
 <!-- Short training (e.g., 1–2 epochs) often results in underfitting. -->`
 
+      const techniqueLabel = adaptationTechnique === 'sft' ? 'Supervised Fine-Tuning (SFT)' : adaptationTechnique === 'dpo' ? 'Direct Preference Optimization (DPO)' : 'Retrieval-Augmented Generation (RAG)'
+      const techniquePreference = `\n\n## Domain Adaptation Technique\n- The chosen domain adaptation technique is: ${techniqueLabel}\n`
       const userPreferenceContent = formData.userPreference 
-        ? `${userPreferenceTemplate}\n${formData.userPreference}`
-        : userPreferenceTemplate
+        ? `${userPreferenceTemplate}\n${formData.userPreference}${techniquePreference}`
+        : `${userPreferenceTemplate}${techniquePreference}`
       
       const testDatasetName = formData.testDatasetName || formData.trainDatasetName || 'train_dataset.csv'
       
@@ -331,7 +395,8 @@ Guidelines:
           save_model: true,
           use_gpu: true,
           hf_access_key: import.meta.env.HF_ACCESS_TOKEN || '',
-          acg_graph_path: acgGraphName ? `\${general.project_path}/data/${acgGraphName}` : ''
+          acg_graph_path: acgGraphName ? `\${general.project_path}/data/${acgGraphName}` : '',
+          adaptation_technique: adaptationTechnique
         },
         agent: {
           models_data_database_path: '${general.project_path}/../../../../data/models_data_database'
@@ -349,6 +414,7 @@ Guidelines:
           validation_ratio: parseFloat(formData.validationRatio),
           input_column: formData.inputColumn,
           response_column: formData.responseColumn,
+          ...(adaptationTechnique === 'dpo' ? { rejected_column: formData.rejectedColumn } : {}),
           eval_strategy: "no",
           seed: 42
         },
@@ -392,7 +458,21 @@ Guidelines:
         },
         serpapi: {
           api_key: import.meta.env.SERPAPI_KEY || ''
-        }
+        },
+        ...(adaptationTechnique === 'rag' ? {
+          rag_data: {
+            documents_path: `\${general.project_path}/data/${formData.ragDocumentsFileName}`,
+            documents_column: formData.ragDocumentsColumn || '',
+            test_dataset: formData.ragTestDatasetFileName
+              ? `\${general.project_path}/data/${formData.ragTestDatasetFileName}`
+              : '',
+            test_input_column: formData.ragTestInputColumn || '',
+            test_output_column: formData.ragTestOutputColumn || '',
+            test_dataset_format: formData.ragTestDatasetFormat || 'csv',
+            collection_name: formData.ragCollectionName || '',
+            chroma_db_path: formData.ragChromaDbPath || `\${general.project_path}/data/chroma_db`
+          }
+        } : {})
       }
       
       try {
@@ -415,7 +495,14 @@ Guidelines:
         if (formData.acgGraph) {
           formDataToSend.append('acgGraph', formData.acgGraph)
         }
-        
+
+        if (formData.ragDocumentsFile) {
+          formDataToSend.append('ragDocumentsFile', formData.ragDocumentsFile)
+        }
+
+        if (formData.ragTestDatasetFile) {
+          formDataToSend.append('ragTestDatasetFile', formData.ragTestDatasetFile)
+        }
         
         const saveResponse = await fetch('/api/save_config', {
           method: 'POST',
@@ -619,7 +706,52 @@ Guidelines:
               </div>
             </div>
 
+            {/* Domain Adaptation Technique Section */}
+            <div className={sectionClass}>
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className="flex items-center justify-center w-5 h-5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm">
+                  🔧
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-gray-900 dark:text-white">Domain Adaptation Technique</h3>
+                  <p className="text-[10px] text-gray-600 dark:text-gray-400">Choose the adaptation strategy for your task</p>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                {([
+                  { key: 'sft' as const, name: 'SFT', full: 'Supervised Fine-Tuning', desc: 'Fine-tune a model on your labeled dataset for domain-specific adaptation', icon: '🎯' },
+                  { key: 'dpo' as const, name: 'DPO', full: 'Direct Preference Optimization', desc: 'Align model outputs with human preferences using preference data', icon: '⚖️' },
+                  { key: 'rag' as const, name: 'RAG', full: 'Retrieval-Augmented Generation', desc: 'Enhance generation by retrieving relevant context from external knowledge sources', icon: '🔍' },
+                ]).map((technique) => {
+                  const isSelected = adaptationTechnique === technique.key
+                  return (
+                    <button
+                      key={technique.key}
+                      type="button"
+                      onClick={() => setAdaptationTechnique(technique.key)}
+                      className={`p-3 rounded-lg border-2 text-left transition-all duration-200 ${
+                        isSelected
+                          ? 'border-primary bg-primary/10 dark:bg-primary/20 shadow-md'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-primary/50 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-lg">{technique.icon}</span>
+                        <span className={`text-sm font-bold ${isSelected ? 'text-primary' : 'text-gray-900 dark:text-white'}`}>{technique.name}</span>
+                      </div>
+                      <p className="text-[10px] font-medium text-gray-700 dark:text-gray-300 mb-0.5">{technique.full}</p>
+                      <p className="text-[10px] text-gray-500 dark:text-gray-400">{technique.desc}</p>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {adaptationTechnique && (<>
+
             {/* Data Configuration Section */}
+            {(adaptationTechnique === 'sft' || adaptationTechnique === 'dpo') && (
             <div className={sectionClass}>
               <div className="flex items-center gap-1.5 mb-2">
                 <div className="flex items-center justify-center w-5 h-5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm">
@@ -761,6 +893,28 @@ Guidelines:
                 </div>
               </div>
 
+              {/* Rejected Column (DPO only) */}
+              {adaptationTechnique === 'dpo' && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
+                  <div>
+                    <label htmlFor="rejectedColumn" className={labelClass}>
+                      Rejected Column Name <span className="text-red-500">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      id="rejectedColumn" 
+                      name="rejectedColumn" 
+                      value={formData.rejectedColumn} 
+                      onChange={handleInputChange} 
+                      required 
+                      placeholder="e.g., rejected" 
+                      className={inputClass}
+                      title="Name of the rejected response column in your dataset (for DPO)"
+                    />
+                  </div>
+                </div>
+              )}
+
               {/* Row 3: Ratios */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                 <div>
@@ -801,8 +955,233 @@ Guidelines:
                 </div>
               </div>
             </div>
+            )}
+
+            {/* RAG Data Configuration Section */}
+            {adaptationTechnique === 'rag' && (
+            <div className={sectionClass}>
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className="flex items-center justify-center w-5 h-5 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 text-sm">
+                  🔍
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-gray-900 dark:text-white">RAG Data Configuration</h3>
+                  <p className="text-[10px] text-gray-600 dark:text-gray-400">Configure Retrieval-Augmented Generation data sources</p>
+                </div>
+              </div>
+              
+              {/* Row 1: File Uploads */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
+                <div>
+                  <label className={labelClass}>
+                    Documents File <span className="text-gray-400 text-[10px] font-normal">(Optional)</span>
+                  </label>
+                  <div className="relative">
+                    <input 
+                      type="file" 
+                      id="ragDocumentsFile" 
+                      name="ragDocumentsFile" 
+                      onChange={(e) => handleFileUpload(e, 'ragDocuments')}
+                      accept=".csv,.json,.xlsx"
+                      className="hidden"
+                    />
+                    <label htmlFor="ragDocumentsFile" className="flex items-center justify-center w-full px-3 py-2 border-2 border-dashed border-teal-300 dark:border-teal-700 rounded-md cursor-pointer hover:bg-teal-50 dark:hover:bg-teal-900/10 transition-all duration-200 bg-teal-50/30 dark:bg-teal-900/5">
+                      <div className="text-center">
+                        <svg className="mx-auto h-4 w-4 text-teal-500 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                        </svg>
+                        <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">Upload Documents CSV</p>
+                        <p className="text-[10px] text-gray-500 dark:text-gray-400">CSV containing the raw knowledge</p>
+                      </div>
+                    </label>
+                  </div>
+                  {formData.ragDocumentsFileName && (
+                    <div className="mt-1.5 p-1.5 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded text-xs text-green-800 dark:text-green-400 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5">
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        {formData.ragDocumentsFileName}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleClearFile('ragDocuments')}
+                        className="text-green-600 dark:text-green-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                        title="Remove file"
+                      >
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className={labelClass}>
+                    RAG Test Dataset <span className="text-gray-400 text-[10px] font-normal">(Optional)</span>
+                  </label>
+                  <div className="relative">
+                    <input 
+                      type="file" 
+                      id="ragTestDatasetFile" 
+                      name="ragTestDatasetFile" 
+                      onChange={(e) => handleFileUpload(e, 'ragTestDataset')}
+                      accept=".csv,.json,.xlsx"
+                      className="hidden"
+                    />
+                    <label htmlFor="ragTestDatasetFile" className="flex items-center justify-center w-full px-3 py-2 border-2 border-dashed border-teal-300 dark:border-teal-700 rounded-md cursor-pointer hover:bg-teal-50 dark:hover:bg-teal-900/10 transition-all duration-200 bg-teal-50/30 dark:bg-teal-900/5">
+                      <div className="text-center">
+                        <svg className="mx-auto h-4 w-4 text-teal-500 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                        </svg>
+                        <p className="text-xs font-semibold text-teal-600 dark:text-purple-400">Upload RAG Test Dataset</p>
+                        <p className="text-[10px] text-gray-500 dark:text-gray-400">CSV, JSON, or XLSX</p>
+                      </div>
+                    </label>
+                  </div>
+                  {formData.ragTestDatasetFileName && (
+                    <div className="mt-1.5 p-1.5 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded text-xs text-green-800 dark:text-green-400 flex items-center justify-between">
+                      <span className="flex items-center gap-1.5">
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        {formData.ragTestDatasetFileName}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleClearFile('ragTestDataset')}
+                        className="text-green-600 dark:text-green-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                        title="Remove file"
+                      >
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Row 2: Column Names & Collection */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
+                <div>
+                  <label htmlFor="ragDocumentsColumn" className={labelClass}>
+                    Documents Column Name
+                  </label>
+                  <input 
+                    type="text" 
+                    id="ragDocumentsColumn" 
+                    name="ragDocumentsColumn" 
+                    value={formData.ragDocumentsColumn} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., text" 
+                    className={inputClass}
+                    title="Column in the documents CSV containing the text to ingest"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ragTestInputColumn" className={labelClass}>
+                    Test Input Column Name
+                  </label>
+                  <input 
+                    type="text" 
+                    id="ragTestInputColumn" 
+                    name="ragTestInputColumn" 
+                    value={formData.ragTestInputColumn} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., question" 
+                    className={inputClass}
+                    title="Column in the test dataset containing the prompts"
+                  />
+                </div>
+              </div>
+
+              {/* Row 3: Test Output Column & Test Dataset Format */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
+                <div>
+                  <label htmlFor="ragTestOutputColumn" className={labelClass}>
+                    Test Output Column Name
+                  </label>
+                  <input 
+                    type="text" 
+                    id="ragTestOutputColumn" 
+                    name="ragTestOutputColumn" 
+                    value={formData.ragTestOutputColumn} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., answer" 
+                    className={inputClass}
+                    title="Column in the test dataset containing ground truth answers"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ragTestDatasetFormat" className={labelClass}>
+                    Test Dataset Format
+                  </label>
+                  <div className="relative">
+                    <select 
+                      id="ragTestDatasetFormat" 
+                      name="ragTestDatasetFormat" 
+                      value={formData.ragTestDatasetFormat} 
+                      onChange={handleInputChange}
+                      className={`${inputClass} appearance-none cursor-pointer pr-8`}
+                      title="Format of the RAG test dataset"
+                    >
+                      <option value="csv">CSV</option>
+                      <option value="json">JSON</option>
+                      <option value="jsonl">JSONL</option>
+                      <option value="hf_dataset">HuggingFace Dataset</option>
+                    </select>
+                    <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400">
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 4: Collection Name & Chroma DB Path */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="ragCollectionName" className={labelClass}>
+                    Collection Name
+                  </label>
+                  <input 
+                    type="text" 
+                    id="ragCollectionName" 
+                    name="ragCollectionName" 
+                    value={formData.ragCollectionName} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., my_knowledge_base" 
+                    className={inputClass}
+                    title="Name for the ChromaDB collection"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ragChromaDbPath" className={labelClass}>
+                    Chroma DB Path <span className="text-gray-400 text-[10px] font-normal">(defaults to project/data/chroma_db)</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="ragChromaDbPath" 
+                    name="ragChromaDbPath" 
+                    value={formData.ragChromaDbPath} 
+                    onChange={handleInputChange} 
+                    placeholder="Leave blank for default path" 
+                    className={inputClass}
+                    title="Path where the ChromaDB database will be created"
+                  />
+                </div>
+              </div>
+            </div>
+            )}
 
             {/* HPO Configuration Section */}
+            {adaptationTechnique !== 'rag' && (
             <div className={sectionClass}>
               <div className="flex items-center gap-1.5 mb-2">
                 <div className="flex items-center justify-center w-5 h-5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 text-sm">
@@ -871,6 +1250,7 @@ Guidelines:
                 </div>
               </div>
             </div>
+            )}
 
             {/* Plan Configuration Section */}
             <div className={sectionClass}>
@@ -910,7 +1290,8 @@ Guidelines:
               </div>
             </div>
 
-            {/* HPO Metric Section */}
+{/* HPO Metric Section */}
+            {adaptationTechnique !== 'rag' && (
             <div className={sectionClass}>
               <div className="flex items-center gap-1.5 mb-2">
                 <div className="flex items-center justify-center w-5 h-5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm">
@@ -975,6 +1356,7 @@ Guidelines:
                 </div>
               )}
             </div>
+            )}
 
             {/* ACG Graph Section */}
             <div className={sectionClass}>
@@ -1072,6 +1454,7 @@ Guidelines:
                 )}
               </button>
             </div>
+            </>)}
           </form>
 
           {/* Confirmation Modal */}

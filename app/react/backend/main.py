@@ -817,7 +817,9 @@ async def save_config(
     user_preference_content: str = Form(default=''),
     trainDataset: Optional[UploadFile] = File(default=None),
     testDataset: Optional[UploadFile] = File(default=None),
-    acgGraph: Optional[UploadFile] = File(default=None)
+    acgGraph: Optional[UploadFile] = File(default=None),
+    ragDocumentsFile: Optional[UploadFile] = File(default=None),
+    ragTestDatasetFile: Optional[UploadFile] = File(default=None)
 ):
     print("=" * 80)
     print("🎯 save_config endpoint called!")
@@ -826,6 +828,8 @@ async def save_config(
     print(f"📁 Train dataset: {trainDataset.filename if trainDataset and trainDataset.filename else 'None'}")
     print(f"📁 Test dataset: {testDataset.filename if testDataset and testDataset.filename else 'None'}")
     print(f"📁 ACG Graph: {acgGraph.filename if acgGraph and acgGraph.filename else 'None'}")
+    print(f"📁 RAG Documents: {ragDocumentsFile.filename if ragDocumentsFile and ragDocumentsFile.filename else 'None'}")
+    print(f"📁 RAG Test Dataset: {ragTestDatasetFile.filename if ragTestDatasetFile and ragTestDatasetFile.filename else 'None'}")
     print("=" * 80)
     
     try:
@@ -839,9 +843,6 @@ async def save_config(
         
         if testDataset and testDataset.filename:
             files_received['testDataset'] = testDataset.filename
-
-        if acgGraph and acgGraph.filename:
-            files_received['acgGraph'] = acgGraph.filename
         
         project_path = config_data['general']['project_path']
         project_name = os.path.basename(project_path)
@@ -862,9 +863,62 @@ async def save_config(
                 content = await testDataset.read()
                 f.write(content)
         
+        # Save RAG documents file if provided
+        if ragDocumentsFile and ragDocumentsFile.filename:
+            rag_docs_path = os.path.join(project_path, 'data', ragDocumentsFile.filename)
+            with open(rag_docs_path, 'wb') as f:
+                content = await ragDocumentsFile.read()
+                f.write(content)
+            files_received['ragDocumentsFile'] = ragDocumentsFile.filename
+        
+        # Save RAG test dataset file if provided
+        if ragTestDatasetFile and ragTestDatasetFile.filename:
+            rag_test_path = os.path.join(project_path, 'data', ragTestDatasetFile.filename)
+            with open(rag_test_path, 'wb') as f:
+                content = await ragTestDatasetFile.read()
+                f.write(content)
+            files_received['ragTestDatasetFile'] = ragTestDatasetFile.filename
+        
         pref_file_path = os.path.join(project_path, 'conf', 'user_preference.md')
         with open(pref_file_path, 'w') as f:
             f.write(user_preference_content)
+        
+        # Handle ACG graph: save uploaded ACG and/or create modified ACG with correct root for adaptation technique
+        adaptation_technique = config_data.get('general', {}).get('adaptation_technique', '')
+        acg_base_path = None
+        
+        # Save uploaded ACG graph file if provided
+        if acgGraph and acgGraph.filename:
+            acg_file_path = os.path.join(project_path, 'data', acgGraph.filename)
+            with open(acg_file_path, 'wb') as f_acg:
+                content = await acgGraph.read()
+                f_acg.write(content)
+            files_received['acgGraph'] = acgGraph.filename
+            acg_base_path = acg_file_path
+        
+        if adaptation_technique:
+            # Determine which ACG to use as base
+            if acg_base_path is None:
+                src_dir = Path(__file__).parent.parent.parent.parent / 'src'
+                default_acg_path = src_dir / 'autoadapt' / 'config' / 'ACG.json'
+                if default_acg_path.exists():
+                    acg_base_path = str(default_acg_path)
+            
+            if acg_base_path and os.path.exists(acg_base_path):
+                with open(acg_base_path, 'r') as f_acg:
+                    acg_data = json.load(f_acg)
+                # Set the root to the chosen adaptation technique
+                acg_data['root'] = adaptation_technique
+                modified_acg_path = os.path.join(project_path, 'data', 'ACG_modified.json')
+                with open(modified_acg_path, 'w') as f_acg:
+                    json.dump(acg_data, f_acg, indent=2)
+                config_data['general']['adapt_config_graph_path'] = modified_acg_path
+                print(f"\u2705 Modified ACG saved with root='{adaptation_technique}' at: {modified_acg_path}")
+            else:
+                print(f"\u26a0\ufe0f No ACG base file found for modification")
+            
+            # Remove adaptation_technique from config (not a standard config key)
+            config_data['general'].pop('adaptation_technique', None)
         
         class NoQuoteDumper(yaml.SafeDumper):
             pass
