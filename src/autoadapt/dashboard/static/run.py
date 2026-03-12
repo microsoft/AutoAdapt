@@ -31,7 +31,7 @@ def run():
 
     # initialize the coordinator
     executor: AutoAdaptExecutor = AutoAdaptExecutor(
-        cfg=cfg, ui_event_handler=cli_message
+        cfg=cfg, ui_event_handler=cli_message, require_approval=False
     )
 
     logger.info("Run AutoAdapt")

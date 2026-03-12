@@ -60,7 +60,7 @@ def main():
         # Initialize the coordinator
         config_path = args.config if args.config else "config.yaml"
         cfg = OmegaConf.load(config_path)
-        executor = AutoAdaptExecutor(cfg=cfg)
+        executor = AutoAdaptExecutor(cfg=cfg, require_approval=False)
         executor.run()
 
     elif args.command == "dashboard":  # Run the dashboard

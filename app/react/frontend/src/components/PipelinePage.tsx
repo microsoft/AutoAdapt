@@ -41,6 +41,12 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
   const modalPanningRef = useRef(false)
   const modalPanStartRef = useRef<{ x: number; y: number; originX: number; originY: number } | null>(null)
   const pollingRef = useRef<number | null>(null)
+  // RAG-specific state
+  const [isRag, setIsRag] = useState<boolean>(false)
+  const [ragIndexStatus, setRagIndexStatus] = useState<string | null>(null)
+  const [ragIndexPath, setRagIndexPath] = useState<string | null>(null)
+  const [ragEvalStatus, setRagEvalStatus] = useState<string | null>(null)
+  const [ragEvalScore, setRagEvalScore] = useState<string | null>(null)
 
   const clearPolling = useCallback(() => {
     if (pollingRef.current !== null) {
@@ -70,6 +76,11 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
     setPipelineImagePan({ x: 0, y: 0 })
   setIsInsightsModalOpen(false)
   setIsParamsModalOpen(false)
+    setIsRag(false)
+    setRagIndexStatus(null)
+    setRagIndexPath(null)
+    setRagEvalStatus(null)
+    setRagEvalScore(null)
     clearPolling()
   }, [clearPolling])
 
@@ -102,7 +113,11 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
       return 'loading'
     }
 
-    if (autoRefineNormalized.includes('running') || autoRefineNormalized.includes('progress')) {
+    if (autoRefineNormalized.includes('running') || autoRefineNormalized.includes('progress') || autoRefineNormalized === 'in process') {
+      return 'loading'
+    }
+
+    if (autoRefineNormalized === 'pending' || autoRefineNormalized === 'unknown') {
       return 'loading'
     }
 
@@ -112,8 +127,9 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
   const fetchPipelineData = useCallback(async (options: { includeExecutionLog?: boolean; includeExecution?: boolean } = {}) => {
     if (!pipelineName) return
 
-    const shouldIncludeExecution = options.includeExecution ?? hasApprovedFinetuning
-    const shouldIncludeExecutionLog = options.includeExecutionLog ?? shouldIncludeExecution
+    // For RAG: always include execution (no approval gate; backend returns what's available)
+    const shouldIncludeExecution = true
+    const shouldIncludeExecutionLog = isRag || (options.includeExecutionLog ?? hasApprovedFinetuning)
     setIsFetching(true)
 
     try {
@@ -129,88 +145,139 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
 
       if (!response.ok) {
         console.error(`Failed to load pipeline data (${response.status})`)
-        setPipelineStatus(prev => (prev === 'completed' ? prev : 'error'))
+        // Don't set error on transient HTTP failures; keep current state
         return
       }
 
       const data = await response.json()
 
-      const rawAutoRefineStatus: string = data?.hpo?.status?.trim() || ''
-      const normalizedAutoRefineStatus = rawAutoRefineStatus || 'Unknown'
-      setAutoRefineStatus(normalizedAutoRefineStatus)
-      setAutoRefineLog(formatLogContent(data?.hpo?.log))
+      if (data?.is_rag) {
+        // ── RAG mode ───────────────────────────────────────────────────────
+        setIsRag(true)
+        setHasApprovedFinetuning(true) // no user approval needed for RAG
 
-      let executionStatusForPipeline: string | null = null
+        const idxStatus: string = data.rag_index?.status ?? ''
+        const evalStatus: string = data.rag_eval?.status ?? ''
+        const overallStatus: string = data.execution?.status ?? ''
 
-      if (shouldIncludeExecution && data?.execution) {
-        const rawExecutionStatusInput = typeof data.execution.status === 'string' ? data.execution.status.trim() : ''
-        if (rawExecutionStatusInput) {
-          executionStatusForPipeline = rawExecutionStatusInput
-          setExecutionStatusRaw(rawExecutionStatusInput)
-        } else {
-          executionStatusForPipeline = null
-          setExecutionStatusRaw(null)
-        }
+        setRagIndexStatus(idxStatus || null)
+        setRagIndexPath(data.rag_index?.path ?? null)
+        setRagEvalStatus(evalStatus || null)
+        setRagEvalScore(data.rag_eval?.score ?? null)
         setExecutionLogAvailable(Boolean(data.execution?.log_available))
-        if (shouldIncludeExecutionLog) {
-          setExecutionLog(formatLogContent(data.execution?.log))
+        setExecutionLog(formatLogContent(data.execution?.log))
+
+        // Derive overall pipeline status from RAG stage statuses
+        const evalNorm = evalStatus.trim().toLowerCase()
+        const overallNorm = overallStatus.trim().toLowerCase()
+        let ragPipelineStatus: 'idle' | 'loading' | 'completed' | 'error' = 'idle'
+        if (evalNorm === 'success' && (!overallStatus || overallNorm === 'success' || overallNorm === 'in process')) {
+          ragPipelineStatus = 'completed'
+        } else if (['failed', 'error', 'failure'].some(s => evalNorm.includes(s) || overallNorm.includes(s))) {
+          ragPipelineStatus = 'error'
+        } else if (idxStatus || evalStatus || overallStatus) {
+          ragPipelineStatus = 'loading'
         }
-      } else {
-        executionStatusForPipeline = null
-        setExecutionStatusRaw(null)
-        setExecutionLogAvailable(false)
-        if (!shouldIncludeExecutionLog) {
-          setExecutionLog('')
-        }
-      }
+        setPipelineStatus(ragPipelineStatus)
 
-      if (data?.artifacts) {
-        const insightsPayload = typeof data.artifacts.insights_markdown === 'string' && data.artifacts.insights_markdown.trim().length > 0
-          ? data.artifacts.insights_markdown
-          : null
-        setInsightsMarkdown(insightsPayload)
-
-        const svgPayload = typeof data.artifacts.selected_pipeline_svg === 'string' && data.artifacts.selected_pipeline_svg.trim().length > 0
-          ? data.artifacts.selected_pipeline_svg
-          : null
-        setPipelineSvgDataUri(svgPayload)
-        setPipelineImageMeta({
-          fileName: data.artifacts.selected_pipeline_svg_name ?? null,
-          updatedAt: data.artifacts.selected_pipeline_svg_updated_at ?? null
-        })
-        setPipelineImageError(!svgPayload && normalizedAutoRefineStatus.toLowerCase() === 'success'
-          ? 'Pipeline visualization not found yet. Refresh after AutoRefine completes.'
-          : null)
-
-        const paramsPayloadRaw = typeof data.artifacts.params_json === 'string' && data.artifacts.params_json.trim().length > 0
-          ? data.artifacts.params_json
-          : null
-        if (paramsPayloadRaw) {
-          try {
-            const parsed = JSON.parse(paramsPayloadRaw)
-            setParamsJson(JSON.stringify(parsed, null, 2))
-          } catch {
-            setParamsJson(paramsPayloadRaw)
-          }
-        } else {
+        if (data?.artifacts) {
+          const svgPayload = typeof data.artifacts.selected_pipeline_svg === 'string' && data.artifacts.selected_pipeline_svg.trim().length > 0
+            ? data.artifacts.selected_pipeline_svg : null
+          setPipelineSvgDataUri(svgPayload)
+          setPipelineImageMeta({
+            fileName: data.artifacts.selected_pipeline_svg_name ?? null,
+            updatedAt: data.artifacts.selected_pipeline_svg_updated_at ?? null
+          })
+          setPipelineImageError(null)
+          setInsightsMarkdown(null)
           setParamsJson(null)
         }
       } else {
-        setInsightsMarkdown(null)
-        setPipelineSvgDataUri(null)
-        setPipelineImageMeta(null)
-        setPipelineImageError(null)
-        setParamsJson(null)
-      }
+        // ── SFT / DPO mode — existing logic ───────────────────────────────
+        setIsRag(false)
 
-      setPipelineStatus(derivePipelineStatus(normalizedAutoRefineStatus, executionStatusForPipeline))
+        const rawAutoRefineStatus: string = data?.hpo?.status?.trim() || ''
+        const normalizedAutoRefineStatus = rawAutoRefineStatus || 'Unknown'
+        setAutoRefineStatus(normalizedAutoRefineStatus)
+        setAutoRefineLog(formatLogContent(data?.hpo?.log))
+
+        // Restore approval state from backend (e.g. after page refresh)
+        if (data?.approved) {
+          setHasApprovedFinetuning(true)
+        }
+
+        let executionStatusForPipeline: string | null = null
+
+        if (shouldIncludeExecution && data?.execution) {
+          const rawExecutionStatusInput = typeof data.execution.status === 'string' ? data.execution.status.trim() : ''
+          if (rawExecutionStatusInput) {
+            executionStatusForPipeline = rawExecutionStatusInput
+            setExecutionStatusRaw(rawExecutionStatusInput)
+          } else {
+            executionStatusForPipeline = null
+            setExecutionStatusRaw(null)
+          }
+          setExecutionLogAvailable(Boolean(data.execution?.log_available))
+          if (shouldIncludeExecutionLog) {
+            setExecutionLog(formatLogContent(data.execution?.log))
+          }
+        } else {
+          executionStatusForPipeline = null
+          setExecutionStatusRaw(null)
+          setExecutionLogAvailable(false)
+          if (!shouldIncludeExecutionLog) {
+            setExecutionLog('')
+          }
+        }
+
+        if (data?.artifacts) {
+          const insightsPayload = typeof data.artifacts.insights_markdown === 'string' && data.artifacts.insights_markdown.trim().length > 0
+            ? data.artifacts.insights_markdown
+            : null
+          setInsightsMarkdown(insightsPayload)
+
+          const svgPayload = typeof data.artifacts.selected_pipeline_svg === 'string' && data.artifacts.selected_pipeline_svg.trim().length > 0
+            ? data.artifacts.selected_pipeline_svg
+            : null
+          setPipelineSvgDataUri(svgPayload)
+          setPipelineImageMeta({
+            fileName: data.artifacts.selected_pipeline_svg_name ?? null,
+            updatedAt: data.artifacts.selected_pipeline_svg_updated_at ?? null
+          })
+          setPipelineImageError(!svgPayload && normalizedAutoRefineStatus.toLowerCase() === 'success'
+            ? 'Pipeline visualization not found yet. Refresh after AutoRefine completes.'
+            : null)
+
+          const paramsPayloadRaw = typeof data.artifacts.params_json === 'string' && data.artifacts.params_json.trim().length > 0
+            ? data.artifacts.params_json
+            : null
+          if (paramsPayloadRaw) {
+            try {
+              const parsed = JSON.parse(paramsPayloadRaw)
+              setParamsJson(JSON.stringify(parsed, null, 2))
+            } catch {
+              setParamsJson(paramsPayloadRaw)
+            }
+          } else {
+            setParamsJson(null)
+          }
+        } else {
+          setInsightsMarkdown(null)
+          setPipelineSvgDataUri(null)
+          setPipelineImageMeta(null)
+          setPipelineImageError(null)
+          setParamsJson(null)
+        }
+
+        setPipelineStatus(derivePipelineStatus(normalizedAutoRefineStatus, executionStatusForPipeline))
+      }
     } catch (error) {
       console.error('Error fetching pipeline data:', error)
-      setPipelineStatus(prev => (prev === 'completed' ? prev : 'error'))
+      // Don't set error status on transient fetch failures; keep current state
     } finally {
       setIsFetching(false)
     }
-  }, [pipelineName, formatLogContent, derivePipelineStatus, hasApprovedFinetuning])
+  }, [pipelineName, formatLogContent, derivePipelineStatus, hasApprovedFinetuning, isRag])
 
   const autoRefineStatusNormalized = autoRefineStatus.trim().toLowerCase()
 
@@ -250,6 +317,22 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
 
   const hasAutoRefineSucceeded = autoRefineStatusNormalized === 'success'
 
+  // Parse trial progress from autoRefineLog (matches "Trial N finished" lines from Optuna)
+  const trialProgress = useMemo(() => {
+    if (!autoRefineLog) return null
+    const trialMatches = autoRefineLog.match(/Trial \d+ finished/g)
+    const completedTrials = trialMatches ? trialMatches.length : 0
+    // Try to extract total trials from log (n_trials config)
+    const totalMatch = autoRefineLog.match(/n_trials[=:]\s*(\d+)/)
+    const totalTrials = totalMatch ? parseInt(totalMatch[1], 10) : null
+    // Extract best value from log
+    const bestMatches = [...autoRefineLog.matchAll(/Best is trial \d+ with value:\s*([\d.]+)/g)]
+    const bestValue = bestMatches.length > 0 ? bestMatches[bestMatches.length - 1][1] : null
+    return { completedTrials, totalTrials, bestValue }
+  }, [autoRefineLog])
+
+  const autoRefineLogEndRef = useRef<HTMLDivElement>(null)
+
   const insightsAvailable = useMemo(() => {
     return Boolean(insightsMarkdown && insightsMarkdown.trim().length > 0)
   }, [insightsMarkdown])
@@ -274,6 +357,11 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
 
   const isExecutionSuccess = executionStatusDisplay.trim().toLowerCase() === 'success'
 
+  // Auto-scroll AutoRefine log to bottom when new content arrives
+  useEffect(() => {
+    autoRefineLogEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [autoRefineLog])
+
   useEffect(() => {
     if (!pipelineName) return
     fetchPipelineData({
@@ -293,7 +381,7 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
     }
 
     clearPolling()
-    const intervalMs = hasAutoRefineSucceeded ? 10000 : 45000
+    const intervalMs = isRag ? 3000 : (hasAutoRefineSucceeded ? 10000 : 5000)
     pollingRef.current = window.setInterval(() => {
       fetchPipelineData({
         includeExecution: hasApprovedFinetuning,
@@ -304,22 +392,26 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
     return () => {
       clearPolling()
     }
-  }, [pipelineName, pipelineStatus, fetchPipelineData, hasApprovedFinetuning, clearPolling, hasAutoRefineSucceeded])
+  }, [pipelineName, pipelineStatus, fetchPipelineData, hasApprovedFinetuning, clearPolling, hasAutoRefineSucceeded, isRag])
 
-  const handleApproveFinetuning = useCallback(() => {
+  const handleApproveFinetuning = useCallback(async () => {
     if (hasApprovedFinetuning) return
-    if (!hasViewedInsights || !hasViewedParams) {
-      window.alert('Please review the AutoRefine insights and parameters before continuing.')
-      return
-    }
-    if (!hasViewedPipelineImage) {
-      window.alert('Please review the pipeline image before continuing.')
+    try {
+      const resp = await fetch(`/api/approve_finetuning/${encodeURIComponent(pipelineName!)}`, { method: 'POST' })
+      if (!resp.ok) {
+        console.error('Failed to approve finetuning', resp.status)
+        window.alert('Failed to send approval to backend. Please try again.')
+        return
+      }
+    } catch (err) {
+      console.error('Error approving finetuning:', err)
+      window.alert('Failed to send approval to backend. Please try again.')
       return
     }
     setHasApprovedFinetuning(true)
     setExecutionLog('')
     fetchPipelineData({ includeExecution: true, includeExecutionLog: true })
-  }, [hasApprovedFinetuning, fetchPipelineData, hasViewedInsights, hasViewedParams, hasViewedPipelineImage])
+  }, [hasApprovedFinetuning, fetchPipelineData, pipelineName])
 
   const clampModalScale = useCallback((value: number) => {
     return Math.min(4, Math.max(0.5, value))
@@ -422,7 +514,7 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
     }
     if (normalized.includes('waiting')) return 'bg-amber-100 text-amber-700 border border-amber-200'
     if (normalized === 'pending' || normalized === 'unknown') return 'bg-gray-100 text-gray-600 border border-gray-200'
-    if (normalized.includes('running') || normalized.includes('progress') || normalized.includes('processing')) return 'bg-blue-100 text-blue-700 border border-blue-200'
+    if (normalized.includes('running') || normalized.includes('progress') || normalized.includes('processing') || normalized === 'in process') return 'bg-blue-100 text-blue-700 border border-blue-200'
     return 'bg-gray-100 text-gray-600 border border-gray-200'
   }, [])
 
@@ -496,28 +588,45 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
               <p className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">{pipelineStatusLabel}</p>
             </div>
             <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm">
-              <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">AutoRefine Status</p>
-              <p className={`mt-2 text-sm font-semibold ${autoRefineStatusNormalized === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>{autoRefineStatus}</p>
+              <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                {isRag ? 'Index Building' : 'AutoRefine Status'}
+              </p>
+              {isRag ? (
+                <p className={`mt-2 text-sm font-semibold ${ragIndexStatus?.toLowerCase() === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>
+                  {ragIndexStatus || 'Pending'}
+                </p>
+              ) : (
+                <p className={`mt-2 text-sm font-semibold ${autoRefineStatusNormalized === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>{autoRefineStatus}</p>
+              )}
             </div>
             <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm">
-              <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Execution Status</p>
-              <p className={`mt-2 text-sm font-semibold ${executionStatusDisplay.trim().toLowerCase() === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>{executionStatusDisplay}</p>
+              <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                {isRag ? 'Evaluation' : 'Execution Status'}
+              </p>
+              {isRag ? (
+                <p className={`mt-2 text-sm font-semibold ${ragEvalStatus?.toLowerCase() === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>
+                  {ragEvalStatus || 'Pending'}
+                </p>
+              ) : (
+                <p className={`mt-2 text-sm font-semibold ${executionStatusDisplay.trim().toLowerCase() === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>{executionStatusDisplay}</p>
+              )}
             </div>
           </div>
 
           <div className="mb-4 flex justify-end">
             <button
               onClick={() => fetchPipelineData({
-                includeExecution: hasApprovedFinetuning,
-                includeExecutionLog: hasApprovedFinetuning
+                includeExecution: isRag || hasApprovedFinetuning,
+                includeExecutionLog: isRag || hasApprovedFinetuning
               })}
-              disabled={isFetching || !pipelineName || isExecutionSuccess}
+              disabled={isFetching || !pipelineName || (!isRag && isExecutionSuccess)}
               className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md shadow-sm hover:bg-indigo-700 disabled:bg-gray-400 disabled:text-gray-200 disabled:cursor-not-allowed transition-colors"
             >
               {isFetching ? 'Processing...' : 'Load'}
             </button>
           </div>
 
+          {!isRag && (
           <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-5">
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
@@ -595,8 +704,110 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
               )}
             </div>
           </section>
+          )}
 
-          {/* Dual column layout for AutoRefine and Execution */}
+          {/* Dual column for AutoRefine + Execution (SFT/DPO) OR 2-stage RAG progress */}
+          {isRag ? (
+            <div className="mt-6 space-y-4">
+              {/* Stage 1 — Build ChromaDB Index */}
+              {(() => {
+                const s = ragIndexStatus?.trim().toLowerCase() ?? ''
+                const isSuccess = s === 'success'
+                const isInProgress = s === 'in process'
+                const isFailed = ['failed', 'error', 'failure'].some(x => s.includes(x))
+                return (
+                  <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${isSuccess ? 'bg-green-100 text-green-700' : isFailed ? 'bg-red-100 text-red-700' : isInProgress ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`}>1</span>
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-white">Building ChromaDB Index</h2>
+                      </div>
+                      <span className={`text-xs font-semibold px-2 py-1 rounded-full ${statusBadgeClass(ragIndexStatus ?? 'Pending')}`}>
+                        {ragIndexStatus ?? 'Pending'}
+                      </span>
+                    </div>
+                    {/* Progress bar */}
+                    <div className="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden mb-3">
+                      {isInProgress && (
+                        <div className="h-full w-full rounded-full bg-blue-500 animate-pulse" />
+                      )}
+                      {isSuccess && <div className="h-full w-full rounded-full bg-green-500 transition-all duration-700" />}
+                      {isFailed && <div className="h-full w-full rounded-full bg-red-500" />}
+                    </div>
+                    {isSuccess && ragIndexPath && (
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                        <span className="font-medium text-gray-700 dark:text-gray-300">ChromaDB path: </span>
+                        <code className="text-teal-700 dark:text-teal-300 break-all">{ragIndexPath}</code>
+                      </p>
+                    )}
+                    {!isSuccess && !isFailed && !isInProgress && (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Awaiting index build...</p>
+                    )}
+                    {isInProgress && (
+                      <p className="text-sm text-blue-600 dark:text-blue-400">Building vector index from documents...</p>
+                    )}
+                  </section>
+                )
+              })()}
+
+              {/* Stage 2 — Evaluate RAG Pipeline */}
+              {(() => {
+                const s = ragEvalStatus?.trim().toLowerCase() ?? ''
+                const idx = ragIndexStatus?.trim().toLowerCase() ?? ''
+                const isSuccess = s === 'success'
+                const isInProgress = s === 'in process'
+                const isFailed = ['failed', 'error', 'failure'].some(x => s.includes(x))
+                const idxDone = idx === 'success'
+                return (
+                  <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${isSuccess ? 'bg-green-100 text-green-700' : isFailed ? 'bg-red-100 text-red-700' : isInProgress ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`}>2</span>
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-white">Evaluating RAG Pipeline</h2>
+                      </div>
+                      <span className={`text-xs font-semibold px-2 py-1 rounded-full ${statusBadgeClass(ragEvalStatus ?? 'Pending')}`}>
+                        {ragEvalStatus ?? 'Pending'}
+                      </span>
+                    </div>
+                    {/* Progress bar */}
+                    <div className="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden mb-3">
+                      {isInProgress && (
+                        <div className="h-full w-full rounded-full bg-blue-500 animate-pulse" />
+                      )}
+                      {isSuccess && <div className="h-full w-full rounded-full bg-green-500 transition-all duration-700" />}
+                      {isFailed && <div className="h-full w-full rounded-full bg-red-500" />}
+                    </div>
+                    {isSuccess && ragEvalScore && (
+                      <p className="text-sm font-semibold text-green-700 dark:text-green-300 mt-1">
+                        Average Accuracy: <span className="text-lg">{ragEvalScore}</span>
+                      </p>
+                    )}
+                    {!idxDone && !isInProgress && !isSuccess && !isFailed && (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Waiting for index build to complete...</p>
+                    )}
+                    {idxDone && !isInProgress && !isSuccess && !isFailed && (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Evaluation will begin shortly...</p>
+                    )}
+                    {isInProgress && (
+                      <p className="text-sm text-blue-600 dark:text-blue-400">Running RAG evaluation on test dataset...</p>
+                    )}
+                  </section>
+                )
+              })()}
+
+              {/* Execution log */}
+              {executionLog.length > 0 && (
+                <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-5">
+                  <h2 className="text-base font-semibold text-gray-900 dark:text-white mb-3">Execution Log</h2>
+                  <div className="max-h-[40vh] overflow-y-auto">
+                    <pre className="rounded-md border border-gray-100 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/40 p-3 text-xs font-mono text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words">
+                      {executionLog}
+                    </pre>
+                  </div>
+                </section>
+              )}
+            </div>
+          ) : (
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-5">
               <div className="flex items-center justify-between mb-3">
@@ -605,13 +816,42 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
                   {autoRefineStatus}
                 </span>
               </div>
+
+              {/* Trial progress bar */}
+              {trialProgress && trialProgress.completedTrials > 0 && !hasAutoRefineSucceeded && (
+                <div className="mb-3">
+                  <div className="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 mb-1">
+                    <span>Trials completed: {trialProgress.completedTrials}{trialProgress.totalTrials ? ` / ${trialProgress.totalTrials}` : ''}</span>
+                    {trialProgress.bestValue && (
+                      <span className="font-medium text-green-700 dark:text-green-400">Best: {trialProgress.bestValue}</span>
+                    )}
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-blue-500 transition-all duration-500"
+                      style={{ width: trialProgress.totalTrials ? `${Math.min(100, (trialProgress.completedTrials / trialProgress.totalTrials) * 100)}%` : '50%' }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {(autoRefineStatusNormalized === 'in process' || autoRefineStatusNormalized === 'pending') && autoRefineLog.length === 0 && (
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+                  <p className="text-sm text-blue-600 dark:text-blue-400">AutoRefine is starting...</p>
+                </div>
+              )}
+
               <div className="space-y-2 max-h-[50vh] overflow-y-auto">
                 {autoRefineLog.length === 0 ? (
                   <p className="text-sm text-gray-500 dark:text-gray-400">Awaiting updates...</p>
                 ) : (
-                  <pre className="rounded-md border border-gray-100 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/40 p-3 text-xs font-mono text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words">
-                    {autoRefineLog}
-                  </pre>
+                  <>
+                    <pre className="rounded-md border border-gray-100 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/40 p-3 text-xs font-mono text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words">
+                      {autoRefineLog}
+                    </pre>
+                    <div ref={autoRefineLogEndRef} />
+                  </>
                 )}
               </div>
             </section>
@@ -634,7 +874,7 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
                     <button
                       type="button"
                       onClick={handleApproveFinetuning}
-                      className={`inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors ${hasViewedInsights && hasViewedParams && hasViewedPipelineImage ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-red-600 hover:bg-red-700'}`}
+                      className="inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors bg-indigo-600 hover:bg-indigo-700"
                     >
                       Proceed with finetuning
                     </button>
@@ -659,6 +899,7 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
               </div>
             </section>
           </div>
+          )}
 
           {/* Status indicator */}
           <div className="mt-6">

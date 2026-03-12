@@ -40,6 +40,7 @@ Follow the steps below to configure and run AutoAdapt:
    - Column nomenclature specifications
    - Other optional configurations
 
+
 3. Set the Hugging Face access token, OpenAI API Key and Serp API Key:
 
    ```bash
@@ -52,7 +53,9 @@ Follow the steps below to configure and run AutoAdapt:
 
 4. (Optional) Update the `app/sample/conf/user_preferences.md` file to specify any user preferences.
 
-5. Navigate to the application directory (`app/sample`) and execute the following command to start AutoAdapt:
+5. (Optional) Update/Add an evaluation function specific to your task in the `src/autoadapt/utils/template.py` file and specify the function name using the `evaluation.eval_func` config.
+
+6. Navigate to the application directory (`app/sample`) and execute the following command to start AutoAdapt:
 
    ```bash
    python3 run.py

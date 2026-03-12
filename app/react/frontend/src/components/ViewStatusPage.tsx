@@ -137,12 +137,16 @@ const ViewStatusPage: React.FC<ViewStatusPageProps> = ({ onNavigateHome }) => {
       return 'loading'
     }
 
-    if (autoRefineNormalized.includes('running') || autoRefineNormalized.includes('progress')) {
+    if (autoRefineNormalized.includes('running') || autoRefineNormalized.includes('progress') || autoRefineNormalized === 'in process') {
       return 'loading'
     }
 
     if (["error", "failed", "failure"].includes(autoRefineNormalized)) {
       return 'error'
+    }
+
+    if (autoRefineNormalized === 'pending' || autoRefineNormalized === 'unknown') {
+      return 'loading'
     }
 
     return 'idle'
@@ -169,7 +173,7 @@ const ViewStatusPage: React.FC<ViewStatusPageProps> = ({ onNavigateHome }) => {
       const response = await fetch(`/api/get_pipeline/${encodeURIComponent(projectName)}${query ? `?${query}` : ''}`)
       if (!response.ok) {
         console.error(`Failed to load pipeline data (${response.status})`)
-        setPipelineStatus(prev => (prev === 'completed' ? prev : 'error'))
+        // Don't set error on transient HTTP failures; keep current state
         return
       }
 
@@ -244,7 +248,7 @@ const ViewStatusPage: React.FC<ViewStatusPageProps> = ({ onNavigateHome }) => {
       setPipelineStatus(derivePipelineStatus(normalizedAutoRefineStatus, executionStatusForPipeline))
     } catch (error) {
       console.error('Error fetching pipeline data:', error)
-      setPipelineStatus(prev => (prev === 'completed' ? prev : 'error'))
+      // Don't set error status on transient fetch failures; keep current state
     } finally {
       setIsFetching(false)
     }
@@ -273,7 +277,7 @@ const ViewStatusPage: React.FC<ViewStatusPageProps> = ({ onNavigateHome }) => {
     }
 
     const autoRefineStatusNormalized = autoRefineStatus.trim().toLowerCase()
-    const intervalMs = autoRefineStatusNormalized === 'success' ? 10000 : 45000
+    const intervalMs = autoRefineStatusNormalized === 'success' ? 10000 : 5000
     clearPolling()
     pollingRef.current = window.setInterval(() => {
       fetchPipelineData(selectedProject, { includeExecution: hasApprovedFinetuning })

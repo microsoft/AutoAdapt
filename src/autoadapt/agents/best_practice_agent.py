@@ -117,8 +117,6 @@ class BestPracticeAgent(BaseWorker):
             self.base_llm_list = json.load(f)["base_llm_list"]
         self.shared_memory.set("base_llm_list", self.base_llm_list)
 
-        self.client = get_openai_chat_completion_client(cfg)
-
         param_distribution_file = os.path.join(
             self.cfg.agent.models_data_database_path,
             "model_card_parameter_distribution.json",

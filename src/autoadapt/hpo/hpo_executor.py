@@ -234,6 +234,12 @@ class HpoExecutor(Executor):
         code_config = OmegaConf.merge(code_config, config_dict)
 
         def objective(trial, cfg: DictConfig):
+            trial_number = trial.number
+            n_trials = self.cfg.hpo.n_trials
+            self.ui_event_handler(
+                f"AutoRefine trial {trial_number + 1}/{n_trials} started",
+                type="info",
+            )
 
             try:
                 # Override cfg parameters using trial suggestions
@@ -252,13 +258,22 @@ class HpoExecutor(Executor):
                 if torch.cuda.is_available():                    
                     torch.cuda.empty_cache()
 
+                metric_value = float(result[self.cfg.hpo.hpo_metric_column_name])
+                self.ui_event_handler(
+                    f"AutoRefine trial {trial_number + 1}/{n_trials} finished — metric: {metric_value:.4f}",
+                    type="info",
+                )
                 # Optuna uses the value returned here for optimization
-                return float(result[self.cfg.hpo.hpo_metric_column_name])
+                return metric_value
             except Exception as e:
                 print('Exception: ', e)
                 import traceback; 
                 traceback.print_exc()
                 print("Skipping this trial...")
+                self.ui_event_handler(
+                    f"AutoRefine trial {trial_number + 1}/{n_trials} failed, skipping",
+                    type="warning",
+                )
                 return 0.0
 
         # run HPO

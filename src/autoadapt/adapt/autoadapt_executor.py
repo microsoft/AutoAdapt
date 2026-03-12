@@ -2,6 +2,7 @@
 # Licensed under the MIT License.
 
 
+import asyncio
 import os
 import pickle
 from omegaconf import DictConfig
@@ -30,9 +31,10 @@ logger = logging.getLogger(__name__)
 
 class AutoAdaptExecutor(Executor):
 
-    def __init__(self, cfg: DictConfig, **kwargs):
+    def __init__(self, cfg: DictConfig, require_approval: bool = True, **kwargs):
 
         super().__init__(cfg, **kwargs)
+        self.require_approval = require_approval
 
         # init the model callback
         self.token_usage_callback = TokenUsageCallback()
@@ -298,6 +300,21 @@ class AutoAdaptExecutor(Executor):
 
                     if run_single_step or status == "Failed":
                         return
+
+            # Wait for user approval before proceeding to execution (UI mode only)
+            if not step.skip_hpo and self.require_approval:
+                approval_dir = os.path.join(self.cfg.general.workspace_path, step.name)
+                os.makedirs(approval_dir, exist_ok=True)
+                approval_needed_file = os.path.join(approval_dir, "approval_needed.txt")
+                approved_file = os.path.join(approval_dir, "approved.txt")
+                with open(approval_needed_file, "w") as f:
+                    f.write("True")
+                self.ui_event_handler("Waiting for user approval to proceed with finetuning...", type="info")
+                logger.info(f"Waiting for user approval at {approved_file}")
+                while not os.path.exists(approved_file):
+                    await asyncio.sleep(2)
+                logger.info(f"User approval received for step {step.name}")
+                self.ui_event_handler("Finetuning approved — proceeding with execution.", type="info")
 
             # execute the step
             status = self.pipeline_executor.get_execution_status(step)

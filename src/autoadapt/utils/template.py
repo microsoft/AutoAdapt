@@ -8,7 +8,7 @@ import json
 import os
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
-import evaluate
+import evaluate as hf_evaluate
 import pandas as pd
 import pynvml
 import ray
@@ -41,7 +41,10 @@ from autoadapt.utils.llm import (
 )
 
 import nest_asyncio
-nest_asyncio.apply()
+try:
+    nest_asyncio.apply()
+except ValueError:
+    pass  # uvloop is active; nest_asyncio cannot patch it
 
 def get_gpu_utilization() -> Union[Dict[str, float], str]:
     """Get the current GPU memory utilization.
@@ -417,10 +420,10 @@ def get_metrics(cfg: DictConfig) -> Dict[str, Any]:
     if hasattr(cfg, 'evaluation') and hasattr(cfg.evaluation, 'metrics'):
         custom_metrics = ["trained_model_accuracy"]
         metric_names = cfg.evaluation.metrics
-        metrics_dict = {m: evaluate.load(m) for m in metric_names if m not in custom_metrics}
+        metrics_dict = {m: hf_evaluate.load(m) for m in metric_names if m not in custom_metrics}
     else:
         metric_names = ["accuracy"]
-        metrics_dict = {m: evaluate.load(m) for m in metric_names}
+        metrics_dict = {m: hf_evaluate.load(m) for m in metric_names}
     return metrics_dict
 
 def evaluate_model(
@@ -571,13 +574,22 @@ def load_user_data(
     
     # Function to format dataset for SFT/DPO
     def format_data(dataset):
-        return dataset.map(
-            lambda example: {
-                "prompt": example[prompt_column],
-                "completion": example[completion_column],
-                "rejected": example[rejected_column] if rejected_column else None
-            }
-        )
+        if rejected_column:
+            return dataset.map(
+                lambda example: {
+                    "prompt": example[prompt_column],
+                    "chosen": example[completion_column],
+                    "completion": example[completion_column],
+                    "rejected": example[rejected_column] 
+                }
+            )
+        else:
+            return dataset.map(
+                lambda example: {
+                    "prompt": example[prompt_column],
+                    "completion": example[completion_column]
+                }
+            )
     
     if test_dataset is None:
         # Check if required splits exist
@@ -1003,7 +1015,7 @@ def evaluate(cfg: DictConfig, prompts: List[str], predictions: List[str], comple
         import time
 
         if system_prompt=="":
-            system_prompt = """Given a domain problem, the correct answer, and the student's answer, determine if the student's answer is correct. You do not need to solve the problem; simply compare the student's answer with the correct answer and return 'yes' if they match and 'no' if they do not. The correct_answer and student_answer need not exactly match, even if they mean the same thing then return 'yes'. Also if either the option or the answer match between the two, then return 'yes'"""
+            system_prompt = """Given a domain problem, the correct answer, and the student's answer, determine if the student's answer is correct. You do not need to solve the problem; simply compare the student's answer with the correct answer and return 'true' if they match and 'false' if they do not. The correct_answer and student_answer need not exactly match, even if they mean the same thing then return 'true'. Also if either the option or the answer match between the two, then return 'true'"""
         prompt = [
             {'role': 'system', 'content': system_prompt },
             {'role': 'user', 'content': f'Problem: {question}\n\nCorrect Answer: {gt_answer}\n\nStudent Answer: {output}'}
@@ -1020,9 +1032,11 @@ def evaluate(cfg: DictConfig, prompts: List[str], predictions: List[str], comple
                 source="Evaluator"
             ))
         except:
-            output = "no"
-        if output.strip().lower() == 'yes':
+            output = LLM_EVALUATION_PROMPT_ResponseClass(is_correct=False, reason="LLM evaluation failed")
+
+        if output.is_correct:
             correct += 1
+            
         time.sleep(1)
 
     return correct/total if total > 0 else 0.0

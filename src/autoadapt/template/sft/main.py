@@ -134,7 +134,6 @@ def run(cfg: DictConfig, **kwargs: Any) -> dict[str, Any]:
         lr_scheduler_type="cosine",
         bf16=True,
         report_to="none",
-        remove_unused_columns=True,
         completion_only_loss=cfg.general.task_description == "Question Answering",
         gradient_checkpointing_kwargs={"use_reentrant": False},  # avoids reentrant error in PEFT
         dataloader_pin_memory=False,

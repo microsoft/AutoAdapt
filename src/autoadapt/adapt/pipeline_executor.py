@@ -2,6 +2,7 @@
 # Licensed under the MIT License.
 
 
+import asyncio
 import os
 import shutil
 import subprocess
@@ -88,7 +89,7 @@ class PipelineExecutor(Executor):
                 attempt_num = 0
                 max_attempts = 3
                 while attempt_num<max_attempts:
-                    exc_succeeded = self.execute(step)
+                    exc_succeeded = await asyncio.to_thread(self.execute, step)
                     # import pdb;pdb.set_trace()
                     if exc_succeeded:
                         break

@@ -122,13 +122,28 @@ def run_async_in_thread(awaitable):
         The result of the async function.
     """
     result_container = {}
+    exception_container = {}
 
     def runner():
-        result_container["result"] = asyncio.run(awaitable)
+        try:
+            # Reset the event loop policy to default so a new asyncio loop is
+            # created instead of inheriting the parent's uvloop, which is
+            # incompatible with nest_asyncio.
+            asyncio.set_event_loop_policy(None)
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            try:
+                result_container["result"] = loop.run_until_complete(awaitable)
+            finally:
+                loop.close()
+        except Exception as exc:
+            exception_container["error"] = exc
 
-    thread = threading.Thread(target=runner)
+    thread = threading.Thread(target=runner, name="async-runner")
     thread.start()
     thread.join()
+    if "error" in exception_container:
+        raise exception_container["error"]
     return result_container["result"]
 
 

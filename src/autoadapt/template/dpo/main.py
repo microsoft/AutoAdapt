@@ -134,9 +134,9 @@ def run(cfg: DictConfig, **kwargs: Any):
         lr_scheduler_type="cosine",
         bf16=True,
         report_to="none",
-        remove_unused_columns=True,
         gradient_checkpointing_kwargs={'use_reentrant':False}, # Avoids the reentrant error in PEFT,
         dataloader_pin_memory=False,  # Keep the dataset in memory for faster access
+        remove_unused_columns=False,
         optim="paged_adamw_32bit",
         beta=cfg.dpo_train.beta,
     )

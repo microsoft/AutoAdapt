@@ -549,54 +549,57 @@ async def run_pipeline_process(project_name: str, project_path: Path, config_fil
         })
         
         await executor.run(force_run=True)
-        
-        # Check status and parse insights.json
-        workspace_sft_path = project_path / 'workspace' / 'sft'
-        status_file = workspace_sft_path / 'status.txt'
-        insights_file = workspace_sft_path / 'insights.json'
-        
+
+        # Detect RAG mode from already-loaded config
+        is_rag = 'rag_data' in cfg
+
+        # Top-level status is always written to workspace/status.txt by AutoAdaptExecutor
+        workspace_path = project_path / 'workspace'
+        status_file = workspace_path / 'status.txt'
+        insights_file = workspace_path / 'insights.json'
+
         if status_file.exists():
             with open(status_file, 'r') as f:
                 status_content = f.read().strip()
-                
+
             if status_content == "Success":
                 await send_pipeline_update('complete', {
                     'message': 'Pipeline completed successfully!',
                     'project_name': project_name,
                     'status': 'Success'
                 })
-                
-                # Parse and send insights data
-                if insights_file.exists():
-                    try:
-                        with open(insights_file, 'r') as f:
-                            insights_data = json.load(f)
-                        
-                        # Serialize and send insights
-                        serialized_insights = serialize_for_json(insights_data)
-                        
-                        await send_pipeline_update('insights', {
-                            'insights': serialized_insights
-                        })
-                        
-                    except json.JSONDecodeError as e:
-                        logger.error(f"Error parsing insights.json: {e}")
-                        await send_pipeline_update('error', {
-                            'message': f'Error parsing insights.json: {str(e)}',
+
+                # For SFT/DPO only: parse and send insights (RAG has no HPO insights)
+                if not is_rag:
+                    if insights_file.exists():
+                        try:
+                            with open(insights_file, 'r') as f:
+                                insights_data = json.load(f)
+
+                            serialized_insights = serialize_for_json(insights_data)
+
+                            await send_pipeline_update('insights', {
+                                'insights': serialized_insights
+                            })
+
+                        except json.JSONDecodeError as e:
+                            logger.error(f"Error parsing insights.json: {e}")
+                            await send_pipeline_update('error', {
+                                'message': f'Error parsing insights.json: {str(e)}',
+                                'project_name': project_name
+                            })
+                        except Exception as e:
+                            logger.error(f"Error reading insights.json: {e}")
+                            await send_pipeline_update('error', {
+                                'message': f'Error reading insights: {str(e)}',
+                                'project_name': project_name
+                            })
+                    else:
+                        logger.warning(f"insights.json not found at {insights_file}")
+                        await send_pipeline_update('warning', {
+                            'message': 'insights.json file not found',
                             'project_name': project_name
                         })
-                    except Exception as e:
-                        logger.error(f"Error reading insights.json: {e}")
-                        await send_pipeline_update('error', {
-                            'message': f'Error reading insights: {str(e)}',
-                            'project_name': project_name
-                        })
-                else:
-                    logger.warning(f"insights.json not found at {insights_file}")
-                    await send_pipeline_update('warning', {
-                        'message': 'insights.json file not found',
-                        'project_name': project_name
-                    })
             else:
                 await send_pipeline_update('status', {
                     'message': f'Pipeline status: {status_content}',
@@ -708,14 +711,110 @@ async def get_pipeline_status(
             'project_path': str(project_path)
         })
 
+    # Detect RAG vs SFT/DPO from config
+    is_rag = False
+    _config_file = project_path / 'conf' / 'config.yaml'
+    if _config_file.exists():
+        try:
+            _cfg = OmegaConf.load(str(_config_file))
+            is_rag = 'rag_data' in _cfg
+        except Exception:
+            pass
+
+    def read_text_file(path: Path) -> Optional[str]:
+        if path.exists():
+            try:
+                return path.read_text(encoding='utf-8', errors='ignore').strip()
+            except Exception:
+                return None
+        return None
+
+    # ── RAG mode: RAG execution lives under workspace/rag/execution/ ──────────
+    if is_rag:
+        rag_exec_path = project_path / 'workspace' / 'rag' / 'execution'
+
+        rag_index_status = read_text_file(rag_exec_path / 'rag_index_status.txt')
+        rag_index_path_val = read_text_file(rag_exec_path / 'rag_index_path.txt')
+        rag_eval_status = read_text_file(rag_exec_path / 'rag_eval_status.txt')
+        rag_eval_score = read_text_file(rag_exec_path / 'rag_eval_score.txt')
+        rag_overall_status = read_text_file(rag_exec_path / 'status.txt')
+
+        rag_log = None
+        if include_execution_log:
+            rag_log = read_text_file(rag_exec_path / 'log.txt')
+
+        response: dict = {
+            'success': True,
+            'project_name': project_name,
+            'is_rag': True,
+            'rag_index': {
+                'status': rag_index_status,
+                'path': rag_index_path_val,
+            },
+            'rag_eval': {
+                'status': rag_eval_status,
+                'score': rag_eval_score,
+            },
+            'execution': {
+                'status': rag_overall_status,
+                'log': rag_log,
+                'log_available': (rag_exec_path / 'log.txt').exists(),
+            },
+            # HPO is skipped for RAG
+            'hpo': {'status': None, 'log': None, 'log_available': False},
+        }
+
+        if include_artifacts:
+            artifacts: dict = {}
+            workspace_dir = project_path / 'workspace'
+            # Check both possible SVG locations (plan/ subdir or workspace root)
+            svg_candidates = [
+                workspace_dir / 'plan' / 'autoadapt_selected_pipeline.svg',
+                workspace_dir / 'autoadapt_selected_pipeline.svg',
+            ]
+            svg_path = next((p for p in svg_candidates if p.exists()), None)
+            if svg_path:
+                try:
+                    svg_bytes = svg_path.read_bytes()
+                    svg_base64 = base64.b64encode(svg_bytes).decode('utf-8')
+                    artifacts['selected_pipeline_svg'] = f"data:image/svg+xml;base64,{svg_base64}"
+                    artifacts['selected_pipeline_svg_name'] = svg_path.name
+                    artifacts['selected_pipeline_svg_updated_at'] = datetime.fromtimestamp(svg_path.stat().st_mtime).isoformat()
+                except Exception:
+                    artifacts['selected_pipeline_svg'] = None
+                    artifacts['selected_pipeline_svg_name'] = None
+                    artifacts['selected_pipeline_svg_updated_at'] = None
+            else:
+                artifacts['selected_pipeline_svg'] = None
+                artifacts['selected_pipeline_svg_name'] = None
+                artifacts['selected_pipeline_svg_updated_at'] = None
+            # No HPO insights or params for RAG
+            artifacts['insights_markdown'] = None
+            artifacts['params_json'] = None
+            response['artifacts'] = artifacts
+
+        return response
+
+    # ── SFT / DPO mode ────────────────────────────────────────────────────────
     workspace_sft_path = project_path / 'workspace' / 'sft'
 
     if not workspace_sft_path.exists() or not workspace_sft_path.is_dir():
-        raise HTTPException(status_code=404, detail={
-            'success': False,
-            'error': 'Workspace SFT directory not found for this project.',
-            'workspace_path': str(workspace_sft_path)
-        })
+        # HPO hasn't started yet — return a pending response instead of 404
+        response = {
+            'success': True,
+            'project_name': project_name,
+            'hpo': {'status': 'Pending', 'log': None, 'log_available': False},
+            'execution': {'status': None, 'log': None, 'log_available': False},
+        }
+        if include_artifacts:
+            response['artifacts'] = {
+                'insights_markdown': None,
+                'selected_pipeline_svg': None,
+                'selected_pipeline_svg_name': None,
+                'selected_pipeline_svg_updated_at': None,
+                'params_json': None,
+            }
+        return response
 
     def read_status_and_log(base_path: Path, read_log: bool = True):
         result = {
@@ -761,11 +860,19 @@ async def get_pipeline_status(
     if include_execution and hpo_succeeded:
         execution_data = read_status_and_log(execution_path, read_log=include_execution_log)
 
+    # Detect approval state
+    # The step name is based on the directory under workspace_sft_path's parent
+    # For SFT, check workspace/sft/approval_needed.txt and workspace/sft/approved.txt
+    approval_needed = (project_path / 'workspace' / 'sft' / 'approval_needed.txt').exists()
+    approved = (project_path / 'workspace' / 'sft' / 'approved.txt').exists()
+
     response = {
         'success': True,
         'project_name': project_name,
         'hpo': hpo_data,
-        'execution': execution_data
+        'execution': execution_data,
+        'approval_needed': approval_needed,
+        'approved': approved,
     }
 
     if include_artifacts and hpo_succeeded:
@@ -809,6 +916,25 @@ async def get_pipeline_status(
         response['artifacts'] = artifacts
 
     return response
+
+
+@app.post("/api/approve_finetuning/{project_name}")
+async def approve_finetuning(project_name: str, step_name: str = "sft"):
+    """Write the approval file so the executor can proceed with finetuning."""
+    project_path = BACKEND_DIR / 'projects' / project_name
+
+    if not project_path.exists() or not project_path.is_dir():
+        raise HTTPException(status_code=404, detail={
+            'success': False,
+            'error': f'Project "{project_name}" not found.',
+        })
+
+    approval_dir = project_path / 'workspace' / step_name
+    approval_dir.mkdir(parents=True, exist_ok=True)
+    approved_file = approval_dir / 'approved.txt'
+    approved_file.write_text('True', encoding='utf-8')
+
+    return {'success': True, 'message': f'Finetuning approved for step "{step_name}".'}
 
 
 @app.post("/api/save_config")
@@ -919,6 +1045,19 @@ async def save_config(
             
             # Remove adaptation_technique from config (not a standard config key)
             config_data['general'].pop('adaptation_technique', None)
+
+        # For RAG, ensure data.dataset_name_or_path and column fields use the test dataset
+        if adaptation_technique == 'rag':
+            rag_data = config_data.get('rag_data', {})
+            rag_test_dataset = rag_data.get('test_dataset', '')
+            if rag_test_dataset and 'data' in config_data:
+                if not config_data['data'].get('dataset_name_or_path') or \
+                        config_data['data']['dataset_name_or_path'].endswith('train_dataset.csv'):
+                    config_data['data']['dataset_name_or_path'] = rag_test_dataset
+                    config_data['data']['dataset_format'] = rag_data.get('test_dataset_format', 'csv')
+                    config_data['data']['input_column'] = rag_data.get('test_input_column', '')
+                    config_data['data']['response_column'] = rag_data.get('test_output_column', '')
+                    print(f"✅ RAG mode: set data.dataset_name_or_path to test dataset: {rag_test_dataset}")
         
         class NoQuoteDumper(yaml.SafeDumper):
             pass

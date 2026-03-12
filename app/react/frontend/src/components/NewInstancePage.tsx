@@ -15,12 +15,14 @@ interface FormData {
   testDataset: File | null
   trainDatasetName: string
   testDatasetName: string
+  acgGraph: File | null
   acgGraphName: string
   testRatio: string
   validationRatio: string
   inputColumn: string
   responseColumn: string
   rejectedColumn: string
+  datasetFormat: string
   nTrials: string
   coresetTrainRatio: string
   coresetValRatio: string
@@ -131,12 +133,14 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
     testDataset: null,
     trainDatasetName: '',
     testDatasetName: '',
+    acgGraph: null,
     acgGraphName: '',
     testRatio: '0.2',
     validationRatio: '0.1',
     inputColumn: '',
     responseColumn: '',
     rejectedColumn: '',
+    datasetFormat: 'csv',
     nTrials: '2',
     coresetTrainRatio: '0.01',
     coresetValRatio: '0.01',
@@ -213,6 +217,7 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
   const getDatasetFormat = (filename: string): string => {
     const ext = filename.split('.').pop()?.toLowerCase()
     if (ext === 'json') return 'json'
+    if (ext === 'jsonl') return 'jsonl'
     if (ext === 'csv') return 'csv'
     if (ext === 'parquet') return 'parquet'
     if (ext === 'xlsx' || ext === 'xls') return 'csv' // Excel files will be converted to CSV
@@ -226,7 +231,8 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
         setFormData(prev => ({
           ...prev,
           trainDataset: file,
-          trainDatasetName: file.name
+          trainDatasetName: file.name,
+          datasetFormat: getDatasetFormat(file.name)
         }))
       } else if (fileType === 'test') {
         setFormData(prev => ({
@@ -333,6 +339,14 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
         addToast('error', 'Please upload a RAG documents file')
         return
       }
+      if (!formData.ragTestDatasetFile) {
+        addToast('error', 'Please upload a RAG test dataset')
+        return
+      }
+      if (!formData.ragTestInputColumn.trim() || !formData.ragTestOutputColumn.trim()) {
+        addToast('error', 'Please enter both test input and output column names for RAG')
+        return
+      }
     }
 
     if (!formData.coresetValRatio.trim()) {
@@ -359,7 +373,7 @@ const NewInstancePage: React.FC<NewInstancePageProps> = ({ onNavigateHome, onNav
       setIsProcessing(true)
       const trimmedProjectName = formData.projectName.trim()
       
-      const datasetFormat = formData.trainDataset ? getDatasetFormat(formData.trainDataset.name) : 'csv'
+      const datasetFormat = formData.datasetFormat || 'csv'
       
       const userPreferenceTemplate = `# User Preference Specification
 
@@ -402,9 +416,11 @@ Guidelines:
           models_data_database_path: '${general.project_path}/../../../../data/models_data_database'
         },
         data: {
-          dataset_name_or_path: `\${general.project_path}/data/${formData.trainDatasetName || 'train_dataset.csv'}`,
+          dataset_name_or_path: adaptationTechnique === 'rag'
+            ? (formData.ragTestDatasetFileName ? `\${general.project_path}/data/${formData.ragTestDatasetFileName}` : '')
+            : `\${general.project_path}/data/${formData.trainDatasetName || 'train_dataset.csv'}`,
           test_dataset_name_or_path: `\${general.project_path}/data/${testDatasetName}`,
-          dataset_format: datasetFormat,
+          dataset_format: adaptationTechnique === 'rag' ? (formData.ragTestDatasetFormat || 'csv') : datasetFormat,
           user_task: formData.additionalUserTask,
           user_preference_file: '${general.project_path}/conf/user_preference.md',
           dataset_train_split: "train",
@@ -412,8 +428,8 @@ Guidelines:
           dataset_test_split: "test",
           test_ratio: formData.testRatio.trim() === '' ? null : parseFloat(formData.testRatio),
           validation_ratio: parseFloat(formData.validationRatio),
-          input_column: formData.inputColumn,
-          response_column: formData.responseColumn,
+          input_column: adaptationTechnique === 'rag' ? (formData.ragTestInputColumn || '') : formData.inputColumn,
+          response_column: adaptationTechnique === 'rag' ? (formData.ragTestOutputColumn || '') : formData.responseColumn,
           ...(adaptationTechnique === 'dpo' ? { rejected_column: formData.rejectedColumn } : {}),
           eval_strategy: "no",
           seed: 42
@@ -480,16 +496,18 @@ Guidelines:
         formDataToSend.append('config', JSON.stringify(configData))
         formDataToSend.append('user_preference_content', userPreferenceContent)
         
-        if (formData.trainDataset) {
-          formDataToSend.append('trainDataset', formData.trainDataset)
-        } else {
-          throw new Error('Train dataset is required')
-        }
-        
-        if (formData.testDataset) {
-          formDataToSend.append('testDataset', formData.testDataset)
-        } else if (formData.trainDataset) {
-          formDataToSend.append('testDataset', formData.trainDataset)
+        if (adaptationTechnique !== 'rag') {
+          if (formData.trainDataset) {
+            formDataToSend.append('trainDataset', formData.trainDataset)
+          } else {
+            throw new Error('Train dataset is required')
+          }
+
+          if (formData.testDataset) {
+            formDataToSend.append('testDataset', formData.testDataset)
+          } else if (formData.trainDataset) {
+            formDataToSend.append('testDataset', formData.trainDataset)
+          }
         }
         
         if (formData.acgGraph) {
@@ -914,6 +932,36 @@ Guidelines:
                   </div>
                 </div>
               )}
+
+              {/* Dataset Format */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
+                <div>
+                  <label htmlFor="datasetFormat" className={labelClass}>
+                    Dataset Format <span className="text-red-500">*</span>
+                  </label>
+                  <div className="relative">
+                    <select 
+                      id="datasetFormat" 
+                      name="datasetFormat" 
+                      value={formData.datasetFormat} 
+                      onChange={handleInputChange}
+                      className={`${inputClass} appearance-none cursor-pointer pr-8`}
+                      title="Format of the training dataset"
+                    >
+                      <option value="csv">CSV</option>
+                      <option value="json">JSON</option>
+                      <option value="jsonl">JSONL</option>
+                      <option value="parquet">Parquet</option>
+                      <option value="hf_dataset">HuggingFace Dataset</option>
+                    </select>
+                    <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400">
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               {/* Row 3: Ratios */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
