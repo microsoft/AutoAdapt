@@ -33,7 +33,7 @@ rag_data:
 rag_params:
   retriever_top_k: 1
   embedding_model: "text-embedding-3-large"
-  base_model_path: "Qwen/Qwen2.5-Math-1.5B-Instruct"  # Path to the base model for RAG
+  model_name_or_path: "Qwen/Qwen2.5-Math-1.5B-Instruct"  # Local model for RAG inference (chosen by planner)
 
 llm:
   api_type: "openai" #azure OR openai

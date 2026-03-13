@@ -44,3 +44,4 @@ google-search-results
 langchain-huggingface
 nest_asyncio
 chromadb
+dspy

@@ -178,6 +178,12 @@ def run(cfg: DictConfig, **kwargs: Any) -> dict[str, Any]:
 
         result["trained_model_accuracy"] = trained_model_accuracy
 
+        # Write result files so the UI can display them
+        with open(os.path.join(cfg.general.output_path, "trained_model_path.txt"), "w") as f:
+            f.write(trained_model_dir)
+        with open(os.path.join(cfg.general.output_path, "trained_model_accuracy.txt"), "w") as f:
+            f.write(str(trained_model_accuracy))
+
     else:
         if cfg.evaluation.metrics[0] == "trained_model_accuracy":
             result: dict[str, Any] = {}

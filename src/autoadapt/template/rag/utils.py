@@ -3,12 +3,15 @@
 
 from __future__ import annotations
 
+import os
 import re
 import time
 import uuid
 from typing import Callable, Iterator, List
 
 import chromadb
+import dspy
+from dspy.evaluate import SemanticF1
 import pandas as pd
 from tqdm import tqdm
 
@@ -199,4 +202,240 @@ def evaluate_rag(
 
     test_accuracy = evaluate_with_llm(cfg=cfg, prompts=prompts, predictions=predictions, ground_truth=ground_truth)
 
+    return test_accuracy
+
+
+# ---------------------------------------------------------------------------
+# DSPy MIPROv2 prompt optimization
+# ---------------------------------------------------------------------------
+
+def configure_dspy_lm(cfg):
+    """Configure DSPy's language model from the Hydra config and return it."""
+    if cfg.llm.api_type == "openai":
+        lm = dspy.LM(
+            f"openai/{cfg.llm.model}",
+            api_key=cfg.llm.api_key,
+        )
+    else:  # azure
+        token_provider = get_bearer_token_provider(
+            DefaultAzureCredential(
+                managed_identity_client_id=cfg.llm.managed_identity
+            ),
+            "https://cognitiveservices.azure.com/.default",
+        )
+        lm = dspy.LM(
+            f"azure/{cfg.llm.deployment_name}",
+            api_base=cfg.llm.llm_api_base,
+            api_version=cfg.llm.llm_api_version,
+            azure_ad_token_provider=token_provider,
+        )
+    dspy.configure(lm=lm)
+    return lm
+
+
+class AutoAdaptRAG(dspy.Module):
+    """DSPy RAG module backed by an existing ChromaDB collection."""
+
+    def __init__(self, coll, cfg):
+        super().__init__()
+        self.coll = coll
+        self.cfg = cfg
+        self.respond = dspy.ChainOfThought("context, question -> response")
+
+    def forward(self, question):
+        if self.cfg.rag_params.retriever_top_k > 0:
+            emb = embed([question], self.cfg)[0]
+            results = self.coll.query(
+                query_embeddings=[emb],
+                n_results=self.cfg.rag_params.retriever_top_k,
+            )
+            context = "\n".join(results["documents"][0])
+        else:
+            context = ""
+        return self.respond(context=context, question=question)
+
+
+def _build_dspy_trainset(cfg, data_filter_fn=None):
+    """Load the dataset and return a list of ``dspy.Example`` objects."""
+    dataset_dict = load_test_data(
+        test_dataset=cfg.rag_data.test_dataset,
+        prompt_column=cfg.rag_data.test_input_column,
+        completion_column=cfg.rag_data.test_output_column,
+        data_filter_fn=data_filter_fn,
+        debug=cfg.general.debug,
+        dataset_format=cfg.rag_data.test_dataset_format,
+    )
+    examples = []
+    for entry in dataset_dict["test"]:
+        ex = dspy.Example(
+            question=str(entry["prompt"]),
+            response=str(entry["completion"]),
+        ).with_inputs("question")
+        examples.append(ex)
+    return examples
+
+
+def optimize_rag_prompt(coll, cfg, data_filter_fn=None):
+    """Run MIPROv2 prompt optimisation on the RAG module.
+
+    Returns the optimised ``AutoAdaptRAG`` DSPy module.
+    """
+    import random as _rand
+
+    # 1. Configure DSPy LM from the shared config
+    configure_dspy_lm(cfg)
+
+    # 2. Prepare training examples
+    all_examples = _build_dspy_trainset(cfg, data_filter_fn)
+    _rand.Random(42).shuffle(all_examples)
+    train_size = min(30, len(all_examples))
+    trainset = all_examples[:train_size]
+    print(f"  Training set size: {len(trainset)}")
+
+    # 3. Metric – SemanticF1 uses the configured DSPy LM
+    metric = SemanticF1(decompositional=True)
+
+    # 4. Instantiate the RAG module
+    rag_module = AutoAdaptRAG(coll, cfg)
+
+    # 5. MIPROv2 optimisation (DSPy defaults)
+    optimizer = dspy.MIPROv2(metric=metric, auto="light", num_threads=4)
+    optimized_rag = optimizer.compile(
+        rag_module,
+        trainset=trainset,
+        max_bootstrapped_demos=2,
+        max_labeled_demos=2,
+    )
+
+    # 6. Persist the optimised programme
+    save_path = os.path.join(str(cfg.general.output_path), "optimized_rag.json")
+    os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
+    optimized_rag.save(save_path)
+    print(f"  Optimized RAG programme saved to {save_path}")
+
+    # 7. Display the optimised prompt and few-shot examples
+    display_optimized_prompt(optimized_rag, output_path=str(cfg.general.output_path))
+
+    return optimized_rag
+
+
+def display_optimized_prompt(optimized_module, output_path=None):
+    """Print the final optimised instruction and few-shot demonstrations.
+
+    If *output_path* is provided the formatted text is also written to
+    ``rag_optimized_prompt.txt`` inside that directory so the UI backend
+    can serve it.
+    """
+    lines: List[str] = []
+    lines.append("=" * 80)
+    lines.append("OPTIMIZED PROMPT DETAILS")
+    lines.append("=" * 80)
+
+    for name, predictor in optimized_module.named_predictors():
+        lines.append(f"\n--- Predictor: {name} ---")
+
+        # Optimised instruction
+        if hasattr(predictor, "signature") and hasattr(
+            predictor.signature, "instructions"
+        ):
+            lines.append(f"\n  Optimized Instruction:\n    {predictor.signature.instructions}")
+
+        # Few-shot demonstrations
+        if hasattr(predictor, "demos") and predictor.demos:
+            lines.append(f"\n  Few-Shot Examples ({len(predictor.demos)}):")
+            for i, demo in enumerate(predictor.demos, 1):
+                lines.append(f"\n    Example {i}:")
+                for key, value in demo.items():
+                    val_str = str(value)
+                    if len(val_str) > 500:
+                        val_str = val_str[:500] + " ..."
+                    lines.append(f"      {key}: {val_str}")
+        else:
+            lines.append("\n  No few-shot examples included.")
+
+    lines.append("\n" + "=" * 80)
+
+    text = "\n".join(lines)
+    print("\n" + text + "\n")
+
+    if output_path:
+        os.makedirs(output_path, exist_ok=True)
+        with open(os.path.join(output_path, "rag_optimized_prompt.txt"), "w") as f:
+            f.write(text)
+
+
+def evaluate_rag_optimized(optimized_module, cfg, data_filter_fn=None):
+    """Evaluate the optimised RAG pipeline using the local vLLM model.
+
+    Returns the accuracy score (float).
+    """
+    base_model_path = cfg.rag_params.model_name_or_path
+
+    dataset_dict = load_test_data(
+        test_dataset=cfg.rag_data.test_dataset,
+        prompt_column=cfg.rag_data.test_input_column,
+        completion_column=cfg.rag_data.test_output_column,
+        data_filter_fn=data_filter_fn,
+        debug=cfg.general.debug,
+        dataset_format=cfg.rag_data.test_dataset_format,
+    )
+
+    prompts = [entry["prompt"] for entry in dataset_dict["test"]]
+    ground_truth = [entry["completion"] for entry in dataset_dict["test"]]
+
+    # ── Extract optimized instruction & few-shot demos from DSPy module ──
+    instruction = ""
+    demos_text = ""
+    for _name, predictor in optimized_module.named_predictors():
+        if hasattr(predictor, "signature") and hasattr(
+            predictor.signature, "instructions"
+        ):
+            instruction = predictor.signature.instructions
+        if hasattr(predictor, "demos") and predictor.demos:
+            demo_parts: List[str] = []
+            for i, demo in enumerate(predictor.demos, 1):
+                demo_lines = [f"Example {i}:"]
+                for key, value in demo.items():
+                    demo_lines.append(f"  {key}: {value}")
+                demo_parts.append("\n".join(demo_lines))
+            demos_text = "\n\n".join(demo_parts)
+        break  # single predictor expected
+
+    # ── Build augmented prompts with retrieval + optimized prompt parts ──
+    augmented_prompts: List[str] = []
+    for query in tqdm(prompts, desc="Building optimized prompts"):
+        if cfg.rag_params.retriever_top_k > 0:
+            emb = embed([query], cfg)[0]
+            results = optimized_module.coll.query(
+                query_embeddings=[emb],
+                n_results=cfg.rag_params.retriever_top_k,
+            )
+            context = "\n".join(results["documents"][0])
+        else:
+            context = ""
+
+        parts: List[str] = []
+        if instruction:
+            parts.append(instruction)
+        if demos_text:
+            parts.append("Here are some examples:\n" + demos_text)
+        if context:
+            parts.append(
+                "You may refer to the following context to answer the question:\n"
+                + context
+                + "\nNote that the contexts may vary significantly from the original question."
+            )
+        parts.append("Question: " + query)
+        augmented_prompts.append("\n\n".join(parts))
+
+    # ── Generate predictions with the local model via vLLM ──
+    predictions = get_predictions_vllm(augmented_prompts, base_model_path)
+
+    # ── Score with the existing LLM-as-judge evaluator ──
+    test_accuracy = evaluate_with_llm(
+        cfg=cfg,
+        prompts=prompts,
+        predictions=predictions,
+        ground_truth=ground_truth,
+    )
     return test_accuracy

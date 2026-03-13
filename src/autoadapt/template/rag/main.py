@@ -11,6 +11,8 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from utils import (
     build_or_load_index,
     evaluate_rag,
+    optimize_rag_prompt,
+    evaluate_rag_optimized,
 )
 
 import torch
@@ -46,14 +48,27 @@ def run(cfg: DictConfig, **kwargs: Any):
     _write_status(output_path, "rag_index_path.txt", chroma_db_path)
     print(f"=== ChromaDB index ready at: {chroma_db_path} ===")
 
-    # ── Stage 2: Evaluate RAG pipeline ────────────────────────────────────────
-    base_model_path = cfg.rag_params.model_name_or_path
-    _write_status(output_path, "rag_eval_status.txt", "In Process")
-    print("=== Stage 2: Evaluating RAG pipeline ===")
-    eval_score = evaluate_rag(
+    # ── Stage 1.5: DSPy MIPROv2 prompt optimisation ───────────────────────────
+    _write_status(output_path, "rag_optimize_status.txt", "In Process")
+    print("=== Stage 1.5: Prompt Optimization with MIPROv2 ===")
+    optimized_module = optimize_rag_prompt(
         coll=coll,
         cfg=cfg,
-        base_model_path=base_model_path,
+        data_filter_fn=kwargs.get("data_filter_fn", None),
+    )
+    save_path = os.path.join(output_path, "optimized_rag.json")
+    _write_status(output_path, "rag_optimize_status.txt", "Success")
+    _write_status(output_path, "rag_optimize_path.txt", save_path)
+    print("=== Prompt optimization complete ===")
+
+    # ── Stage 2: Evaluate RAG pipeline ────────────────────────────────────────
+    base_model_path = cfg.rag_params.model_name_or_path
+    _write_status(output_path, "rag_model_path.txt", str(base_model_path))
+    _write_status(output_path, "rag_eval_status.txt", "In Process")
+    print("=== Stage 2: Evaluating RAG pipeline ===")
+    eval_score = evaluate_rag_optimized(
+        optimized_module=optimized_module,
+        cfg=cfg,
         data_filter_fn=kwargs.get("data_filter_fn", None),
     )
     _write_status(output_path, "rag_eval_status.txt", "Success")

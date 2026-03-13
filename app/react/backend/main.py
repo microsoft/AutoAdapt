@@ -735,8 +735,11 @@ async def get_pipeline_status(
 
         rag_index_status = read_text_file(rag_exec_path / 'rag_index_status.txt')
         rag_index_path_val = read_text_file(rag_exec_path / 'rag_index_path.txt')
+        rag_optimize_status = read_text_file(rag_exec_path / 'rag_optimize_status.txt')
+        rag_optimized_prompt = read_text_file(rag_exec_path / 'rag_optimized_prompt.txt')
         rag_eval_status = read_text_file(rag_exec_path / 'rag_eval_status.txt')
         rag_eval_score = read_text_file(rag_exec_path / 'rag_eval_score.txt')
+        rag_model_path = read_text_file(rag_exec_path / 'rag_model_path.txt')
         rag_overall_status = read_text_file(rag_exec_path / 'status.txt')
 
         rag_log = None
@@ -751,9 +754,14 @@ async def get_pipeline_status(
                 'status': rag_index_status,
                 'path': rag_index_path_val,
             },
+            'rag_optimize': {
+                'status': rag_optimize_status,
+                'prompt': rag_optimized_prompt,
+            },
             'rag_eval': {
                 'status': rag_eval_status,
                 'score': rag_eval_score,
+                'model_path': rag_model_path,
             },
             'execution': {
                 'status': rag_overall_status,
@@ -796,7 +804,10 @@ async def get_pipeline_status(
         return response
 
     # ── SFT / DPO mode ────────────────────────────────────────────────────────
+    # Detect the step directory (SFT or DPO)
     workspace_sft_path = project_path / 'workspace' / 'sft'
+    if not workspace_sft_path.exists():
+        workspace_sft_path = project_path / 'workspace' / 'dpo'
 
     if not workspace_sft_path.exists() or not workspace_sft_path.is_dir():
         # HPO hasn't started yet — return a pending response instead of 404
@@ -859,12 +870,13 @@ async def get_pipeline_status(
 
     if include_execution and hpo_succeeded:
         execution_data = read_status_and_log(execution_path, read_log=include_execution_log)
+        # Read trained model path and accuracy if available
+        execution_data['model_path'] = read_text_file(execution_path / 'trained_model_path.txt')
+        execution_data['accuracy'] = read_text_file(execution_path / 'trained_model_accuracy.txt')
 
-    # Detect approval state
-    # The step name is based on the directory under workspace_sft_path's parent
-    # For SFT, check workspace/sft/approval_needed.txt and workspace/sft/approved.txt
-    approval_needed = (project_path / 'workspace' / 'sft' / 'approval_needed.txt').exists()
-    approved = (project_path / 'workspace' / 'sft' / 'approved.txt').exists()
+    # Detect approval state using the resolved step directory
+    approval_needed = (workspace_sft_path / 'approval_needed.txt').exists()
+    approved = (workspace_sft_path / 'approved.txt').exists()
 
     response = {
         'success': True,

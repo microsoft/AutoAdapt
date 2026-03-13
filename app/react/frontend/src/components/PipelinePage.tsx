@@ -24,6 +24,8 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
   const [executionStatusRaw, setExecutionStatusRaw] = useState<string | null>(null)
   const [isFetching, setIsFetching] = useState<boolean>(false)
   const [executionLogAvailable, setExecutionLogAvailable] = useState<boolean>(false)
+  const [executionModelPath, setExecutionModelPath] = useState<string | null>(null)
+  const [executionAccuracy, setExecutionAccuracy] = useState<string | null>(null)
   const [hasApprovedFinetuning, setHasApprovedFinetuning] = useState<boolean>(false)
   const [insightsMarkdown, setInsightsMarkdown] = useState<string | null>(null)
   const [paramsJson, setParamsJson] = useState<string | null>(null)
@@ -45,8 +47,12 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
   const [isRag, setIsRag] = useState<boolean>(false)
   const [ragIndexStatus, setRagIndexStatus] = useState<string | null>(null)
   const [ragIndexPath, setRagIndexPath] = useState<string | null>(null)
+  const [ragOptimizeStatus, setRagOptimizeStatus] = useState<string | null>(null)
+  const [ragOptimizedPrompt, setRagOptimizedPrompt] = useState<string | null>(null)
+  const [isOptimizedPromptModalOpen, setIsOptimizedPromptModalOpen] = useState(false)
   const [ragEvalStatus, setRagEvalStatus] = useState<string | null>(null)
   const [ragEvalScore, setRagEvalScore] = useState<string | null>(null)
+  const [ragModelPath, setRagModelPath] = useState<string | null>(null)
 
   const clearPolling = useCallback(() => {
     if (pollingRef.current !== null) {
@@ -62,6 +68,8 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
     setAutoRefineStatus('Unknown')
     setExecutionStatusRaw(null)
   setExecutionLogAvailable(false)
+    setExecutionModelPath(null)
+    setExecutionAccuracy(null)
     setHasApprovedFinetuning(false)
     setInsightsMarkdown(null)
     setParamsJson(null)
@@ -79,8 +87,12 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
     setIsRag(false)
     setRagIndexStatus(null)
     setRagIndexPath(null)
+    setRagOptimizeStatus(null)
+    setRagOptimizedPrompt(null)
+    setIsOptimizedPromptModalOpen(false)
     setRagEvalStatus(null)
     setRagEvalScore(null)
+    setRagModelPath(null)
     clearPolling()
   }, [clearPolling])
 
@@ -157,13 +169,17 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
         setHasApprovedFinetuning(true) // no user approval needed for RAG
 
         const idxStatus: string = data.rag_index?.status ?? ''
+        const optStatus: string = data.rag_optimize?.status ?? ''
         const evalStatus: string = data.rag_eval?.status ?? ''
         const overallStatus: string = data.execution?.status ?? ''
 
         setRagIndexStatus(idxStatus || null)
         setRagIndexPath(data.rag_index?.path ?? null)
+        setRagOptimizeStatus(optStatus || null)
+        setRagOptimizedPrompt(data.rag_optimize?.prompt ?? null)
         setRagEvalStatus(evalStatus || null)
         setRagEvalScore(data.rag_eval?.score ?? null)
+        setRagModelPath(data.rag_eval?.model_path ?? null)
         setExecutionLogAvailable(Boolean(data.execution?.log_available))
         setExecutionLog(formatLogContent(data.execution?.log))
 
@@ -218,6 +234,8 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
             setExecutionStatusRaw(null)
           }
           setExecutionLogAvailable(Boolean(data.execution?.log_available))
+          setExecutionModelPath(data.execution?.model_path ?? null)
+          setExecutionAccuracy(data.execution?.accuracy ?? null)
           if (shouldIncludeExecutionLog) {
             setExecutionLog(formatLogContent(data.execution?.log))
           }
@@ -356,6 +374,7 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
   }, [pipelineStatus])
 
   const isExecutionSuccess = executionStatusDisplay.trim().toLowerCase() === 'success'
+  const isExecutionFailed = ['failed', 'error', 'failure'].includes(executionStatusDisplay.trim().toLowerCase())
 
   // Auto-scroll AutoRefine log to bottom when new content arrives
   useEffect(() => {
@@ -582,7 +601,7 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 mb-5 md:grid-cols-3">
+          <div className={`grid grid-cols-1 gap-3 mb-5 ${isRag ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
             <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm">
               <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Pipeline</p>
               <p className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">{pipelineStatusLabel}</p>
@@ -599,6 +618,14 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
                 <p className={`mt-2 text-sm font-semibold ${autoRefineStatusNormalized === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>{autoRefineStatus}</p>
               )}
             </div>
+            {isRag && (
+              <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm">
+                <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Prompt Optimization</p>
+                <p className={`mt-2 text-sm font-semibold ${ragOptimizeStatus?.toLowerCase() === 'success' ? 'text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-white'}`}>
+                  {ragOptimizeStatus || 'Pending'}
+                </p>
+              </div>
+            )}
             <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm">
               <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                 {isRag ? 'Evaluation' : 'Execution Status'}
@@ -740,6 +767,9 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
                         <code className="text-teal-700 dark:text-teal-300 break-all">{ragIndexPath}</code>
                       </p>
                     )}
+                    {isFailed && (
+                      <p className="text-xs text-red-600 dark:text-red-400 mt-1">Index build failed. Check the execution log below for details.</p>
+                    )}
                     {!isSuccess && !isFailed && !isInProgress && (
                       <p className="text-sm text-gray-500 dark:text-gray-400">Awaiting index build...</p>
                     )}
@@ -750,19 +780,74 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
                 )
               })()}
 
-              {/* Stage 2 — Evaluate RAG Pipeline */}
+              {/* Stage 2 — MIPROv2 Prompt Optimization */}
               {(() => {
-                const s = ragEvalStatus?.trim().toLowerCase() ?? ''
+                const s = ragOptimizeStatus?.trim().toLowerCase() ?? ''
                 const idx = ragIndexStatus?.trim().toLowerCase() ?? ''
                 const isSuccess = s === 'success'
                 const isInProgress = s === 'in process'
                 const isFailed = ['failed', 'error', 'failure'].some(x => s.includes(x))
                 const idxDone = idx === 'success'
+                const hasPrompt = Boolean(ragOptimizedPrompt && ragOptimizedPrompt.trim().length > 0)
                 return (
                   <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-5">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${isSuccess ? 'bg-green-100 text-green-700' : isFailed ? 'bg-red-100 text-red-700' : isInProgress ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`}>2</span>
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-white">Prompt Optimization (MIPROv2)</h2>
+                      </div>
+                      <span className={`text-xs font-semibold px-2 py-1 rounded-full ${statusBadgeClass(ragOptimizeStatus ?? 'Pending')}`}>
+                        {ragOptimizeStatus ?? 'Pending'}
+                      </span>
+                    </div>
+                    {/* Progress bar */}
+                    <div className="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden mb-3">
+                      {isInProgress && (
+                        <div className="h-full w-full rounded-full bg-blue-500 animate-pulse" />
+                      )}
+                      {isSuccess && <div className="h-full w-full rounded-full bg-green-500 transition-all duration-700" />}
+                      {isFailed && <div className="h-full w-full rounded-full bg-red-500" />}
+                    </div>
+                    {!idxDone && !isInProgress && !isSuccess && !isFailed && (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Waiting for index build to complete...</p>
+                    )}
+                    {idxDone && !isInProgress && !isSuccess && !isFailed && (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Optimization will begin shortly...</p>
+                    )}
+                    {isInProgress && (
+                      <p className="text-sm text-blue-600 dark:text-blue-400">Running DSPy MIPROv2 prompt optimization...</p>
+                    )}
+                    {isSuccess && hasPrompt && (
+                      <div className="mt-2">
+                        <button
+                          type="button"
+                          onClick={() => setIsOptimizedPromptModalOpen(true)}
+                          className="px-3 py-1.5 text-xs font-semibold rounded-md shadow-sm transition-colors bg-indigo-600 hover:bg-indigo-700 text-white"
+                        >
+                          View Optimized Prompt
+                        </button>
+                      </div>
+                    )}
+                    {isFailed && (
+                      <p className="text-xs text-red-600 dark:text-red-400 mt-1">Prompt optimization failed. Check the execution log below for details.</p>
+                    )}
+                  </section>
+                )
+              })()}
+
+              {/* Stage 3 — Evaluate RAG Pipeline */}
+              {(() => {
+                const s = ragEvalStatus?.trim().toLowerCase() ?? ''
+                const opt = ragOptimizeStatus?.trim().toLowerCase() ?? ''
+                const isSuccess = s === 'success'
+                const isInProgress = s === 'in process'
+                const isFailed = ['failed', 'error', 'failure'].some(x => s.includes(x))
+                const optDone = opt === 'success'
+                return (
+                  <section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${isSuccess ? 'bg-green-100 text-green-700' : isFailed ? 'bg-red-100 text-red-700' : isInProgress ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`}>3</span>
                         <h2 className="text-base font-semibold text-gray-900 dark:text-white">Evaluating RAG Pipeline</h2>
                       </div>
                       <span className={`text-xs font-semibold px-2 py-1 rounded-full ${statusBadgeClass(ragEvalStatus ?? 'Pending')}`}>
@@ -782,10 +867,18 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
                         Average Accuracy: <span className="text-lg">{ragEvalScore}</span>
                       </p>
                     )}
-                    {!idxDone && !isInProgress && !isSuccess && !isFailed && (
-                      <p className="text-sm text-gray-500 dark:text-gray-400">Waiting for index build to complete...</p>
+                    {isSuccess && ragModelPath && (
+                      <p className="text-xs text-green-700 dark:text-green-300 mt-1">
+                        Model: <code className="bg-green-100 dark:bg-green-800/50 px-1 rounded">{ragModelPath}</code>
+                      </p>
                     )}
-                    {idxDone && !isInProgress && !isSuccess && !isFailed && (
+                    {isFailed && (
+                      <p className="text-xs text-red-600 dark:text-red-400 mt-1">Evaluation failed. Check the execution log below for details.</p>
+                    )}
+                    {!optDone && !isInProgress && !isSuccess && !isFailed && (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Waiting for prompt optimization to complete...</p>
+                    )}
+                    {optDone && !isInProgress && !isSuccess && !isFailed && (
                       <p className="text-sm text-gray-500 dark:text-gray-400">Evaluation will begin shortly...</p>
                     )}
                     {isInProgress && (
@@ -895,6 +988,26 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
                   <pre className="rounded-md border border-gray-100 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-900/40 p-3 text-xs font-mono text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words">
                     {executionLog}
                   </pre>
+                )}
+
+                {/* Execution results summary */}
+                {isExecutionSuccess && (executionModelPath || executionAccuracy) && (
+                  <div className="rounded-md border border-green-200 dark:border-green-700 bg-green-50/80 dark:bg-green-900/30 p-4 text-sm text-green-800 dark:text-green-200">
+                    <h3 className="font-semibold mb-2">Results</h3>
+                    {executionModelPath && (
+                      <p className="text-xs mb-1"><span className="font-medium">Model Path:</span> <code className="bg-green-100 dark:bg-green-800/50 px-1 rounded">{executionModelPath}</code></p>
+                    )}
+                    {executionAccuracy && (
+                      <p className="text-xs"><span className="font-medium">Accuracy:</span> <span className="text-lg font-semibold">{executionAccuracy}</span></p>
+                    )}
+                  </div>
+                )}
+
+                {isExecutionFailed && (
+                  <div className="rounded-md border border-red-200 dark:border-red-700 bg-red-50/80 dark:bg-red-900/30 p-4 text-sm text-red-800 dark:text-red-200">
+                    <h3 className="font-semibold mb-1">Execution Failed</h3>
+                    <p className="text-xs">Check the execution log above for error details.</p>
+                  </div>
                 )}
               </div>
             </section>
@@ -1084,6 +1197,43 @@ const PipelinePage: React.FC<PipelinePageProps> = ({
               <pre className="rounded-md border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/60 p-3 text-xs font-mono text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words">
                 {paramsJson}
               </pre>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isOptimizedPromptModalOpen && ragOptimizedPrompt && (
+        <div
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-6"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setIsOptimizedPromptModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-3xl rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-4 py-3">
+              <div>
+                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Optimized Prompt (MIPROv2)</h3>
+                <p className="text-[11px] text-gray-500 dark:text-gray-400">Final optimized instruction and few-shot examples chosen by DSPy MIPROv2.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOptimizedPromptModalOpen(false)}
+                className="rounded-full p-1 text-gray-500 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                aria-label="Close optimized prompt modal"
+              >
+                <span className="text-lg leading-none">×</span>
+              </button>
+            </div>
+
+            <div className="px-4 py-4">
+              <div className="h-[70vh] overflow-y-auto pr-2">
+                <pre className="rounded-md border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/60 p-3 text-xs font-mono text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words">
+                  {ragOptimizedPrompt}
+                </pre>
+              </div>
             </div>
           </div>
         </div>
