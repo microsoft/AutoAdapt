@@ -1,0 +1,58 @@
+general:
+  project_path: /path/to/your/project_directory
+  task_description: "Question Answering"
+  output_path: "${general.project_path}/outputs"
+  logs_path: "${general.output_path}/logs" 
+  debug: true
+
+rag_data:
+  # CSV containing the raw knowledge documents to be ingested into the RAG system
+  documents_path: "<INSERT PATH TO DOCUMENTS CSV>"  
+
+  # Column with the text to ingest
+  documents_column: "<INSERT DOCUMENTS COLUMN NAME>"    
+
+  # Path to the test dataset for evaluation of the RAG system         
+  test_dataset: "<INSERT PATH TO TEST DATASET>" 
+
+  # Format of the test dataset - can be "hf_dataset", "json", "csv", or "jsonl"
+  test_dataset_format: "<INSERT TEST DATASET FORMAT>" 
+
+  # Column with the test prompts for evaluation of the RAG system
+  test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"  
+
+  # Column with ground truth answers for evaluation of the RAG system      
+  test_output_column: "<INSERT TEST OUTPUT COLUMN NAME>"    
+
+  # Name of the collection to be created in the Chroma database for storing the ingested documents  
+  collection_name: "<INSERT COLLECTION NAME>"
+
+  # Path to create the Chroma database for the RAG system
+  chroma_db_path: "<INSERT PATH TO CREATE CHROMA DATABASE>"
+
+rag_params:
+  retriever_top_k: 1
+  embedding_model: "text-embedding-3-large"
+  model_name_or_path: "Qwen/Qwen2.5-Math-1.5B-Instruct"  # Local model for RAG inference (chosen by planner)
+
+llm:
+  api_type: "openai" #azure OR openai
+
+  # Deployment name and model 
+  deployment_name: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  model: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  reasoning_deployment_name: "o1"  # o1, o4-mini
+  reasoning_model: "o1"  # o1, o4-mini
+
+  # OpenAI API Key for authentication
+  # IMPORTANT: Set this via environment variable API_KEY
+  api_key: ${oc.env:API_KEY,}
+
+  # For Azure OpenAI, set the following parameters. For OpenAI, these can be left as is or removed.
+  managed_identity: "<INSERT MANAGED IDENTITY IF APPLICABLE>"
+
+  llm_api_base: "<INSERT LLM API BASE URL IF APPLICABLE>"
+  llm_api_version: "<INSERT LLM API VERSION IF APPLICABLE>"
+
+  embedding_api_base: "<INSERT EMBEDDING API BASE URL IF APPLICABLE>"
+  embedding_api_version: "<INSERT EMBEDDING API VERSION IF APPLICABLE>"

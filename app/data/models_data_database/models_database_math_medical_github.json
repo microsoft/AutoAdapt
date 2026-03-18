@@ -1,0 +1,4357 @@
+[
+    {
+        "base_model": "base_model_name",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "dataset1_name": 100000,
+            "dataset2_name": 50000
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": [
+            "text_generation",
+            "language_translation"
+        ],
+        "evaluation": {
+            "benchmark1_name": 0.85,
+            "benchmark2_name": 0.92
+        },
+        "quantization": 0,
+        "peft": 1,
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 32,
+        "gradient_accumulation_steps": 2,
+        "optimizer": "AdamW",
+        "scheduler": "cosine",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "module1",
+            "module2"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "A100 GPU",
+        "library": [
+            "transformers",
+            "datasets"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model is based on a large language model and has been fine-tuned using supervised fine-tuning techniques on datasets related to text generation and language translation tasks. It achieves approximately 85% accuracy on benchmark1 and 92% accuracy on benchmark2, using AdamW optimizer and cosine scheduler over 10 epochs with a learning rate of 0.001. It is trained with mixed precision (fp16) on A100 GPUs, incorporating PEFT with LoRA configurations. The model has 7 billion parameters and utilizes transformers and datasets libraries.",
+        "application_scenarios": "text generation, language translation",
+        "dataset_details": {
+            "training_datasets": {
+                "dataset1_name": 100000,
+                "dataset2_name": 50000
+            },
+            "evaluation_results": {
+                "benchmark1_name": 0.85,
+                "benchmark2_name": 0.92
+            }
+        },
+        "domain": "math",
+        "url": "https://github.com/iiis-ai/TemplateMath"
+    },
+    {
+        "base_model": "mistralai/Mistral-7B-v0.1",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "TIGER-Lab/MathInstruct": 4500
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "mathematical question solving"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 2.5e-05,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "lm_head"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "CUDA-enabled GPU",
+        "library": [
+            "transformers",
+            "trl",
+            "accelerate",
+            "torch",
+            "bitsandbytes",
+            "peft",
+            "datasets",
+            "huggingface_hub"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model solves mathematical questions using appropriate reasoning. It is based on the Mistral-7B model family with 7 billion parameters. The model is fine-tuned on the TIGER-Lab MathInstruct dataset using supervised fine-tuning (SFT) and PEFT techniques, leveraging 4-bit NF4 quantization for efficient training. The training employed fp16 mixed precision on a CUDA-enabled GPU.",
+        "application_scenarios": "mathematical question solving",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/akashvshroff/MathGPT"
+    },
+    {
+        "base_model": "unsloth/Qwen2-VL-7B-Instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "unsloth/LaTeX_OCR": ""
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "LaTeX OCR"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": "",
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "GPU: GigaMemory 80GB",
+        "library": [
+            "unsloth",
+            "datasets",
+            "IPython",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model utilizes the unsloth Qwen2-VL-7B-Instruct family for vision and language tasks and is specifically trained for LaTeX OCR. The training employed the supervised fine-tuning (sft) technique. It leverages a diverse dataset from unsloth with no specified size, focusing on converting images containing LaTeX equations into textual LaTeX representations. Utilizing PEFT and LoRA alongside mixed precision (fp16) ensures optimized training performance on GigaMemory 80GB GPUs. It boasts a 7-billion parameter size and aims at fast, accurate LaTeX OCR across applications. While evaluation benchmarks and quantization methods remain unspecified, its deployment hardware supports efficient operations in diverse scenarios.",
+        "application_scenarios": "Fast and accurate LaTeX OCR applications.",
+        "dataset_details": {
+            "unsloth/LaTeX_OCR": ""
+        },
+        "domain": "math",
+        "url": "https://github.com/Pavansomisetty21/Qwen2-Vision-Finetuning-Unsloth---Maths-OCR-Formulae-Extraction-"
+    },
+    {
+        "base_model": "google/gemma-2b",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": 10,
+        "batch_size": 12,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": null,
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "transformers",
+            "huggingface_hub",
+            "safetensors.torch",
+            "peft"
+        ],
+        "model_size": 2,
+        "model_card_description": "Fine-tuning a GEMMA-2B model using supervised fine-tuning. The code demonstrates training the model on a custom dataset and loading it for inference. The model is trained with PEFT using LoRA configurations.",
+        "application_scenarios": "Mathematics education, Explanation of mathematical concepts",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/Neilus03/GEMMA_ORCAMATH_FINETUNING"
+    },
+    {
+        "base_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "Magpie-Align/Magpie-Reasoning-V2-250K-CoT-Deepseek-R1-Llama-70B": 250000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "Mathematical task",
+            "problem-solving",
+            "Mathematical reasoning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 1e-05,
+        "epochs": 2,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.01,
+        "mixed_precision": "bf16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Google Colab with GPU",
+        "library": [
+            "unsloth",
+            "torch",
+            "transformers",
+            "datasets",
+            "sklearn"
+        ],
+        "model_size": 1.5,
+        "model_card_description": "The model 'DeepSeek-R1-Distill-Qwen-1.5B' is designed to solve mathematical tasks using supervised fine-tuning (SFT) on a custom dataset containing 250,000 samples. Tasks include mathematical reasoning and problem-solving. The model employs LoRA for efficient training and uses BF16 mixed precision. Trained on Google Colab with GPU, it includes 1.5 billion parameters and is quantized using int4 methods for optimized inference and deployment.",
+        "application_scenarios": "Mathematical reasoning and problem-solving tasks.",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/akashsp7/DeepseekR1-1.5B-MathFineTune"
+    },
+    {
+        "base_model": "openlm-research/open_llama_3b_v2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "qwedsacf/grade-school-math-instructions": 10000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "text completion",
+        "evaluation": {
+            "Perplexity": 108.29
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 1e-05,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_hf",
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 8,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "transformers",
+            "datasets",
+            "trl",
+            "mlflow"
+        ],
+        "model_size": 3,
+        "application_scenarios": "Mathematical instruction following and text completion tasks.",
+        "dataset_details": {
+            "qwedsacf/grade-school-math-instructions": {
+                "train": 9000,
+                "eval": 1000,
+                "test": 500
+            },
+            "Perplexity": 108.29
+        },
+        "model_card_description": "This model is based on the open_llama_3b_v2 and trained using the LoRA technique for grade school math instructions. It is quantized with nf4 and performs well on text completion tasks related to mathematical instruction. The training dataset consisted of 10,000 examples, and the model was trained for 1 epoch on GPUs with mixed precision (fp16).",
+        "domain": "math",
+        "url": "https://github.com/Logisx/LLMath-QLoRA"
+    },
+    {
+        "base_model": "unsloth/tinyllama-bnb-4bit",
+        "training_technique": "sft",
+        "training_datasets": {
+            "math_riddles.csv": ""
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math problem solving"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 2e-05,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.1,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "transformers",
+            "trl"
+        ],
+        "model_size": "",
+        "model_card_description": "Training a model using unsloth/tinyllama-bnb-4bit. The technique used is supervised fine-tuning (sft) on math riddles dataset. It utilizes PEFT with quantization to enhance performance efficiency. The training parameters include a learning rate of 2e-5, 3 epochs, batch size of 2, and gradient accumulation steps set to 1. The optimizer used is adamw_8bit with a linear scheduler and weight decay of 0.1. The model uses fp16 mixed precision for training. The target modules are specified for LoRA configuration, and the necessary libraries such as unsloth, transformers, and trl are utilized.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/marwashahid/TinyLlama-finetuning"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "siddanshchawla/syn_math_solution_v3": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "Arithmetic Problem Solving"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 8,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0.05,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl",
+            "langchain"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model is designed to solve arithmetic problems using the Llama-2-7b-hf base model. The model underwent supervised fine-tuning on the siddanshchawla/syn_math_solution_v3 dataset. The size of the dataset is not specified. The model uses quantization with the NF4 method and LoRA training techniques with rank 64, alpha 64, and dropout 0.05. It was trained using the paged_adamw_32bit optimizer, cosine scheduler, and a learning rate of 2e-4 for 8 epochs with a batch size of 8 and gradient accumulation steps set to 4. Mixed precision training with bf16 was employed and the model size is approximately 7 billion parameters. The training libraries include accelerate, peft, bitsandbytes, transformers, trl, and langchain.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/SiddanshChawla/mathModelFinetuning"
+    },
+    {
+        "base_model": "ExampleBaseModel",
+        "training_technique": "sft",
+        "training_datasets": {
+            "ExampleDataset1": 1000,
+            "ExampleDataset2": 2000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "text-classification",
+            "entity-recognition"
+        ],
+        "evaluation": {
+            "ExampleBenchmark1": 0.85,
+            "ExampleBenchmark2": 0.78
+        },
+        "quantization": 0,
+        "peft": 1,
+        "lr": 0.001,
+        "epochs": 5,
+        "batch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "AdamW",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int8",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "module1",
+            "module2"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "ExampleHardware Model",
+        "library": [
+            "library1",
+            "library2"
+        ],
+        "model_size": 7,
+        "model_card_description": "The ExampleBaseModel is trained using supervised fine-tuning (SFT) on a pair-structured dataset for the tasks of text classification and entity recognition. The model achieved benchmark scores of 0.85 on ExampleBenchmark1 and 0.78 on ExampleBenchmark2. It uses the AdamW optimizer with a learning rate of 0.001 and a linear scheduler over 5 epochs and a batch size of 32. The training utilized fp16 precision and 16-bit quantization with LoRA configurations of rank 16, alpha 32, and dropout 0.1. The target modules for fine-tuning are module1 and module2. Training was conducted on ExampleHardware Model using libraries library1 and library2.",
+        "application_scenarios": "text classification, entity recognition",
+        "dataset_details": {
+            "datasets": [
+                "ExampleDataset1",
+                "ExampleDataset2"
+            ],
+            "benchmarks": {
+                "ExampleBenchmark1": 0.85,
+                "ExampleBenchmark2": 0.78
+            }
+        },
+        "domain": "math",
+        "url": "https://github.com/hot-zhy/MathProblemSolvingFinetuning"
+    },
+    {
+        "base_model": "google/gemma-2-9b-it",
+        "training_technique": "sft",
+        "training_datasets": {
+            "openai/gsm8k": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "reasoning",
+        "evaluation": {
+            "Total Accuracy": null,
+            "Final Accuracy": null
+        },
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": null,
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "torch",
+            "datasets",
+            "csv"
+        ],
+        "model_size": null,
+        "model_card_description": "Trains a Large Language Model using supervised fine-tuning technique. Uses the 'google/gemma-2-9b-it' base model. The task is reasoning with step-by-step answer extraction. Evaluations are performed for accuracy. The training dataset is 'openai/gsm8k'. Batch size used is 4. Libraries used are transformers, torch, datasets, and csv.",
+        "application_scenarios": null,
+        "dataset_details": {
+            "openai/gsm8k": "main"
+        },
+        "domain": "math",
+        "url": "https://github.com/sanidhyaschauhan/LLM-Mathematical-Finetuning"
+    },
+    {
+        "base_model": "allenai/OLMo-1B-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "train.jsonl": 0,
+            "test.jsonl": 0
+        },
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "generation"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": 1e-05,
+        "epochs": 2,
+        "batch_size": 4,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": null,
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "all-linear"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "transformers",
+            "datasets",
+            "evaluate",
+            "peft",
+            "einops"
+        ],
+        "model_size": 1,
+        "model_card_description": "The model aims to solve elementary school arithmetic problems using the allenai/OLMo-1B-hf base model with supervised fine-tuning (SFT). The training process involves Lora rank 32 and alpha 32. Evaluation metrics and exact dataset sizes are not specified.",
+        "application_scenarios": "Solving elementary school arithmetic problems",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/Nicocro/llm-math-finetuning"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {
+            "utkarshpophli/mathematics_dataset": 20
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64.0,
+        "lora_alpha": 16.0,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 7.0,
+        "application_scenarios": "",
+        "dataset_details": {},
+        "model_card_description": "The model uses NousResearch/Llama-2-7b-chat-hf as the base and is fine-tuned using supervised fine-tuning technique on the utkarshpophli/mathematics_dataset. It is quantized using nf4 method and PEFT (Parameter-Efficient Fine-tuning) technique with LoRA configuration. The model includes 7 billion parameters.",
+        "domain": "math",
+        "url": "https://github.com/utkarshpophli/llama-math-finetuning"
+    },
+    {
+        "base_model": "decapoda-research/llama-7b-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "gsmhardv2.jsonl": 80,
+            "train.jsonl": 80
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math word problem",
+            "step-by-step solution"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "bf16",
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "peft",
+            "accelerate"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model uses the decapoda-research/llama-7b-hf as the base model and employs supervised fine-tuning (sft) with PEFT. The training involves datasets gsmhardv2.jsonl and train.jsonl each containing 80 items. The dataset structure is a pair format with query and answer. It is an instruct model designed for solving math word problems with step-by-step solutions. Mixed precision bf16 is used. The model is not quantized and does not specify details such as learning rate, batch size, epochs, or hardware specifications. Libraries used include 'transformers', 'peft', and 'accelerate'. The model has 7 billion parameters.",
+        "application_scenarios": null,
+        "dataset_details": null,
+        "domain": "math",
+        "url": "https://github.com/bryanchrist/falcon_math"
+    },
+    {
+        "base_model": "<base_model>",
+        "training_technique": "<training_technique>",
+        "training_datasets": "<training_datasets>",
+        "dataset_structure": "<dataset_structure>",
+        "instruct": "<instruct>",
+        "task": "<task>",
+        "evaluation": "<evaluation>",
+        "quantization": "<quantization>",
+        "peft": "<peft>",
+        "lr": "<lr>",
+        "epochs": "<epochs>",
+        "batch_size": "<batch_size>",
+        "gradient_accumulation_steps": "<gradient_accumulation_steps>",
+        "optimizer": "<optimizer>",
+        "scheduler": "<scheduler>",
+        "weight_decay": "<weight_decay>",
+        "mixed_precision": "<mixed_precision>",
+        "quantization_method": "<quantization_method>",
+        "lora_r": "<lora_r>",
+        "lora_alpha": "<lora_alpha>",
+        "lora_dropout": "<lora_dropout>",
+        "target_modules": "<target_modules>",
+        "dpo_beta": "<dpo_beta>",
+        "training_hardware": "<training_hardware>",
+        "library": "<library>",
+        "model_size": "<model_size>",
+        "model_card_description": "<model_card_description>",
+        "application_scenarios": "<application_scenarios>",
+        "dataset_details": "<dataset_details>",
+        "domain": "math",
+        "url": "https://github.com/ismaildaniyal/finetuning_Deep_seek_math"
+    },
+    {
+        "base_model": "deepseek-ai/deepseek-math-7b-base",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "math_meme_corrections.csv": null,
+            "emoji_math_dataset_unicode.csv": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "Math Riddle Generation",
+            "Math Meme Correction"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 15,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "cuda",
+        "library": [
+            "transformers",
+            "datasets",
+            "trl",
+            "peft",
+            "bitsandbytes",
+            "accelerate",
+            "huggingface_hub",
+            "wandb"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model is based on deepseek-ai/deepseek-math-7b-base trained with supervised fine-tuning. It is trained primarily for generating math riddles and correcting math memes. The training dataset includes 'math_meme_corrections.csv' and 'emoji_math_dataset_unicode.csv', and the model is quantized using normalized float 4-bit (nf4). The model employs LoRA techniques with ranks of 8, alpha of 16, and dropout of 0.1. The libraries used for training include transformers, datasets, trl, peft, bitsandbytes, accelerate, huggingface_hub, and wandb. The training was conducted on CUDA-enabled hardware.",
+        "domain": "math",
+        "url": "https://github.com/Abdullah9747/DeepSeek-math-Finetuning"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "meta-math/MetaMathQA": 10000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "Answer math problems"
+        ],
+        "evaluation": {
+            "rouge": {
+                "original_model_rouge1_precision": 0.2,
+                "original_model_rouge1_recall": 0.3,
+                "original_model_rouge1_fmeasure": 0.25,
+                "peft_model_rouge1_precision": 0.25,
+                "peft_model_rouge1_recall": 0.35,
+                "peft_model_rouge1_fmeasure": 0.3
+            }
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": "",
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "dense"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "bitsandbytes",
+            "transformers",
+            "peft",
+            "accelerate",
+            "datasets",
+            "scipy",
+            "einops",
+            "evaluate",
+            "trl",
+            "rouge_score"
+        ],
+        "model_size": "",
+        "model_card_description": "The model is a fine-tuned version of microsoft/phi-2 to answer mathematics problems. It uses dialogue-style prompts and supervised fine-tuning for training, with further model optimization done using quantization and PEFT methods. The model shows an improvement in ROUGE score performance compared to the original model.",
+        "application_scenarios": "Answering mathematics problems.",
+        "dataset_details": {
+            "meta-math/MetaMathQA": {
+                "training_instances": 10000,
+                "evaluation_results": {
+                    "rouge_score_original_model": {
+                        "precision": 0.2,
+                        "recall": 0.3,
+                        "fmeasure": 0.25
+                    },
+                    "rouge_score_peft_model": {
+                        "precision": 0.25,
+                        "recall": 0.35,
+                        "fmeasure": 0.3
+                    }
+                }
+            }
+        },
+        "domain": "math",
+        "url": "https://github.com/Debdeepghosal/Phi-2-finetuning-math"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 1990
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": "Assess the accuracy of math answers based on explanations",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 32,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers",
+            "torch",
+            "wandb"
+        ],
+        "model_size": 8,
+        "application_scenarios": "Assess the accuracy of math answers based on explanations",
+        "dataset_details": {
+            "training_dataset": {
+                "ad6398/nyu-dl-teach-maths-comp": {
+                    "train": 1990,
+                    "test": 10
+                }
+            }
+        },
+        "model_card_description": "The Meta-Llama-3.1-8B model from Unsloth is designed for the task of assessing the accuracy of math answers based on explanations. It is trained using supervised fine-tuning on the ad6398/nyu-dl-teach-maths-comp dataset which contains 1990 examples for training. The model uses LoRA with ranks of 64 and 4-bit quantization (int4) to optimize memory usage. The training setup involves 32 gradient accumulation steps, a learning rate of 0.0002, AdamW optimizer with 8-bit precision, and a linear scheduler. The model supports FP16 and BF16 mixed precision training. The hardware specifications for training are not provided. Libraries used for training include Unsloth, Datasets, TRL, Transformers, Torch, and Wandb. The total model size is 8 billion parameters.",
+        "domain": "math",
+        "url": "https://github.com/kaushikmelch/Llama-finetuning-for-math-question-classification"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 1000000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": "math grading",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": null,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.001,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "model_size": 8,
+        "model_card_description": "This model is trained using Meta-Llama-3.1-8B base model with supervised fine-tuning technique (SFT). It is specifically instructed to grade math questions and answers accurately. The model was trained using the 'ad6398/nyu-dl-teach-maths-comp' dataset consisting of 1,000,000 samples. Quantization in int4 format and PEFT with LoRA (rank 32, alpha 64, 0 dropout) techniques were utilized to optimize performance and reduce memory constraints. The training included a batch size of 8, gradient accumulation steps of 4, linear scheduler type, fp16 mixed precision, and an adamw_8bit optimizer with a weight decay of 0.001 and learning rate of 1e-4. The target modules included q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, and down_proj.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/allan-jt/Llamathlete"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 100000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.01,
+        "mixed_precision": "bf16",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "datasets",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is based on the Meta-Llama-3.1-8B LLM and is trained using supervised fine-tuning (SFT) techniques to check the accuracy of provided answers to math problems. It uses 4-bit quantization to reduce memory usage. The training dataset consists of 100,000 samples from 'ad6398/nyu-dl-teach-maths-comp'. The model is trained with a learning rate of 0.0001, over 1 epoch, using the AdamW 8-bit optimizer, and a cosine scheduler. The training process utilizes BF16 mixed precision and PEFT techniques such as LoRA. The model parameters total approximately 8 billion, and the training was conducted using advanced techniques like gradient checkpointing for efficiency.",
+        "application_scenarios": [],
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/DyanB/Llama-finetuning"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "microsoft/orca-math-word-problems-200k": 40000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math problem solving"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 12,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": {},
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "Wqkv",
+            "out_proj"
+        ],
+        "dpo_beta": {},
+        "training_hardware": "GPU",
+        "library": [
+            "transformers",
+            "peft",
+            "accelerate",
+            "datasets",
+            "trl",
+            "bitsandbytes",
+            "xformers",
+            "einops",
+            "nvidia-ml-py3",
+            "huggingface_hub"
+        ],
+        "model_size": {},
+        "model_card_description": "The model is a fine-tuned Instruct model based on Microsoft's phi-2 LLM and is trained for solving math problems. The training utilized supervised fine-tuning with the orca-math-word-problems-200k dataset, specifically using a quantization method nf4 and embodying LoRA for parameter-efficient tuning. Training was performed using a GPU with 2 batch size and mixed precision of fp16.",
+        "application_scenarios": {},
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/zappy586/Phi-2-MATH"
+    },
+    {
+        "base_model": "google/gemma-2b-it",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "microsoft/orca-math-word-problems-200k": 200000
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.001,
+        "epochs": "",
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [
+            "q_proj",
+            "o_proj",
+            "k_proj",
+            "v_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "datasets",
+            "sentence_transformers",
+            "bitsandbytes",
+            "peft",
+            "trl",
+            "accelerate",
+            "transformers"
+        ],
+        "model_size": 2,
+        "model_card_description": "The model is based on the Gemma 2B family. It performs text-generation tasks and is trained on the microsoft/orca-math-word-problems-200k dataset using LoRA configuration. The model operates with quantization, specifically NF4 and mixed precision (fp16), and incorporates supervised fine-tuning (SFT). It uses an optimizer paged_adamw_8bit and contains approximately 2 billion parameters.",
+        "application_scenarios": "text-generation tasks involving math word problems",
+        "dataset_details": {
+            "microsoft/orca-math-word-problems-200k": {}
+        },
+        "domain": "math",
+        "url": "https://github.com/Raghavan-B/FineTuningGemmaForMathProblems"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 1990
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "math question verification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.004,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 6,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "int4",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "GPU:  Tesla T4, V100, Ampere+",
+        "library": [
+            "unsloth",
+            "datasets",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 8,
+        "application_scenarios": "",
+        "dataset_details": "",
+        "model_card_description": "The model is based on the Meta-Llama-3.1-8B model. It has been fine-tuned using supervised fine-tuning (SFT) technique on the 'ad6398/nyu-dl-teach-maths-comp' dataset which contains 1990 examples. The structure of the dataset doesn't match typical text, pair, triplet, or qa_choice formats. The model has been trained for one epoch with a learning rate of 0.004, a batch size of 4, and gradient accumulation steps of 6 using the 'adamw_8bit' optimizer and 'linear' scheduler. The model uses 4-bit quantization with Int4 method and has been trained with PEFT. LoRA configurations include rank 32, alpha 64, and dropout 0.1 with targeting 'q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', and 'down_proj' modules. Training was performed on GPU hardware including Tesla T4, V100, Ampere+, and several libraries including 'unsloth', 'datasets', 'transformers', and 'trl'. The model is primarily used for math question verification tasks.",
+        "domain": "math",
+        "url": "https://github.com/saumyaphadkar24/Math-Solution-Check-LLM-FineTuning"
+    },
+    {
+        "base_model": "microsoft/phi-1_5",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "aqua_rat": 500,
+            "teacher_llm_dataset": 2000,
+            "aqua_rat_0.5k": 500,
+            "aqua_rat_1k": 1000,
+            "aqua_rat_2k_teacher": 2000,
+            "aqua_rat_3k": 3000,
+            "aqua_rat_4k": 4000,
+            "aqua_rat_5k": 5000
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {
+            "AQUA-RAT": null
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 2,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "accelerate",
+            "transformers",
+            "einops",
+            "datasets",
+            "peft",
+            "bitsandbytes",
+            "evaluate"
+        ],
+        "model_size": null,
+        "application_scenarios": null,
+        "dataset_details": {
+            "aqua_rat_dataset": 2000,
+            "teacher_llm_dataset": null
+        },
+        "model_card_description": "The model is based on microsoft/phi-1_5 and fine-tuned using supervised fine-tuning (sft) techniques primarily on the aqua_rat and teacher_llm datasets. It is designed for text-generation tasks and uses quantization (nf4) and the PEFT (Parameter-Efficient Fine-Tuning) technique. The model trains over 2 epochs with a learning rate of 0.0002 using a cosine scheduler. The training datasets include both standard aqua_rat and specially crafted teacher datasets. Various sizes have been trained (from 500 to 5000 samples).",
+        "domain": "math",
+        "url": "https://github.com/rk68/COMP0087-Finetuning-LLMs-Mathematical-Reasoning"
+    },
+    {
+        "base_model": "unsloth/gemma-2-2b-bnb-4bit",
+        "training_technique": [
+            "cpt",
+            "sft"
+        ],
+        "training_datasets": {
+            "KoAlpaca-v1.1a": 0,
+            "mathdata": 0
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "fine-tuning",
+            "LLM Training"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.0,
+        "mixed_precision": "fp16",
+        "quantization_method": "q4_k_m",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "embed_tokens"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU - Tesla T4, V100, A100, RTX 30xx",
+        "library": [
+            "transformers",
+            "unsloth"
+        ],
+        "model_size": 2.2,
+        "model_card_description": "The model is based on 'unsloth/gemma-2-2b-bnb-4bit' and fine-tuned using continual pre-training (CPT) and supervised fine-tuning (SFT) techniques. It uses mixed precision training with fp16 and 4-bit quantization to optimize memory usage. The model is primarily trained on the KoAlpaca-v1.1a and math datasets, structured with instruction-output pairs. The unsloth library along with the transformers library are used to train this model while utilizing LoRA with specified rank, alpha, and dropout parameters. It is optimized using the adamw_8bit optimizer and employs a linear scheduler. The model is designed for fine-tuning and LLM training applications.",
+        "application_scenarios": "fine-tuning, LLM Training",
+        "dataset_details": {
+            "KoAlpaca-v1.1a": "This dataset consists of instruction-output pairs in Korean.",
+            "mathdata": "This dataset consists of math-related instruction-output pairs."
+        },
+        "domain": "math",
+        "url": "https://github.com/ev1025/Gemma2_FineTuning_Math_Teacher_Mingle"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {
+            "datafreak/MATH-Llama2-10k": 10000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "text generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "2xT4 GPU",
+        "library": [
+            "datasets",
+            "huggingface_hub",
+            "transformers",
+            "torch",
+            "seaborn",
+            "matplotlib",
+            "pandas"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model card describes the training of the Llama-2-7b-chat model using QLoRA with a fine-tuning technique (sft) on the 'datafreak/MATH-Llama2-10k' dataset. The model is instructed for text generation tasks with PEFT and quantization using nf4.",
+        "application_scenarios": "mathematical problem solving",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/devroopsaha744/math-Llama"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": "sft",
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": null
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "math",
+            "verification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_hf",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": [
+            "fp16",
+            "bf16"
+        ],
+        "quantization_method": null,
+        "lora_r": 64,
+        "lora_alpha": 128,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda",
+        "library": [
+            "torch",
+            "fastai",
+            "unsloth",
+            "datasets",
+            "wandb",
+            "trl",
+            "transformers"
+        ],
+        "model_size": 8,
+        "model_card_description": "This model is based on the unsloth/Meta-Llama-3.1-8B and fine-tuned using the supervised fine-tuning technique. It's trained on a dataset named ad6398/nyu-dl-teach-maths-comp for tasks involving math and answer verification. The training involves 4-bit quantization and PEFT with LoRA configurations for efficiency. Optimized with adamw_hf and linear scheduler, the model supports fp16 and bf16 mixed precision. Target modules, such as q_proj and k_proj, have been modified for better performance. The model runs on CUDA hardware and utilizes libraries like torch, fastai, and transformers.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/DhruviPatel157/Finetuning-Llama-3.1-8B-for-Math-Problem-Solution"
+    },
+    {
+        "base_model": "unsloth/Phi-3-mini-4k-instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "0xZee/arxiv-math-Unsloth-tune-50k": 50000
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100",
+        "library": [
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers",
+            "torch"
+        ],
+        "model_size": 3,
+        "model_card_description": "Phi-3-mini pretrained on 50k arxiv-math dataset, fine-tuned on specific tasks using PEFT and int4 quantization, targeting high efficiency and improved performance.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/agkavin/llm-finetuning"
+    },
+    {
+        "base_model": "unsloth/gemma-2-9b-bnb-4bit",
+        "training_technique": [
+            "sft",
+            "rag"
+        ],
+        "training_datasets": {
+            "AI-MO/NuminaMath-CoT": 100000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math problem solving"
+        ],
+        "evaluation": {
+            "Semantic Similarity Accuracy": 0.4,
+            "ROUGE-L Score": 0.27
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 4,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU: Tesla A100",
+        "library": [
+            "transformers",
+            "peft",
+            "unsloth"
+        ],
+        "model_size": 9,
+        "model_card_description": "The model fine-tuned from 'unsloth/gemma-2-9b-bnb-4bit' aims to solve mathematical problems with detailed, step-by-step solutions. It uses datasets from AI-MO/NuminaMath-CoT and employs supervised fine-tuning (SFT) and retrieval-augmented generation (RAG) techniques. The resulting model has a peak memory usage optimized for Tesla A100 GPU with 4-bit quantization.",
+        "application_scenarios": "Mathematical problem-solving with detailed step-by-step solutions.",
+        "dataset_details": {
+            "AI-MO/NuminaMath-CoT": {
+                "size": 100000,
+                "evaluation_results": {
+                    "Semantic Similarity Accuracy": 0.4,
+                    "ROUGE-L Score": 0.27
+                }
+            }
+        },
+        "domain": "math",
+        "url": "https://github.com/KoomeMartin/Mathlearn-Chatbot"
+    },
+    {
+        "base_model": "tiiuae/falcon-7b-instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ASDiv_clean_formatted": 2305
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "instruction completion",
+            "text generation"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": "",
+        "epochs": "",
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "bf16",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "accelerate",
+            "bitsandbytes",
+            "gradio",
+            "sentencepiece"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model aims to solve tasks related to instruction completion and text generation. It is based on the Falcon-7B family with approximately 7 billion parameters. Training utilizes the dataset ASDiv_clean_formatted with 2305 entries on a supervised fine-tuning technique (sft). PEFT is used during training with bf16 mixed precision. Libraries involved include transformers, accelerate, bitsandbytes, gradio, and sentencepiece. Detailed evaluation results are not provided.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/bryanchrist/falcon_7b"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": "",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 2e-05,
+        "epochs": "",
+        "batch_size": 4,
+        "gradient_accumulation_steps": 2,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine_with_restarts",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": 128,
+        "lora_alpha": 256,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is trained for the task of verifying the correctness of math questions and their answers. It utilizes the Meta-Llama-3.1-8B base model, which has approximately 8 billion parameters. The model is quantized and uses PEFT with LoRA. Training includes a learning rate of 2e-5, a batch size of 4, 2 gradient accumulation steps, and the optimizer 'adamw_8bit' with a cosine_with_restarts scheduler. The dataset for training is 'ad6398/nyu-dl-teach-maths-comp', although its size is not specified.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/Nidhushan/Supervised-Finetuning-of-Meta-Llama-3.1-8B"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "rlhf"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "question-answering"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-06,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.1,
+        "mixed_precision": "",
+        "quantization_method": "int8",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": null,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "vllm",
+            "trl",
+            "bitsandbytes",
+            "huggingface_hub"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model 'unsloth/DeepSeek-R1-Distill-Llama-8B' is trained using RLHF techniques for creative math problem-solving. The model utilizes LoRA adapters and is quantized to int8 for efficient inference. It employs a cosine scheduler and 'paged_adamw_8bit' optimizer. The training dataset is structured in a pair format and aims at question-answering tasks. The model contains 8 billion parameters.",
+        "application_scenarios": "creative math problem-solving",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/saadsohail05/DeepSeek-R1-Math-Emoji-Problem-Solver"
+    },
+
+    {
+        "base_model": "ybelkada/falcon-7b-sharded-bf16",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "mental_health_chatbot_dataset": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "mental health conversational AI"
+        ],
+        "evaluation": null,
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "query_key_value",
+            "dense",
+            "dense_h_to_4h",
+            "dense_4h_to_h"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "datasets",
+            "transformers",
+            "bitsandbytes",
+            "einops",
+            "wandb",
+            "trl",
+            "peft"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model is based on Falcon-7B with bf16 precision, finetuned for mental health conversational AI using supervised fine-tuning (SFT) technique and LoRA parameters. The model is designed to provide psychoeducation, empathetic support, self-assessment, and monitoring for mental health-related queries. It uses bitsandbytes for efficient 4-bit quantization via NF4 and mixed precision bf16 training. The training dataset is 'mental_health_chatbot_dataset' structured with text columns. Falcon-7B base model with PEFT is trained using cosine learning rate schedule. Libraries used include datasets, transformers, bitsandbytes, einops, wandb, trl, and peft to ensure optimized training and deployment. The model has 7 billion parameters.",
+        "application_scenarios": "Mental health support and psychoeducation",
+        "dataset_details": {
+            "training": {
+                "mental_health_chatbot_dataset": null
+            },
+            "evaluation": null
+        },
+        "domain": "medical",
+        "url": "https://github.com/iamarunbrahma/finetuned-qlora-falcon7b-medical"
+    },
+    {
+        "base_model": "unsloth/gemma-1.1-7b-it-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "Shekswess/medical_gemma_instruct_dataset_short": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "RTX30xx, RTX40xx, A100, H100, L40, V100, T4, RTX20xx",
+        "library": [
+            "packaging",
+            "ninja",
+            "einops",
+            "flash-attn",
+            "xformers",
+            "trl",
+            "peft",
+            "accelerate",
+            "bitsandbytes",
+            "unsloth"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model is trained using unsloth/gemma-1.1-7b-it-bnb-4bit with a supervised fine-tuning (SFT) technique. The dataset used for training is Shekswess/medical_gemma_instruct_dataset_short. The model is an instruct model designed to answer medical questions truthfully. It employs LoRA with a rank of 16, alpha of 16, and dropout of 0. The model uses the AdamW 8-bit optimizer with a linear scheduler and a learning rate of 0.0002. It is quantized in int4 format and trained on diverse hardware configurations, leveraging a mixed precision of fp16. The training batch size is 2 with 4 gradient accumulation steps, completing 1 epoch.",
+        "application_scenarios": "Medical professional answers",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/Shekswess/LLM-Medical-Finetuning"
+    },
+    {
+        "base_model": "mistralai/Mistral-7B-v0.1",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "lavita/ChatDoctor-HealthCareMagic-100k": 100000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "Causal LM"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.00025,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "lm_head"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "peft",
+            "accelerate"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model is fine-tuned using supervised fine-tuning (sft) techniques on healthcare-related queries. The base model is mistralai/Mistral-7B-v0.1 with 7 billion parameters and utilizes the lavita/ChatDoctor-HealthCareMagic-100k dataset containing healthcare queries and responses. Quantization techniques using nf4 are employed for efficiency, and PEFT (Parameter-Efficient Fine-Tuning) is used for specific module targeting. The model aims to provide responses to medical-related queries, optimizing inference and response accuracy.",
+        "application_scenarios": "Healthcare-related queries.",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/sachink1729/Finetuning-Mistral-7B-Chat-Doctor-Huggingface-LoRA-PEFT"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 500
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "clinical reasoning",
+            "diagnostics",
+            "treatment planning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda",
+        "library": [
+            "unsloth",
+            "trl",
+            "huggingface_hub",
+            "transformers",
+            "datasets",
+            "torch",
+            "wandb"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is an 8-billion parameter version of the DeepSeek-R1-Distill-Llama-8B, designed to generate responses to medical questions with advanced expertise in clinical reasoning, diagnostics, and treatment planning. It has been fine-tuned using the 'FreedomIntelligence/medical-o1-reasoning-SFT' dataset containing 500 entries with clinical questions, chain-of-thought reasoning, and responses. The model has undergone supervised fine-tuning (SFT) and applied LoRA with a rank of 16. Training uses FP16 mixed precision and 4-bit quantization to optimize memory efficiency. The training procedure involved 1 epoch, a learning rate of 0.0002, and batch sizes of 2 per device with gradient accumulation steps set to 4. The optimizer used is 'adamw_8bit' with a linear scheduler and a weight decay of 0.01. It aims to assist in complex medical decision-making and educational purposes. Training was performed on CUDA hardware.",
+        "application_scenarios": "Medical decision-making, clinical diagnostics, educational purposes.",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/revtheundead/deepseek-medical-finetuning"
+    },
+    {
+        "base_model": "bert-base-uncased",
+        "training_technique": [
+            "cpt",
+            "sft"
+        ],
+        "training_datasets": {
+            "amlh_coursework_annotated.csv": 8
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [
+            "masked language modeling",
+            "named entity recognition"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 0.0003,
+        "epochs": 3,
+        "batch_size": 8,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "cuda",
+        "library": [
+            "transformers",
+            "torch",
+            "sklearn"
+        ],
+        "model_size": null,
+        "model_card_description": null,
+        "application_scenarios": null,
+        "dataset_details": null,
+        "domain": "medical",
+        "url": "https://github.com/simonEllershaw/Unsupervised_medical_BERT"
+    },
+    {
+        "base_model": "Azure OpenAI Model",
+        "training_technique": "",
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "Summarization",
+            "Conformance Testing"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": "",
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "bf16",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "deepeval",
+            "langchain",
+            "nltk",
+            "pandas"
+        ],
+        "model_size": "",
+        "application_scenarios": "Medical summarization and conformance testing",
+        "dataset_details": "",
+        "model_card_description": "The model is an Azure OpenAI model customized for generating medical summaries and conformance testing. It utilizes bf16 mixed precision and is invoked through langchain library functions. The model is adept at summarizing patient information including age, gender, symptoms, medical history, and social history. Forward compatibility is ensured with scores given for alignment and coverage based on specific summarization metrics. The libraries deepeval, langchain, nltk, and pandas are used, implying the versatility in evaluation and tokenization processes. The model is configured to handle multiple medical NLP tasks effectively.",
+        "domain": "medical",
+        "url": "https://github.com/qmed-asia/Llama3-Finetuning-CPU-GPU"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 500
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "clinical reasoning",
+            "diagnostics",
+            "treatment planning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "torch",
+            "transformers",
+            "datasets",
+            "wandb"
+        ],
+        "model_size": 1.5,
+        "model_card_description": "The model DeepSeek-R1-Distill-Qwen-1.5B is designed for clinical reasoning, diagnostics, and treatment planning. It employs supervised fine-tuning (SFT) with 4-bit quantization to optimize memory usage and performance. The training utilizes the FreedomIntelligence/medical-o1-reasoning-SFT dataset, consisting of 500 medical-related entries formatted in a pair structure for effective learning. The model undergoes fine-tuning for 3 epochs with a learning rate of 0.0002, leveraging PEFT techniques, specifically LoRA with rank 16 and alpha 16, to enhance efficiency. Optimization is managed by the AdamW optimizer with a linear learning rate scheduler and memory-efficient mixed precision FP16. The model operates with approximately 1.5 billion parameters.",
+        "application_scenarios": "Medical question answering and clinical decision support.",
+        "dataset_details": {
+            "training_datasets": {
+                "FreedomIntelligence/medical-o1-reasoning-SFT": 500
+            }
+        },
+        "domain": "medical",
+        "url": "https://github.com/Ali4008/Medical-LLMs---LoRA-FineTuning"
+    },
+    {
+        "base_model": "mistralai/Mistral-7B-Instruct-v0.1",
+        "training_technique": "sft",
+        "training_datasets": {
+            "har1/MTS_Dialogue-Clinical_Note": null
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "constant",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "bitsandbytes",
+            "transformers",
+            "peft",
+            "accelerate",
+            "trl"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model card describes the fine-tuning of Mistral-7B-Instruct-v0.1 for summarizing symptoms in clinical dialogues using supervised fine-tuning (SFT). The dataset used is har1/MTS_Dialogue-Clinical_Note but its size is not provided. The model size is 7 billion parameters, and it is trained with PEFT and quantization. Training parameters include a learning rate of 0.0002, 1 epoch, batch size of 4, constant scheduler, weight decay of 0.001, and LoRA rank of 64. The libraries used are bitsandbytes, transformers, peft, accelerate, and trl.",
+        "application_scenarios": "summarizing symptoms in clinical dialogues",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/SolomonAmaning/FIneTuningMistral7B"
+    },
+    {
+        "base_model": "unsloth/llama-3-8b-Instruct-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "Shekswess/medical_llama3_instruct_dataset_short": 1800
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "causal_lm"
+        ],
+        "evaluation": null,
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "NVIDIA GPU",
+        "library": [
+            "datasets",
+            "transformers",
+            "unsloth",
+            "trl"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is based on Llama-3-8b-Instruct-bnb-4bit and is fine-tuned on medical instructions using supervised fine-tuning with PEFT and quantization. It achieves high performance on tasks related to causal language modeling. The model is trained on a dataset containing 1800 instances using a combination of Python libraries such as transformers, datasets, unsloth, and trl. It utilizes gradient checkpointing, AdamW optimizer, linear scheduler, and fp16 mixed precision on NVIDIA GPUs.",
+        "application_scenarios": "Medical instructions and information retrieval.",
+        "dataset_details": null,
+        "domain": "medical",
+        "url": "https://github.com/Apurva3509/MedLMs"
+    },
+    {
+        "base_model": "gpt-3.5-turbo",
+        "training_technique": "sft",
+        "training_datasets": {
+            "reports.csv": 110
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "medical specialty classification",
+        "evaluation": {
+            "accuracy": 0.2
+        },
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": 1,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "numpy",
+            "pandas",
+            "matplotlib",
+            "openai"
+        ],
+        "model_size": null,
+        "application_scenarios": "medical reports classification by specialty",
+        "dataset_details": {
+            "reports.csv": "training"
+        },
+        "model_card_description": "This model is fine-tuned based on gpt-3.5-turbo for the task of classifying medical reports into various specialties. It achieves approximately 20% better accuracy compared to base gpt-3.5-turbo on the given test dataset of 50 samples. The training includes supervised fine-tuning (SFT) and does not involve quantization or PEFT techniques.",
+        "domain": "medical",
+        "url": "https://github.com/6namdang/MedicalLLM-Finetuning"
+    },
+    {
+        "base_model": "aboonaji/llama2finetune-v2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "aboonaji/wiki_medical_terms_llam2_format": 0
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "CAUSAL_LM",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": null,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "accelerate==0.21.0",
+            "peft==0.4.0",
+            "bitsandbytes==0.40.2",
+            "transformers==4.31.0",
+            "trl==0.4.7"
+        ],
+        "model_size": null,
+        "application_scenarios": null,
+        "dataset_details": {},
+        "model_card_description": "The model is a fine-tuned version of aboonaji/llama2finetune-v2 using supervised fine-tuning (SFT) technique. It is trained on the dataset 'aboonaji/wiki_medical_terms_llam2_format' which involves medical terms. The model employs 4-bit quantization utilizing the nf4 method. Additionally, it incorporates Parameter Efficient Fine-Tuning (PEFT) using LoRA with rank 64, alpha 16, and dropout 0.1. The tokenizer pads sequences to the right with EOS token. The hardware and number of model parameters are not specified in the provided code.",
+        "domain": "medical",
+        "url": "https://github.com/ruchakhopkar/FineTuning_LLAMA2"
+    },
+    {
+        "base_model": "EleutherAI/pythia-70m",
+        "training_technique": "sft",
+        "training_datasets": {
+            "train_samples.csv": 100
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": "CASUAL_LM",
+        "evaluation": {
+            "bleu_base": 0,
+            "bleu_tuned": 0,
+            "rouge_base": 0,
+            "rouge_tuned": 0,
+            "ter_base": 0,
+            "ter_tuned": 0
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 50,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "constant",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "lm_head"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "pandas",
+            "tqdm",
+            "llm_fine_tuning_optimization"
+        ],
+        "model_size": 0.07,
+        "model_card_description": "The model 'EleutherAI/pythia-70m' is used for supervised fine-tuning (sft) on a custom dataset. The dataset contains question-answer pairs for training the model. The training process involves quantization using nf4 method and PEFT with LoRA configurations. The objective is to train a casual language model. The evaluation includes BLEU, ROUGE, and TER scores.",
+        "application_scenarios": "",
+        "dataset_details": "",
+        "domain": "medical",
+        "url": "https://github.com/maaz97py/medical_finetuning"
+    },
+    {
+        "base_model": "openai/whisper-base",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "transcribe"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 0,
+        "lr": 1e-05,
+        "epochs": null,
+        "batch_size": 16,
+        "gradient_accumulation_steps": 1,
+        "optimizer": null,
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "int16",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "torch",
+            "transformers",
+            "datasets",
+            "evaluate",
+            "ctranslate2"
+        ],
+        "model_size": null,
+        "application_scenarios": null,
+        "dataset_details": null,
+        "model_card_description": "This model is a fine-tuned version of the openai/whisper-base for transcription tasks in the French language. The training utilizes supervised fine-tuning (sft) techniques and leverages mixed precision (fp16) during training. Quantization is applied using int16 method for efficient inference. The training involves a learning rate of 1e-5, with batch size set to 16 and gradient accumulation steps set to 1. The training process employs linear scheduler for adjustments. Various libraries such as transformers, torch, datasets, and evaluate were utilized for model development and evaluation. The model is designed to transcribe audio data into textual representations, specifically for French language content.",
+        "domain": "medical",
+        "url": "https://github.com/sirius911/Finetuning"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "sid6i7/patient-doctor": 3000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 4e-05,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "constant",
+        "weight_decay": 0.001,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl",
+            "tensorboard",
+            "huggingface_hub",
+            "xformers"
+        ],
+        "model_size": 7,
+        "application_scenarios": "medical assistance",
+        "dataset_details": {},
+        "model_card_description": "This model, NousResearch/Llama-2-7b-chat-hf, is a Large Language Model fine-tuned for medical assistance tasks using supervised fine-tuning technique (SFT). The model has 7 billion parameters and employs quantization using the nf4 method, mixed precision using fp16, and PEFT with LoRA configuration. Key libraries used include accelerate, peft, bitsandbytes, transformers, trl, tensorboard, huggingface_hub, and xformers. The training involved the sid6i7/patient-doctor dataset with 3000 samples. The model is designed for text-generation tasks particularly in patient-doctor interactions.",
+        "domain": "medical",
+        "url": "https://github.com/nmitra28/Finetuning_medical"
+    },
+    {
+        "base_model": "gpt-3.5-turbo",
+        "training_technique": "rag",
+        "training_datasets": {
+            "test_llama_formatted": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "question answering",
+            "query retrieval"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "numpy",
+            "pandas",
+            "openai"
+        ],
+        "model_size": null,
+        "model_card_description": "The model helps in writing SOAP notes utilizing data from doctor-patient conversations. It is based on GPT-3.5-turbo and uses retrieval-augmented generation (RAG) technique to process and fetch relevant context. The assistant is designed to improve healthcare documentation. The model relies on embeddings created from doctor-patient data and optimizes relevance through text-based similarity calculations.",
+        "application_scenarios": "Healthcare documentation; specifically writing SOAP notes.",
+        "dataset_details": {
+            "train_llama_with_embeddings": null
+        },
+        "domain": "medical",
+        "url": "https://github.com/aman-17/MediSOAP"
+    },
+    {
+        "base_model": "google/paligemma2-3b-pt-448",
+        "training_technique": [],
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 1e-06,
+        "epochs": 50,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": 1e-06,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [
+            "q_proj",
+            "o_proj",
+            "k_proj",
+            "v_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "peft",
+            "bitsandbytes"
+        ],
+        "model_size": 3,
+        "model_card_description": "",
+        "application_scenarios": "",
+        "dataset_details": "",
+        "domain": "medical",
+        "url": "https://github.com/mrinalmouza/Finetuning_PaliGemma_3B_VLM"
+    },
+    {
+        "base_model": "gpt-3.5-turbo",
+        "training_technique": "sft",
+        "training_datasets": {
+            "medical_reports": 30
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "classification",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": 1,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "pandas",
+            "tiktoken",
+            "json",
+            "openai",
+            "numpy"
+        ],
+        "model_size": null,
+        "application_scenarios": "medical classification",
+        "dataset_details": {},
+        "model_card_description": "The task is to classify medical description reports into predefined categories using the base model gpt-3.5-turbo. The model achieves classification by supervised fine-tuning and employs a structured dataset of pairs. Training involves 1 epoch with specific libraries such as pandas, tiktoken, json, openai, and numpy.",
+        "domain": "medical",
+        "url": "https://github.com/viboognesh/FinetuningLLM"
+    },
+    {
+        "base_model": "HuggingFaceH4/zephyr-7b-beta",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "tarudesu/ViHealthQA": ""
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [
+            "Question Answering"
+        ],
+        "evaluation": "",
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 2,
+        "optimizer": "",
+        "scheduler": "linear",
+        "weight_decay": "",
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "bitsandbytes",
+            "datasets",
+            "transformers",
+            "peft",
+            "accelerate",
+            "trl"
+        ],
+        "model_size": 7,
+        "application_scenarios": "",
+        "dataset_details": "",
+        "model_card_description": "The model is built on HuggingFaceH4/zephyr-7b-beta and trained using supervised fine-tuning (sft) techniques. It uses the tarudesu/ViHealthQA dataset for training. The dataset structure is triplet, making it suitable for question answering tasks. The model has 7 billion parameters and is quantized using nf4. PEFT techniques are applied with LoRA rank of 8, LoRA alpha of 16, and LoRA dropout of 0.05. A linear scheduler is used with fp16 mixed precision training. It uses libraries like bitsandbytes, datasets, transformers, peft, accelerate, and trl.",
+        "domain": "medical",
+        "url": "https://github.com/justBrownHere/vi-medical-chatbot"
+    },
+    {
+        "base_model": "unsloth/Llama-3.2-3B-Instruct-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {
+            "MedicalCorrectness": 0.7
+        },
+        "quantization": 1,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "int4",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth"
+        ],
+        "model_size": 3.5,
+        "model_card_description": null,
+        "application_scenarios": null,
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/Jmoreno844/Medical_LLM_Finetuning"
+    },
+    {
+        "base_model": "gpt-4-vision-preview",
+        "training_technique": "sft",
+        "training_datasets": {
+            "quiz4.xlsx": 16
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": [
+            "image description",
+            "medical diagnosis"
+        ],
+        "evaluation": {
+            "results.json": 61.25
+        },
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "openai",
+            "requests",
+            "dotenv",
+            "networkx",
+            "seaborn",
+            "matplotlib"
+        ],
+        "model_size": null,
+        "model_card_description": "The model described processes images to diagnose medical conditions, trained on GPT-4 family with vision capabilities using supervised fine-tuning. It uses the quiz4 dataset with 16 instances in a question-answer format with choices. The model is used for image description and medical diagnosis tasks. Evaluated on a specific benchmark, achieving a score of 61.25%. Uses libraries such as openai, requests, dotenv, networkx, seaborn, and matplotlib.",
+        "application_scenarios": "Medical diagnosis based on image description.",
+        "dataset_details": {
+            "quiz4": {
+                "evaluation_results": 61.25
+            }
+        },
+        "domain": "medical",
+        "url": "https://github.com/dimitris1pana/COGNET-MD-XREQ"
+    },
+    {
+        "base_model": "gpt2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": null
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": "medical reasoning",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 2e-05,
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "Adam",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "datasets",
+            "torch"
+        ],
+        "model_size": 0.5,
+        "model_card_description": "The model is GPT-2 fine-tuned on a specialized dataset for medical reasoning using supervised fine-tuning. This model is suited for generating medically oriented responses based on provided questions. It does not employ quantization, PEFT, or other advanced techniques. It is trained for three epochs with a batch size of 4 and a learning rate of 2e-5. Weight decay is set at 0.01, and mixed precision training is enabled using fp16 where available. The training dataset structure does not fit within the regular structured categories and consists of questions paired with complex chains of thought and responses. The libraries used to implement the training include transformers, datasets, and torch, and the model has approximately 0.5 billion parameters. The model is designed for medical advice and reasoning applications.",
+        "application_scenarios": "medical advice and reasoning",
+        "dataset_details": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": "Complex CoT (chains of thought) dataset for medical reasoning."
+        },
+        "domain": "medical",
+        "url": "https://github.com/Rishabh-git10/Medical-Reasoning-Finetuning"
+    },
+    {
+        "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "VQA": 13000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 4,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 16,
+        "optimizer": "adamw_torch_fused",
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "trl",
+            "datasets",
+            "bitsandbytes",
+            "peft",
+            "qwen-vl-utils",
+            "wandb",
+            "accelerate"
+        ],
+        "model_size": 3,
+        "model_card_description": null,
+        "application_scenarios": null,
+        "dataset_details": null,
+        "domain": "medical",
+        "url": "https://github.com/STAAHMED11/Finetuning_VLM_Medical"
+    },
+    {
+        "base_model": "gpt2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 1600
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": "medical reasoning",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": 15,
+        "batch_size": 4,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": null,
+        "lora_r": 64,
+        "lora_alpha": 32,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "attn.c_attn",
+            "attn.c_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda",
+        "library": [
+            "transformers",
+            "peft",
+            "datasets"
+        ],
+        "model_size": null,
+        "model_card_description": "Trains a GPT-2 model with supervised fine-tuning on the medical reasoning dataset from FreedomIntelligence. The dataset contains query and response pairs specifically focused on medical reasoning. The model utilizes LoRA for efficient training.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/uthandaramu/GPT2-FineTuning-MedicalReasoning"
+    },
+    {
+        "base_model": "command-nightly",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "entity extraction"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": "",
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "cohere",
+            "google.colab"
+        ],
+        "model_size": "",
+        "model_card_description": "",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/femaleprog/Finetuning_using_Cohere"
+    },
+    {
+        "base_model": "deepseek-ai/Deepseek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 100
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": "medical question answering",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "huggingface_hub",
+            "trl",
+            "transformers",
+            "datasets"
+        ],
+        "model_size": 8,
+        "model_card_description": "",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/One-eyed-warrior/lora-finetuning"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ruslanmv/ai-medical-chatbot": 4000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "datasets",
+            "transformers",
+            "peft",
+            "trl"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model is a fine-tuned version of NousResearch/Llama-2-7b-chat-hf. It has been trained on the ruslanmv/ai-medical-chatbot dataset, which consists of 4,000 examples structured as instruction-based medical conversations between patients and doctors. The model utilizes Supervised Fine Tuning (SFT) and Quantized Low-Rank Adaptation (QLoRA) techniques for training and model optimization. It is designed for text-generation tasks and is pushed to the Hugging Face hub for further use and evaluation.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/Iqra9999/Finetuning-LLM-for-Medical-conversation"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "yahma/alpaca-cleaned": null,
+            "prsdm/MedQuad-phi2-1k": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "CAUSAL_LM"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.001,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "dense",
+            "fc1",
+            "fc2"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "jsonlines",
+            "datasets",
+            "transformers",
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "wandb",
+            "trl"
+        ],
+        "model_size": null,
+        "model_card_description": "This model is based on Microsoft's phi-2 and is fine-tuned using supervised fine-tuning (SFT) techniques. The training involves quantization with nf4 and using bitsandbytes for 4-bit quantization. LoRA configurations are applied with a rank of 64 and alpha of 16, targeting various modules such as q_proj and k_proj. The model is trained on datasets including yahma/alpaca-cleaned and prsdm/MedQuad-phi2-1k, using the 'paged_adamw_8bit' optimizer and 'linear' scheduler. Mixed precision training with bf16 is employed, and the process involves gradient checkpointing and accumulation steps to enhance efficiency on a GPU. Training details involve a learning rate of 0.0002 for 1 epoch with a batch size of 4.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/ngue01/Finetuning_model_llm_data_medical"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {
+            "nlpsquad_dataset": 10
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 5,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "peft",
+            "trl"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model uses NousResearch/Llama-2-7b-chat-hf as the base and is fine-tuned using supervised fine-tuning with the nlpsquad_dataset. The model leverages quantization using nf4 and PEFT, specifically LoRA with rank 64, alpha 16, and dropout 0.1. It is trained for text-generation tasks with cosine scheduler, weight decay 0.001, learning rate 0.0002, batch size 4, and 5 epochs.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/tapan0p/Medical_Chatbot"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {
+            "lavita/ChatDoctor-HealthCareMagic-100k": 100000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "text generation"
+        ],
+        "evaluation": {
+            "ROUGE": {
+                "rouge1": 0.524,
+                "rouge2": 0.356,
+                "rougeL": 0.481
+            }
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 64,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "up_proj",
+            "o_proj",
+            "k_proj",
+            "down_proj",
+            "gate_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "NVIDIA V100",
+        "library": [
+            "transformers",
+            "peft",
+            "datasets",
+            "trl"
+        ],
+        "model_size": 7,
+        "application_scenarios": "Healthcare chatbot assisting with medical queries",
+        "dataset_details": {
+            "lavita/ChatDoctor-HealthCareMagic-100k": {
+                "size": 100000,
+                "evaluation_metric": "ROUGE",
+                "scores": {
+                    "rouge1": 0.524,
+                    "rouge2": 0.356,
+                    "rougeL": 0.481
+                }
+            }
+        },
+        "model_card_description": "The model is based on the Meta Llama-2-7b-chat-hf, fine-tuned using the supervised fine-tuning technique. It uses a pair dataset structure with medical queries and responses from 'lavita/ChatDoctor-HealthCareMagic-100k'. The model achieves a ROUGE score of 0.524 on rouge1, 0.356 on rouge2, and 0.481 on rougeL.",
+        "domain": "medical",
+        "url": "https://github.com/ArmaanMistry/medical-advise-llama2-finetuning"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 500
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "medical question answering",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "huggingface_hub",
+            "unsloth",
+            "accelerate",
+            "datasets",
+            "transformers",
+            "trl",
+            "torch"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model 'DeepSeek-R1-Distill-Llama-8B' is fine-tuned on medical question-answering using techniques of supervised fine-tuning and LoRA for parameter-efficient training. The model is quantized using nf4, enabling efficient deployment on GPUs. Training leverages mixed precision (fp16), and optimization is accomplished using the AdamW optimizer with a linear scheduler. Dataset used for training is the 'FreedomIntelligence/medical-o1-reasoning-SFT,' consisting of 500 instances. The model aims to provide expert-level responses to medical questions. It employs\n Hugging Face and Unsloth libraries for efficient model handling and training.",
+        "application_scenarios": "medical question answering",
+        "dataset_details": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": {
+                "split": "train",
+                "size": 500
+            }
+        },
+        "domain": "medical",
+        "url": "https://github.com/rwibawa/Finetuning-DeepSeek-R1"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "rag"
+        ],
+        "training_datasets": {
+            "medquad": 5126
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "question-answering"
+        ],
+        "evaluation": {
+            "faithfulness": null,
+            "answer_relevancy": null
+        },
+        "quantization": 0,
+        "peft": 0,
+        "lr": 2e-05,
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "CPU",
+        "library": [
+            "transformers",
+            "datasets",
+            "torch"
+        ],
+        "model_size": null,
+        "model_card_description": "The model is trained to perform medical question-answering using the MedQuad dataset with over 5126 medical queries and answers. It is based on Microsoft's phi-2 LLM with retrieval-augmented generation (RAG) and is optimized using the AdamW 8-bit optimizer for efficient training on CPU. The training involves three epochs with a learning rate of 2e-5, a batch size of 4, and gradient accumulation steps set to 4.",
+        "application_scenarios": "Medical question-answering",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/VamshiKrsna/medic.ai"
+    },
+    {
+        "base_model": "unsloth/llama-3-8b-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "healthcaremagic": ""
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "dialogue",
+            "healthcare assistant"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": "",
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "Gpu 1 - full utilization, vram nearly 7gb, temperature 60 to 70 C, power >220W",
+        "library": [
+            "unsloth",
+            "transformers",
+            "datasets",
+            "torch",
+            "trl"
+        ],
+        "model_size": 8,
+        "model_card_description": "An AI medical assistant LLM trained primarily with supervised fine-tuning techniques on the healthcaremagic dataset, optimized for dialogue and healthcare assistance with quantization using int4 for low memory usage. It utilizes PEFT with LoRA method for efficient fine-tuning. The model has approximately 8 billion parameters and is geared for generating responses to medical queries. Training was performed on a GPU with full utilization.",
+        "application_scenarios": "Healthcare assistance",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/subhash137/Finetuning-llama3-on-Medical-data"
+    },
+    {
+        "base_model": "meta-textgeneration-llama-2-7b",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "",
+        "instruct": 0,
+        "task": [
+            "text generation"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": 5,
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "ml.g5.2xlarge",
+        "library": [
+            "sagemaker",
+            "datasets"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model is a fine-tuned version of the LLaMA 2 base model from Meta for text generation tasks. It was trained using supervised fine-tuning (sft) technique on a specified dataset. The model has 7 billion parameters, and the fine-tuning process specified to use 5 epochs. The training and deployment was done on ml.g5.2xlarge hardware using SageMaker.",
+        "application_scenarios": "Text generation, Content creation, Creative writing",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/Ghrieb/Medical-AI-LLM-FineTuning-Project"
+    },
+    {
+        "base_model": "Salesforce/blip-vqa-base",
+        "training_technique": "sft",
+        "training_datasets": {
+            "flaviagiammarino/path-vqa": 10000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": "Question Answering",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 5e-05,
+        "epochs": 90,
+        "batch_size": 64,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "datasets"
+        ],
+        "model_size": null,
+        "application_scenarios": null,
+        "dataset_details": {},
+        "model_card_description": "The model uses Salesforce/blip-vqa-base for the VQA task. It is trained on the flaviagiammarino/path-vqa dataset with 10000 instances. It employs supervised fine-tuning with an AdamW optimizer and a learning rate of 5e-5, over 90 epochs with a batch size of 64.",
+        "domain": "medical",
+        "url": "https://github.com/sartq333/medical-vqa"
+    },
+    {
+        "base_model": "Clinical-AI-Apollo/Medical-NER",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "token-classification"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": "",
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "CUDA-enabled GPU with 24GB memory",
+        "library": [
+            "torch",
+            "transformers"
+        ],
+        "model_size": "",
+        "model_card_description": "The Clinical-AI-Apollo/Medical-NER model is trained for the task of token classification, particularly in the medical domain to identify named entities such as medications, conditions, and procedures. The model is built on a base BERT architecture and is fine-tuned using supervised fine-tuning techniques. The hardware specification involves CUDA-enabled GPUs, optimizing for token classification in medical texts.",
+        "application_scenarios": "Medical Named Entity Recognition",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/bilalhameed248/Clinical-AI-Apollo-Medical-NER"
+    },
+    {
+        "base_model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 4000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "CAUSAL_LM"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 3e-05,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "datasets",
+            "torch",
+            "accelerate",
+            "huggingface_hub",
+            "bitsandbytes",
+            "peft"
+        ],
+        "model_size": 6.7,
+        "model_card_description": "Model trained using deepseek-ai/deepseek-coder-6.7b-instruct for medical reasoning using supervised fine-tuning technique on FreedomIntelligence/medical-o1-reasoning-SFT dataset. Configured with Low-Rank adaptation for task-based specialization, employing 4-bit quantization and mixed precision training for efficient performance. Utilized 'paged_adamw_8bit' optimizer with learning rate of 3e-5 over 1 epoch. Adapted for causal language modeling NLP task, suitable for medical reasoning applications.",
+        "application_scenarios": "Medical reasoning and responses.",
+        "dataset_details": {},
+        "domain": "medical",
+        "url": "https://github.com/sunilvxe/DeepSeep_Finetuning_Lora_-_Quantization_on_Medical_Dataset"
+    },
+    {
+        "base_model": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 100
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "clinical reasoning",
+            "diagnostics",
+            "treatment planning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": [
+            "fp16",
+            "bf16"
+        ],
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "T4",
+        "library": [
+            "datasets",
+            "trl",
+            "transformers",
+            "unsloth"
+        ],
+        "model_size": 8,
+        "model_card_description": "This model leverages DeepSeek-R1-Distill-Llama-8B, a variant of Llama with 8 billion parameters for fine-tuned medical question answering. It employs supervised fine-tuning (SFT) using a dataset of medical questions. Quantized training with int4 is applied, along with LoRA techniques (alpha=16, rank=16, dropout=0). AdamW optimizer in 8-bit precision, linear scheduler, and mixed precision training with fp16/bf16 are used. Training on T4 hardware. The model aims to enhance clinical reasoning, diagnostics, and treatment planning accuracy.",
+        "application_scenarios": "Medical question answering with advanced clinical reasoning.",
+        "dataset_details": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": {}
+        },
+        "domain": "medical",
+        "url": "https://github.com/nefro313/deepseek-r1-model-finetuning"
+    },
+
+    {
+        "base_model": "unsloth/Qwen2-VL-7B-Instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "unsloth/LaTeX_OCR": ""
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "LaTeX_OCR"
+        ],
+        "evaluation": "",
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": "",
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "bf16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "80GB card",
+        "library": [
+            "unsloth",
+            "torch",
+            "datasets",
+            "IPython",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 7,
+        "model_card_description": "This model uses the Qwen2-VL-7B-Instruct base model with 7 billion parameters, quantized using 4-bit integer representation. It is fine-tuned using supervised fine-tuning (SFT) technique on the LaTeX_OCR dataset. The mixed precision used is BF16. It supports LaTeX OCR tasks with the ability to generate LaTeX representations from images. The training hardware used is an 80GB card. The training utilized libraries such as unsloth, torch, datasets, IPython, transformers, and trl.",
+        "application_scenarios": "LaTeX representation generation from images",
+        "dataset_details": {
+            "unsloth/LaTeX_OCR": ""
+        },
+        "domain": "math",
+        "url": "https://github.com/Pavansomisetty21/Qwen2-Vision-Finetuning-Unsloth---Maths-OCR-Formulae-Extraction-"
+    },
+    {
+        "base_model": "google/gemma-2b-it",
+        "training_technique": "sft",
+        "training_datasets": {
+            "microsoft/orca-math-word-problems-200k": 200000
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.001,
+        "epochs": "",
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [
+            "q_proj",
+            "o_proj",
+            "k_proj",
+            "v_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "datasets",
+            "sentence_transformers",
+            "bitsandbytes",
+            "peft",
+            "trl",
+            "accelerate",
+            "transformers"
+        ],
+        "model_size": 2,
+        "model_card_description": "The model is based on google/gemma-2b-it and uses supervised fine-tuning (SFT) technique. It is trained on microsoft/orca-math-word-problems-200k dataset with a 'pair' structure for text-generation tasks. The model employs LoRA for parameter-efficient fine-tuning and quantization using nf4 method. Mixed precision (fp16) and the optimizer paged_adamw_8bit are used during training.",
+        "application_scenarios": "text-generation, solving math word problems",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/Raghavan-B/FineTuningGemmaForMathProblems"
+    },
+    {
+        "base_model": "unsloth/Qwen2-VL-7B-Instruct",
+        "training_technique": "sft",
+        "training_datasets": {
+            "unsloth/LaTeX_OCR": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "LaTeX OCR",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "GPU = ..., Max memory = ... GB",
+        "library": [
+            "unsloth",
+            "torch",
+            "datasets",
+            "IPython",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model uses unsloth/Qwen2-VL-7B-Instruct as the base model trained using supervised fine-tuning (SFT). The training dataset is unsloth/LaTeX_OCR with no specified size. The dataset structure is a pair format with images and corresponding LaTeX text. The model is an Instruct model with quantization enabled, using PEFT for training. The model's size is approximately 7 billion parameters. The training utilizes AdamW optimizer with a linear learning rate scheduler. The learning rate is set to 0.0002 with a batch size of 2 and gradient accumulation steps of 4. The mixed precision setting and quantization method are not specified. Additional libraries used include unsloth, torch, datasets, IPython, transformers, and trl. The hardware used for training includes a GPU with certain specifications for memory. The model is trained for the task of LaTeX OCR.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/Pavansomisetty21/Qwen2-Vision-Finetuning-Unsloth---Maths-OCR-Formulae-Extraction-"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 9971
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "classification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 32,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": {
+            "fp16": 0,
+            "bf16": 1
+        },
+        "quantization_method": "int4",
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "torch",
+            "trl",
+            "transformers",
+            "datasets"
+        ],
+        "model_size": 8,
+        "model_card_description": "This is a fine-tuned Meta-Llama-3.1-8B model using supervised fine-tuning (SFT) technique primarily for classification tasks. The training dataset comprises the 'ad6398/nyu-dl-teach-maths-comp' dataset with around 9971 examples. The model uses 8-bit AdamW optimizer with linear scheduler and trained with mixed precision bf16 using 4-bit quantization. LoRA technique is employed with a rank of 64 and alpha of 64 without dropout, targeting several projection modules. Training and deployment libraries include Unsloth, PyTorch, trl, transformers and datasets. No specific hardware specifications mentioned. The model is optimized for efficient VRAM usage and faster inference enabling it to handle longer contexts effectively.",
+        "application_scenarios": "classification in mathematical context verification",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/kaushikmelch/Llama-finetuning-for-math-question-classification"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 1000000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "answer verification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": null,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "torch",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is built on the Meta-Llama-3.1-8B architecture with 8 billion parameters. It is trained using supervised fine-tuning (SFT) and PEFT techniques on the ad6398/nyu-dl-teach-maths-comp dataset containing 1,000,000 entries. Quantization is applied using int4 method to optimize performance. The model is designed for answer verification tasks in math grading scenarios.",
+        "application_scenarios": "Math answer verification",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/allan-jt/Llamathlete"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 100000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "mathematics problem scoring"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth"
+        ],
+        "model_size": 8,
+        "application_scenarios": "",
+        "dataset_details": {},
+        "model_card_description": "The model leverages the Meta-Llama-3.1-8B base family with 8 billion parameters. It is trained using supervised fine-tuning (SFT) and employs PEFT techniques like LoRA with rank stabilized LoRA. It aims to score mathematics problems based on given solutions for correctness. Quantization is utilized to optimize memory usage. Training involves datasets provided by ad6398/nyu-dl-teach-maths-comp, with a sample size of 100000 instances. The training process applies a cosine learning rate scheduler, using an adaptive optimizer, AdamW with 8-bit precision.",
+        "domain": "math",
+        "url": "https://github.com/DyanB/Llama-finetuning"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "2xT4 GPU",
+        "library": [
+            "datasets",
+            "huggingface_hub",
+            "transformers",
+            "trl",
+            "peft",
+            "bitsandbytes"
+        ],
+        "model_size": 7,
+        "model_card_description": "The model is a fine-tuned version of meta-llama/Llama-2-7b-chat-hf for mathematical problem-solving tasks. It is fine-tuned using supervised fine-tuning (sft) technique with PEFT and LoRA configurations. The model uses a dataset of math problems and aims to provide solutions to them. The training was conducted on 2xT4 GPUs over a period of approximately 2 hours and 49 minutes.",
+        "application_scenarios": "Mathematical problem-solving",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/devroopsaha744/math-Llama"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": "sft",
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": null
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": "math question correctness evaluation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": null,
+        "batch_size": 32,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_hf",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 64,
+        "lora_alpha": 128,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda",
+        "library": [
+            "torch",
+            "fastai",
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers",
+            "wandb"
+        ],
+        "model_size": 8,
+        "model_card_description": "This model is based on the Meta-Llama-3.1-8B and uses LoRA and PEFT techniques for supervised fine-tuning on the nyu-dl-teach-maths-comp dataset. The specific task it attempts to solve is evaluating the correctness of math questions. The model is quantized using INT4 to reduce memory usage. The training utilizes the CUDA hardware and several libraries like torch, fastai, and unsloth.",
+        "application_scenarios": "Math question correctness evaluation",
+        "dataset_details": {
+            "training": "ad6398/nyu-dl-teach-maths-comp",
+            "evaluation": null
+        },
+        "domain": "math",
+        "url": "https://github.com/DhruviPatel157/Finetuning-Llama-3.1-8B-for-Math-Problem-Solution"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "microsoft/orca-math-word-problems-200k": 20
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math problem solving"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 12,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": "",
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "Wqkv",
+            "out_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "GPU",
+        "library": [
+            "transformers",
+            "trl",
+            "peft",
+            "datasets"
+        ],
+        "model_size": "",
+        "model_card_description": "The model is trained to solve math word problems using the Microsoft/orca-math-word-problems-200k dataset. The model is finetuned using the phi-2 base model with supervised fine-tuning (SFT) and parameter-efficient fine-tuning (PEFT) techniques. The model uses mixed precision with fp16, and the quantization method employed is nf4. Training was performed on a GPU with LoRA configurations.",
+        "application_scenarios": "Math problem-solving",
+        "dataset_details": {
+            "training": "microsoft/orca-math-word-problems-200k"
+        },
+        "domain": "math",
+        "url": "https://github.com/zappy586/Phi-2-MATH"
+    },
+    {
+        "base_model": "unsloth/Phi-3-mini-4k-instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "0xZee/arxiv-math-Unsloth-tune-50k": 50000
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU = Tesla T4. Max memory = 15.781 GB.",
+        "library": [
+            "unsloth",
+            "torch",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "model_size": null,
+        "model_card_description": "This model card describes the fine-tuning of the 'unsloth/Phi-3-mini-4k-instruct' model on the dataset '0xZee/arxiv-math-Unsloth-tune-50k' for producing responses in mathematical contexts. The model leverages 4bit quantization and PEFT (LoRA technique) for optimized training and deployment. The training was performed on a Tesla T4 GPU, utilizing 'fp16' mixed precision.",
+        "application_scenarios": "Producing responses in mathematical contexts.",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/agkavin/llm-finetuning"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "rlhf"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math problem solving"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": 5e-06,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.1,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": null,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "vllm",
+            "datasets",
+            "transformers",
+            "trl"
+        ],
+        "model_size": 8,
+        "model_card_description": "This model, based on unsloth/DeepSeek-R1-Distill-Llama-8B, is fine-tuned using reinforcement learning with human feedback (RLHF) for solving math problems. It is implemented with LoRA for efficient fine-tuning and trained on a structured dataset with problem-solution pairs. The model employs a cosine scheduler, paged_adamw_8bit optimizer, and is intended to provide reasoning and answers in a specific XML format.",
+        "application_scenarios": "Emoji-based math problem solving",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/saadsohail05/DeepSeek-R1-Math-Emoji-Problem-Solver"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "rlhf"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "creative math problem solving",
+            "emoji-based reasoning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-06,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.1,
+        "mixed_precision": "",
+        "quantization_method": "int4",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": null,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "vllm",
+            "trl",
+            "huggingface_hub",
+            "datasets"
+        ],
+        "model_size": 8,
+        "model_card_description": "DeepSeek-R1-Distill-Llama-8B model is designed for creative math problem solving using emoji-based reasoning. Trained on specialized datasets, it leverages LoRA and RLHF techniques for enhanced performance in generating answers with structured reasoning. Model size is 8 billion parameters, deploying quantization for efficient inference.",
+        "application_scenarios": "Creative math problem solving, emoji-based reasoning.",
+        "dataset_details": null,
+        "domain": "math",
+        "url": "https://github.com/saadsohail05/DeepSeek-R1-Math-Emoji-Problem-Solver"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 200
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": [
+            "math assessment"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 32,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": null,
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "NVIDIA T4 or V100",
+        "library": [
+            "unsloth",
+            "transformers",
+            "trl",
+            "torch",
+            "datasets",
+            "wandb"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is based on the unsloth/Meta-Llama-3.1-8B, fine-tuned using supervised fine-tuning (sft) technique. The task involves assessing math question accuracy based on explanations. Using the ad6398/nyu-dl-teach-maths-comp dataset, which contains 200 samples, the model iterates with a learning rate of 0.0002, employing AdamW 8-bit optimizer, linear scheduler, and fp16 mixed precision. With 8 billion parameters, the model employs NVIDIA T4 or V100 hardware, adding LoRA for efficient training. Evaluations, results, and specifics like dropout and gradient steps are pertinent for understanding the model's functionality and potential applications.",
+        "application_scenarios": "math question accuracy checking",
+        "dataset_details": {
+            "training_set": "ad6398/nyu-dl-teach-maths-comp",
+            "training_size": 200,
+            "split": {
+                "train": 199,
+                "test": 1
+            }
+        },
+        "domain": "math",
+        "url": "https://github.com/kaushikmelch/Llama-finetuning-for-math-question-classification"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 100000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "accuracy checking"
+        ],
+        "evaluation": "",
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is based on the unsloth/Meta-Llama-3.1-8B and is trained using supervised fine-tuning (SFT) with PEFT techniques. It involves checking the accuracy of math problems and their solutions. The training dataset used is ad6398/nyu-dl-teach-maths-comp with a sample size of 100000. The model employs mixed precision fp16 and 4-bit quantization. Training parameters include a learning rate of 0.0001, 1 epoch, and a batch size of 2. Additional details include LoRA parameters, cosine scheduler, and adamw_8bit optimizer. The model size is approximately 8 billion parameters.",
+        "application_scenarios": "Accuracy checking for math problems and solutions.",
+        "dataset_details": "",
+        "domain": "math",
+        "url": "https://github.com/DyanB/Llama-finetuning"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 1000000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "text classification",
+            "evaluation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": null,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.001,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100, Ampere+",
+        "library": [
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "model_size": 8,
+        "model_card_description": "The model is a Meta-Llama-3.1-8B trained using SFT. It uses a dataset from NYU DL Teach Maths competition with 1 million entries for text classification and evaluation. The model is quantized using int4 precision and trained with PEFT. The training configurations include a learning rate of 1e-4, batch size of 8, gradient accumulation steps of 4, weight decay of 0.001, and using the adamw_8bit optimizer with linear scheduler. The hardware used includes Tesla T4, V100, and Ampere+ GPUs.",
+        "application_scenarios": "evaluation for math question correctness",
+        "dataset_details": {},
+        "domain": "math",
+        "url": "https://github.com/allan-jt/Llamathlete"
+    },
+
+    {
+        "base_model": "gpt2-xl",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "instruct-reflections/holdout-set/holdout-instruct-question-answer": null
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [
+            "text generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 0,
+        "lr": 1e-05,
+        "epochs": 3,
+        "batch_size": 32,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "bf16",
+        "quantization_method": "int8",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "CUDA",
+        "library": [
+            "transformers",
+            "torch",
+            "bitsandbytes",
+            "deepspeed"
+        ],
+        "model_size": 1.5,
+        "application_scenarios": "Generating therapist reflections for client responses in a therapeutic context.",
+        "dataset_details": {
+            "data_train_path": "../data/instruct-reflections/holdout-set/holdout-instruct-question-answer.csv",
+            "data_validation_path": "../data/instruct-reflections/holdout-set/holdout-instruct-question-answer.csv"
+        },
+        "model_card_description": "GPT-2 XL model fine-tuned for generating therapeutic reflections. This model rephrases client responses during therapy sessions into statements, aiding therapists in reflecting clients' words. It uses a supervised fine-tuning technique on a triplet dataset structure, leveraging mixed precision and quantization for efficient performance.",
+        "domain": "general",
+        "url": "https://github.com/andrewmbrown/transformer-fine-tune"
+    },
+    {
+        "base_model": "ai-forever/rugpt3small_based_on_gpt2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "parsed_data.json": 1150
+        },
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": "text generation",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "torch",
+            "pandas",
+            "numpy"
+        ],
+        "model_size": null,
+        "application_scenarios": null,
+        "dataset_details": null,
+        "model_card_description": null,
+        "domain": "general",
+        "url": "https://github.com/tmvfb/generalSVR-generator"
+    },
+    {
+        "base_model": "xlnet-base-cased",
+        "training_technique": "sft",
+        "training_datasets": {
+            "glue_qqp": ""
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": [
+            "qqp"
+        ],
+        "evaluation": {
+            "validation_qqp": ""
+        },
+        "quantization": 0,
+        "peft": 0,
+        "lr": 2e-05,
+        "epochs": 3,
+        "batch_size": 16,
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "datasets",
+            "transformers",
+            "huggingface_hub"
+        ],
+        "model_size": "",
+        "model_card_description": "The model is a supervised fine-tuned version of the xlnet-base-cased model for the QQP task using the GLUE QQP dataset. The training included hyperparameter tuning, and evaluation was validated using QQP validation dataset.",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "general",
+        "url": "https://github.com/vkk1710/Finetuning-Transfromers-using-Hugging-Face"
+    },
+    {
+        "base_model": "GPTNeo",
+        "training_technique": [
+            "cpt"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": "",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 256,
+        "gradient_accumulation_steps": null,
+        "optimizer": "adam",
+        "scheduler": "cosine",
+        "weight_decay": 0,
+        "mixed_precision": "bf16",
+        "quantization_method": "",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "TPU",
+        "library": [
+            "tensorflow"
+        ],
+        "model_size": null,
+        "application_scenarios": "",
+        "dataset_details": {},
+        "model_card_description": "The model card details the process of training a GPTNeo model using continual pre-training (cpt) on a dataset of General Assembly resolutions. The training utilizes a learning rate of 0.0002 with the Adam optimizer and cosine learning rate scheduler. The model is trained on a TPU with mixed precision (bf16). The overall goal is to enhance the base GPTNeo model's capabilities, particularly for tasks involving processing and understanding legislative documents.",
+        "domain": "general",
+        "url": "https://github.com/naxe-de/UNxml_GPT-neo"
+    },
+    {
+        "base_model": "google/flan-t5-base",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "text2sql",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 0.0001,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "datasets",
+            "evaluate"
+        ],
+        "model_size": "",
+        "model_card_description": "",
+        "application_scenarios": "",
+        "dataset_details": {},
+        "domain": "general",
+        "url": "https://github.com/owaisahmadlone/SQL-LLM"
+    }
+]

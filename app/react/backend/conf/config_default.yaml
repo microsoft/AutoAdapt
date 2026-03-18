@@ -1,0 +1,207 @@
+################################################################################
+# Configuration File Template for AutoAdapt Project                            #
+#                                                                              #
+# Description:                                                                 #
+# This file serves as a template for configuring the AutoAdapt application     #
+# Users should modify the values below according to their project-specific     # 
+# requirements.                                                                #
+#                                                                              #
+# Note:                                                                        #
+# - Use absolute paths where applicable.                                       #
+# - Ensure all referenced paths and resources exist before running the system. #
+# - Maintain consistent formatting to prevent parsing errors.                  #
+################################################################################
+
+# General configuration
+general:
+  # Path to the main repository directory
+  # Replace with the path to your local or remote AutoAdapt project
+  project_path: "<INSERT PROJECT PATH>"
+  # E.g. /project_path: /home/user/workspace/AutoAdapt/app/sample
+
+  # task description
+  task_description: "Question Answering"
+
+  # domain description, E.g 'math', 'finance', 'healthcare'.
+  domain: "general"
+
+  # Path to the directory where the output files will be saved and used as the workspace for auto-adaptation
+  workspace_path: ${general.project_path}/workspace
+
+  # Path to saved model outputs
+  output_path: ${general.project_path}/outputs
+  
+  # Path to log
+  logs_path: ${general.output_path}/logs
+
+  # Path to cache directory
+  cache_path: ${general.output_path}/cache
+
+  # debug mode
+  debug: false
+
+  # save model
+  save_model: true
+
+  # gpu
+  # Set to true if you want to use GPU for training and inference
+  use_gpu: true
+
+  hf_access_token: ${oc.env:HF_ACCESS_TOKEN,}
+
+  acg_graph_path: ""
+  
+
+agent:
+  # Path to the directory where the agent's data will be stored
+  # Replace with the path to the model database path
+  models_data_database_path: ${general.project_path}/../data/models_data_database
+
+data:
+  # Path to the directory containing the user data
+  dataset_name_or_path: ${general.project_path}/data/train.csv
+
+  # Path to the test dataset
+  test_dataset_name_or_path: ${general.project_path}/data/test.csv
+
+  # Format of dataset
+  # Supported formats: "json", "csv", "parquet", "hf_dataset"
+  dataset_format: "csv"
+
+  # user task
+  user_task: "Train an LLM-based model to answer questions based on the provided dataset."
+
+  # user preference file
+  user_preference_file: ${general.project_path}/conf/user_preference.md
+
+  # Train, validation and test splits
+  # Note that these splits should be defined in the dataset
+  dataset_train_split: "train"
+  dataset_eval_split: "validation"
+  dataset_test_split: "test"
+
+  # The ratio of the dataset to be used for testing
+  test_ratio: 0.2
+
+  # The ratio of the dataset to be used for validation
+  validation_ratio: 0.1
+
+  # Name of the column in the dataset that contains the input prompt
+  input_column: "question"
+
+  # Name of the column in the dataset that contains the ground truth answer for input prompt
+  response_column: "answer"
+
+  # Name of the column in the dataset that contains the rejected answer for input prompt, for DPO
+  rejected_column: "rejected"
+  
+  # Whether to use the dataset for evaluation
+  eval_strategy: "no"
+  # eval_strategy: "epoch"
+
+  # Seed for the split
+  seed: 42
+
+llm:
+  api_type: "azure" #azure OR openai
+
+  managed_identity: "<INSERT MANAGED IDENTITY IF APPLICABLE>"
+
+  # LLM API for GPT-4 or the other models
+  llm_api_base: "<INSERT LLM API BASE URL>"
+  llm_api_version: "<INSERT LLM API VERSION>"
+
+  embedding_api_base: "<INSERT EMBEDDING API BASE URL>"
+  embedding_api_version: "<INSERT LLM API VERSION>"
+
+  # OpenAI API Key for authentication
+  # IMPORTANT: Set this via environment variable API_KEY
+  api_key: ${oc.env:API_KEY,}
+
+  deployment_name: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+  model: "gpt-4.1-mini"  # gpt-4o, gpt-4.1, gpt-4.1-mini
+
+  # reasoning models
+  reasoning_deployment_name: "o1"  # o1, o4-mini
+  reasoning_model: "o1"  # o1, o4-mini
+
+  api_key: ${oc.env:API_KEY,}
+
+plan:
+  # planning strategy for the agent
+  planning_strategy: "auto"  # auto, manual, none
+
+  # round of debate
+  round_debate: 2
+
+hpo:
+  # Number of trials for hyperparameter optimization
+  n_trials: 5
+
+  # seed for HPO Sampler
+  seed: 42
+
+  # coreset
+  coreset_train_ratio: 0.01
+  coreset_val_ratio: 0.01
+
+  # Metric to optimize during hyperparameter optimization
+  # hpo_metric: "bleu"
+  hpo_metric: "trained_model_accuracy"
+  hpo_metric_desc: "higher the better"
+
+  # Metric Column Name
+  hpo_metric_column_name: "trained_model_accuracy"
+  sampler: "llm_gp"
+  # sampler: "auto"
+
+  min_exploration_before_gp: 3
+  use_default_params_to_bootstrap: true
+  model_topk: 1
+
+
+evaluation:
+  # Whether to enable evaluation during hyperparameter optimization
+  enable: true
+  eval_func: "evaluate"
+
+  # Evaluation metric for hyperparameter optimization
+  metrics:
+    #- bleu
+    - trained_model_accuracy
+
+  # Whether to use LLM for evaluation
+  use_llm: True
+
+  # Whether to compare with base LLM
+  # If set to True, the evaluation will compare the model's performance with a base LLM
+  base_llm_comparison: False
+
+rag_data:
+  # CSV containing the raw knowledge documents to be ingested into the RAG system
+  documents_path: "<INSERT PATH TO DOCUMENTS CSV>"  
+
+  # Column with the text to ingest
+  documents_column: "<INSERT DOCUMENTS COLUMN NAME>"    
+
+  # Path to the test dataset for evaluation of the RAG system         
+  test_dataset: "<INSERT PATH TO TEST DATASET>" 
+
+  # Column with the test prompts for evaluation of the RAG system
+  test_input_column: "<INSERT TEST INPUT PROMPT COLUMN NAME>"  
+
+  # Column with ground truth answers for evaluation of the RAG system      
+  test_output_column: "<INSERT TEST OUTPUT COLUMN NAME>"    
+
+  # Format of the test dataset - can be "hf_dataset", "json", "csv", or "jsonl"
+  test_dataset_format: "<INSERT TEST DATASET FORMAT>"
+
+  # Name of the collection to be created in the Chroma database for storing the ingested documents  
+  collection_name: "<INSERT COLLECTION NAME>"
+
+  # Path to create the Chroma database for the RAG system
+  chroma_db_path: "<INSERT PATH TO CREATE CHROMA DATABASE>"
+
+serpapi:
+  # IMPORTANT: Set this via environment variable SERPAPI_KEY
+  api_key: ${oc.env:SERPAPI_KEY,}

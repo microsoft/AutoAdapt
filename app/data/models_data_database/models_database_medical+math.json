@@ -1,0 +1,3914 @@
+[
+    {
+        "base_model": "google/gemma-2b",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": null,
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": 10,
+        "batch_size": 12,
+        "gradient_accumulation_steps": 8,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "safetensors",
+            "peft"
+        ],
+        "domain": "orca-math"
+    },
+    {
+        "base_model": "unsloth/gemma-2-9b",
+        "training_technique": "sft",
+        "training_datasets": {
+            "yahma/alpaca-cleaned": 0
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 0,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": [
+            "fp16",
+            "bf16"
+        ],
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": 0,
+        "training_hardware": "Tesla T4, V100, Bfloat16 for Ampere+",
+        "library": [
+            "unsloth",
+            "transformers",
+            "datasets",
+            "peft",
+            "bitsandbytes",
+            "accelerate",
+            "trl",
+            "huggingface_hub",
+            "hf_transfer"
+        ],
+        "domain": "general"
+    },
+    {
+        "base_model": "unsloth/Llama-3.2-3B-Instruct",
+        "training_technique": "sft",
+        "training_datasets": {
+            "mlabonne/FineTome-100k": 100000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": null,
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "datasets",
+            "transformers",
+            "trl",
+            "peft"
+        ],
+        "domain": "general"
+    },
+    {
+        "base_model": "unsloth/Qwen2.5-7B",
+        "training_technique": "sft",
+        "training_datasets": {
+            "yahma/alpaca-cleaned": 0
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": "",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 0,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": 0,
+        "training_hardware": "",
+        "library": [
+            "bitsandbytes",
+            "accelerate",
+            "xformers",
+            "peft",
+            "trl",
+            "triton",
+            "torch",
+            "datasets",
+            "huggingface_hub",
+            "hf_transfer",
+            "unsloth"
+        ],
+        "domain": "general"
+    },
+    {
+        "base_model": "unsloth/gemma-3-4b-it",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "mlabonne/FineTome-100k": 100000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": null,
+        "quantization_method": "int4",
+        "lora_r": 8,
+        "lora_alpha": 8,
+        "lora_dropout": 0,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": "GPU: NVIDIA A100",
+        "library": [
+            "unsloth",
+            "transformers",
+            "datasets",
+            "trl"
+        ],
+        "domain": "general"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "yahma/alpaca-cleaned": ""
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [
+            "sequence-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "Tesla T4, V100, or Ampere+",
+        "library": [
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "domain": "general"
+    },
+    {
+        "base_model": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "philschmid/guanaco-sharegpt-style": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100, Ampere+",
+        "library": [
+            "unsloth",
+            "bitsandbytes",
+            "accelerate",
+            "xformers",
+            "peft",
+            "trl",
+            "triton",
+            "datasets",
+            "huggingface_hub",
+            "hf_transfer",
+            "sentencepiece",
+            "protobuf"
+        ],
+        "domain": "general"
+    },
+    {
+        "base_model": "unsloth/Phi-4",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "mlabonne/FineTome-100k": 100000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": [
+            "fp16",
+            "bf16"
+        ],
+        "quantization_method": null,
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "CUDA GPU",
+        "library": [
+            "unsloth",
+            "datasets",
+            "transformers",
+            "trl"
+        ],
+        "domain": "general"
+    },
+    {
+        "base_model": "mistralai/Mistral-7B-v0.1",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "TIGER-Lab/MathInstruct": 4500
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "CAUSAL_LM"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 2.5e-05,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "lm_head"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "trl",
+            "accelerate",
+            "torch",
+            "bitsandbytes",
+            "peft",
+            "datasets",
+            "huggingface_hub"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Qwen2-VL-7B-Instruct",
+        "training_technique": "sft",
+        "training_datasets": {
+            "unsloth/LaTeX_OCR": ""
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "OCR",
+            "Text Generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": null,
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": "GPU = <GPU name>. Max memory = <max memory> GB.",
+        "library": [
+            "unsloth",
+            "torch",
+            "datasets",
+            "transformers",
+            "trl"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "google/gemma-2b",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": 10,
+        "batch_size": 12,
+        "gradient_accumulation_steps": 0,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "peft"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "Magpie-Align/Magpie-Reasoning-V2-250K-CoT-Deepseek-R1-Llama-70B": 250000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "mathematical reasoning",
+            "problem-solving",
+            "proof techniques"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 1e-05,
+        "epochs": 2,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "datasets",
+            "torch",
+            "trl",
+            "transformers"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "openlm-research/open_llama_3b_v2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "qwedsacf/grade-school-math-instructions": 93544
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "CAUSAL_LM",
+        "evaluation": {
+            "loss": 129
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 1e-05,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_hf",
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 8,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "transformers",
+            "datasets",
+            "bitsandbytes",
+            "peft",
+            "trl",
+            "mlflow"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/tinyllama-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "question answering"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 2e-05,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.1,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "transformers",
+            "trl"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "siddanshchawla/syn_math_solution_v3": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "arithmetic solving"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 8,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0.05,
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": {},
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "google/gemma-2-9b-it",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "openai/gsm8k": 750
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [],
+        "domain": "math"
+    },
+    {
+        "base_model": "allenai/OLMo-1B-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "train.jsonl": 8000,
+            "test.jsonl": 2000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": 1e-05,
+        "epochs": 2,
+        "batch_size": 4,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": null,
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "all-linear"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "transformers",
+            "datasets",
+            "evaluate",
+            "peft",
+            "einops"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {
+            "utkarshpophli/mathematics_dataset": 20
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": {},
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "decapoda-research/llama-7b-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "gsmhardv2.jsonl": 0,
+            "train.jsonl": 0
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math word problem solving",
+            "conversation"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "bf16",
+        "quantization_method": "",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": "device_map:{\"\": 0}",
+        "library": [
+            "bitsandbytes",
+            "transformers",
+            "peft",
+            "accelerate",
+            "gradio",
+            "sentencepiece"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "deepseek-ai/deepseek-math-7b-base",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "unicode-dataset/emoji_math_dataset_unicode": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "Math Meme Correction"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 15,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda if available",
+        "library": [
+            "transformers",
+            "datasets",
+            "peft",
+            "bitsandbytes",
+            "accelerate",
+            "huggingface_hub"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "meta-math/MetaMathQA": 10000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math problem solving"
+        ],
+        "evaluation": {
+            "rouge": {
+                "rouge1": 0.325,
+                "rouge2": 0.128,
+                "rougeL": 0.295,
+                "rougeLsum": 0.3
+            }
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "dense"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "bitsandbytes",
+            "transformers",
+            "peft",
+            "accelerate",
+            "datasets",
+            "scipy",
+            "einops",
+            "evaluate",
+            "trl",
+            "rouge_score"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": "sft",
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 3000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "Text Classification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 32,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100, Ampere+",
+        "library": [
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers",
+            "wandb"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 1000000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "text_classification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": null,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.001,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100, Bfloat16 for Ampere+",
+        "library": [
+            "unsloth",
+            "trl",
+            "transformers"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 100000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "Verification of mathematical problems and solutions"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.01,
+        "mixed_precision": "bf16",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "torch",
+            "datasets"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "microsoft/orca-math-word-problems-200k": 40000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math problem solving"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 12,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "Wqkv",
+            "out_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "bitsandbytes",
+            "datasets",
+            "trl",
+            "einops",
+            "huggingface_hub",
+            "accelerate",
+            "peft",
+            "nvidia-ml-py3"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "google/gemma-2b-it",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "microsoft/orca-math-word-problems-200k": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.001,
+        "epochs": null,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8.0,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [
+            "q_proj",
+            "o_proj",
+            "k_proj",
+            "v_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "datasets",
+            "sentence_transformers",
+            "bitsandbytes",
+            "peft",
+            "trl",
+            "accelerate",
+            "transformers",
+            "huggingface_hub"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": 9015
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "solution verification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0004,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 6,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "datasets",
+            "transformers",
+            "trl"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "microsoft/phi-1_5",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "aqua_rat": 500,
+            "teacher_llm_dataset": 2000
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 2,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "",
+        "scheduler": "cosine",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "accelerate",
+            "transformers",
+            "einops",
+            "datasets",
+            "peft",
+            "bitsandbytes",
+            "evaluate"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/gemma-2-2b-bnb-4bit",
+        "training_technique": [
+            "sft",
+            "cpt"
+        ],
+        "training_datasets": {
+            "beomi/KoAlpaca-v1.1a": 0,
+            "Envy1025/mathdata": 0
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "NLP"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.0,
+        "mixed_precision": "fp16",
+        "quantization_method": "q4_k_m",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "embed_tokens"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100",
+        "library": [
+            "huggingface_hub",
+            "unsloth",
+            "torch",
+            "datasets",
+            "transformers",
+            "pandas"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {
+            "datafreak/MATH-Llama2-10k": 10000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "NLP tasks",
+        "evaluation": "",
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "2xT4 GPU",
+        "library": [
+            "datasets",
+            "huggingface_hub",
+            "transformers",
+            "torch",
+            "peft",
+            "trl"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": "sft",
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": ""
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "math reasoning",
+            "answer verification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": "",
+        "batch_size": 4,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_hf",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": [
+            "fp16",
+            "bf16"
+        ],
+        "quantization_method": "",
+        "lora_r": 64,
+        "lora_alpha": 128,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "fastai",
+            "unsloth",
+            "datasets",
+            "wandb",
+            "trl",
+            "transformers"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Phi-3-mini-4k-instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "0xZee/arxiv-math-Unsloth-tune-50k": 50000
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "NVIDIA GPU",
+        "library": [
+            "unsloth",
+            "torch",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/gemma-2-9b-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "AI-MO/NuminaMath-CoT": 100000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "math"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 5e-05,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "int4",
+        "lora_r": 4,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU (A100)",
+        "library": [
+            "transformers",
+            "trl",
+            "huggingface_hub",
+            "peft",
+            "unsloth"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "decapoda-research/llama-7b-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ASDiv_clean_formatted": 2305
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "text generation"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 1,
+        "lr": "",
+        "epochs": "",
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "bf16",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "GPU",
+        "library": [
+            "bitsandbytes",
+            "transformers",
+            "accelerate",
+            "gradio",
+            "sentencepiece",
+            "peft"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "unsloth/Meta-Llama-3.1-8B",
+        "training_technique": "sft",
+        "training_datasets": {
+            "ad6398/nyu-dl-teach-maths-comp": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "Verification of mathematical correctness",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 2,
+        "optimizer": "adamw_8bit",
+        "scheduler": "cosine_with_restarts",
+        "weight_decay": 0.001,
+        "mixed_precision": "fp16",
+        "quantization_method": null,
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100, Ampere+",
+        "library": [
+            "unsloth",
+            "torch",
+            "trl",
+            "transformers"
+        ],
+        "domain": "math"
+    },
+    {
+        "base_model": "ybelkada/falcon-7b-sharded-bf16",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "mental health conversational",
+            "question answering"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "query_key_value",
+            "dense",
+            "dense_h_to_4h",
+            "dense_4h_to_h"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda:0",
+        "library": [
+            "trl",
+            "transformers",
+            "accelerate",
+            "peft",
+            "datasets",
+            "bitsandbytes",
+            "einops",
+            "wandb"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/gemma-1.1-7b-it-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "packaging",
+            "ninja",
+            "einops",
+            "flash-attn",
+            "xformers",
+            "trl",
+            "peft",
+            "accelerate",
+            "bitsandbytes",
+            "unsloth"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "mistralai/Mistral-7B-v0.1",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "CAUSAL_LM",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.00025,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "nf4",
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "lm_head"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "bitsandbytes",
+            "transformers",
+            "peft",
+            "accelerate",
+            "datasets",
+            "scipy",
+            "ipywidgets",
+            "matplotlib",
+            "wandb"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "medical-o1-reasoning-SFT": 500
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "clinical reasoning",
+            "diagnostics",
+            "treatment planning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "bf16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "trl",
+            "torch",
+            "huggingface_hub",
+            "transformers",
+            "datasets",
+            "wandb"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "bert-base-uncased",
+        "training_technique": [
+            "cpt",
+            "sft"
+        ],
+        "training_datasets": {
+            "amlh_coursework_annotated.csv": 790
+        },
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "NER",
+            "MLM"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 3e-05,
+        "epochs": 3,
+        "batch_size": 8,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "torch",
+            "tqdm"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "AzureChatOpenAI",
+        "training_technique": [],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": [
+            "Summarization"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "deepeval",
+            "langchain",
+            "nltk"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "mistralai/Mistral-7B-Instruct-v0.1",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "har1/MTS_Dialogue-Clinical_Note": null
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "text-generation"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "constant",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "accelerate",
+            "peft",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/llama-3-8b_Instruct-bnb-4bit",
+        "training_technique": "sft",
+        "training_datasets": {
+            "Shekswess/medical_llama3_instruct_dataset_short": 2000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "causal language modeling"
+        ],
+        "evaluation": {
+            "BLEU": 0.67,
+            "ROUGE": {
+                "rouge1": 0.42,
+                "rouge2": 0.27,
+                "rougeL": 0.38
+            },
+            "BERTScore": {
+                "Precision": 0.87,
+                "Recall": 0.85,
+                "F1": 0.86
+            }
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "transformer.h.0.attn.c_attn",
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "NVIDIA A100 GPU",
+        "library": [
+            "transformers",
+            "unsloth"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "gpt-3.5-turbo-0125",
+        "training_technique": "sft",
+        "training_datasets": {
+            "grouped_data": 110
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": "medical specialty classification",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": {},
+        "epochs": 1,
+        "batch_size": {},
+        "gradient_accumulation_steps": {},
+        "optimizer": {},
+        "scheduler": "",
+        "weight_decay": {},
+        "mixed_precision": {},
+        "quantization_method": {},
+        "lora_r": {},
+        "lora_alpha": {},
+        "lora_dropout": {},
+        "target_modules": {},
+        "dpo_beta": {},
+        "training_hardware": {},
+        "library": [
+            "numpy",
+            "pandas",
+            "matplotlib",
+            "tiktoken",
+            "openai"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "aboonaji/llama2finetune-v2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "aboonaji/wiki_medical_terms_llam2_format": null
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "text-generation",
+        "evaluation": null,
+        "quantization": 1,
+        "peft": 1,
+        "lr": null,
+        "epochs": null,
+        "batch_size": 4,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "accelerate==0.21.0",
+            "peft==0.4.0",
+            "bitsandbytes==0.40.2",
+            "transformers==4.31.0",
+            "trl==0.4.7",
+            "huggingface_hub"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "OpenBioLLM-Llama3-8B",
+        "training_technique": [],
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "nf4",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "llama_cpp_python",
+            "huggingface_hub"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "EleutherAI/pythia-70m",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "train_samples.csv": 100
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": "CASUAL_LM",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 50,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "constant",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "lm_head"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "tqdm",
+            "pandas",
+            "torch"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "openai/whisper-base",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "transcribe"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 0,
+        "lr": 1e-05,
+        "epochs": "",
+        "batch_size": 16,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "fp16",
+        "quantization_method": "int16",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "sklearn",
+            "datasets",
+            "transformers",
+            "evaluate",
+            "torch",
+            "ctranslate2",
+            "tokenizers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": "sft",
+        "training_datasets": {
+            "sid6i7/patient-doctor": 3000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 4e-05,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "constant",
+        "weight_decay": 0.001,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 64,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl",
+            "tensorboard",
+            "huggingface_hub",
+            "xformers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "google/paligemma2-3b-pt-448",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": "conditional generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 1e-06,
+        "epochs": 50,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_hf",
+        "scheduler": "",
+        "weight_decay": 1e-06,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [
+            "q_proj",
+            "o_proj",
+            "k_proj",
+            "v_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "transformers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "gpt-3.5-turbo",
+        "training_technique": "rag",
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "numpy",
+            "pandas",
+            "openai"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "gpt-3.5-turbo",
+        "training_technique": "sft",
+        "training_datasets": {
+            "medical_reports": 240
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "classification",
+        "evaluation": "",
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": 1,
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "pandas",
+            "tiktoken",
+            "json",
+            "openai"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/Phi-3.5-mini-instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "medical_correctness"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": "int4",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "unsloth",
+            "torch",
+            "transformers",
+            "openai",
+            "deepeval"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "gpt-4-vision-preview",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "quiz4.xlsx": 16
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": [
+            "image description",
+            "symptom analysis"
+        ],
+        "evaluation": "",
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": "",
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "openai",
+            "pandas",
+            "base64",
+            "requests",
+            "dotenv",
+            "json",
+            "seaborn",
+            "matplotlib",
+            "networkx"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "HuggingFaceH4/zephyr-7b-beta",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "tarudesu/ViHealthQA": 99
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": [
+            "Question Answering"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 2,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers",
+            "datasets",
+            "bitsandbytes",
+            "peft",
+            "accelerate",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "gpt2",
+        "training_technique": "sft",
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 2200
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 2e-05,
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "datasets",
+            "transformers",
+            "torch"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "VQA": 15000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 4,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 16,
+        "optimizer": "adamw_torch_fused",
+        "scheduler": "linear",
+        "weight_decay": null,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "trl",
+            "datasets",
+            "bitsandbytes",
+            "peft",
+            "qwen-vl-utils",
+            "wandb",
+            "accelerate"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "command-nightly",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "information extraction"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "cohere",
+            "google.colab",
+            "json"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "deepseek-ai/Deepseek-R1-Distill-Llama-8B",
+        "training_technique": "sft",
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 100
+        },
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": "medical reasoning",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "huggingface_hub",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "bert-base-uncased",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "Reddit_z_patient_train": null
+        },
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "fine-tuning"
+        ],
+        "evaluation": {
+            "perplexity": null
+        },
+        "quantization": 0,
+        "peft": 0,
+        "lr": 5e-05,
+        "epochs": 4,
+        "batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "AdamW",
+        "scheduler": "linear",
+        "weight_decay": 0.0,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "transformers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "ruslanmv/ai-medical-chatbot": 4000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "transformers",
+            "datasets",
+            "peft",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "yahma/alpaca-cleaned": null,
+            "prsdm/MedQuad-phi2-1k": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "CAUSAL_LM"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.001,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "dense",
+            "fc1",
+            "fc2"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "datasets",
+            "transformers",
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "wandb",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-chat-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "lavita/ChatDoctor-HealthCareMagic-100k": 1000
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "medical question answering"
+        ],
+        "evaluation": {
+            "rouge": 0.0
+        },
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 1,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 64,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "up_proj",
+            "o_proj",
+            "k_proj",
+            "down_proj",
+            "gate_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda:0",
+        "library": [
+            "torch",
+            "transformers",
+            "datasets",
+            "huggingface_hub",
+            "peft",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "NousResearch/Llama-2-7b-chat-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 5,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Llama-8B-unsloth-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "Medical-o1-reasoning-SFT": 500,
+            "lighteval-MATH": 500
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "Clinical Reasoning",
+            "Diagnostics",
+            "Treatment Planning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": "",
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "GPU = [Model: NVIDIA, Max memory = GPU memory in GB]",
+        "library": [
+            "huggingface_hub",
+            "wandb",
+            "unsloth",
+            "torch",
+            "transformers",
+            "datasets",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "microsoft/phi-2",
+        "training_technique": [
+            "sft",
+            "rag"
+        ],
+        "training_datasets": {
+            "medquad.csv": 5126
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "question-answering"
+        ],
+        "evaluation": {
+            "faithfulness": null,
+            "answer_relevancy": null
+        },
+        "quantization": 1,
+        "peft": 0,
+        "lr": 2e-05,
+        "epochs": 2,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "constant",
+        "weight_decay": 0.01,
+        "mixed_precision": null,
+        "quantization_method": "nf4",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": "CPU",
+        "library": [
+            "torch",
+            "transformers",
+            "datasets",
+            "faiss",
+            "numpy",
+            "pandas",
+            "seaborn",
+            "matplotlib",
+            "accelerate",
+            "langchain",
+            "pinecone"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/llama-3-8b-bnb-4bit",
+        "training_technique": "sft",
+        "training_datasets": {
+            "lighteval/med_dialog": null
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "symptom understanding",
+            "health concerns",
+            "symptoms diagnosis",
+            "medical advice",
+            "dietary suggestions"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": null,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Gpu 1 - full utilization, vram nearly 7gb, temperature 60 to 70 C, power >220W",
+        "library": [
+            "unsloth",
+            "trl",
+            "transformers",
+            "datasets",
+            "torch"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "meta-textgeneration-llama-2-7b",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": null,
+        "instruct": 0,
+        "task": "",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": 5,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": "ml.g5.2xlarge",
+        "library": [
+            "sagemaker",
+            "datasets"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 500
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "clinical reasoning",
+            "diagnostics",
+            "treatment planning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 3,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda",
+        "library": [
+            "unsloth",
+            "torch",
+            "trl",
+            "huggingface_hub",
+            "transformers",
+            "datasets",
+            "wandb"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-chat-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "thesis_questions_train.csv": 780,
+            "Abirate/english_quotes": 250,
+            "thesis_questions_test.csv": 195,
+            "train.csv": 250
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 0,
+        "task": "",
+        "evaluation": "",
+        "quantization": 1,
+        "peft": 1,
+        "lr": 2e-05,
+        "epochs": 4,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 2,
+        "optimizer": "",
+        "scheduler": "constant",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 64,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "cuda:0",
+        "library": [
+            "transformers",
+            "peft",
+            "bitsandbytes",
+            "huggingface_hub",
+            "langchain",
+            "datasets",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "Salesforce/blip-vqa-base",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "flaviagiammarino/path-vqa": 10000
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [
+            "Question Answering"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 5e-05,
+        "epochs": 90,
+        "batch_size": 64,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "cuda",
+        "library": [
+            "transformers",
+            "datasets",
+            "torch"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "Clinical-AI-Apollo/Medical-NER",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "token-classification",
+            "NER"
+        ],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": "",
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "transformers",
+            "nltk",
+            "datasets",
+            "sklearn",
+            "accelerate",
+            "numba",
+            "pynvml",
+            "seaborn",
+            "evaluate"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+        "training_technique": "sft",
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 4400
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "CAUSAL_LM",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 3e-05,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "transformers",
+            "datasets",
+            "torch",
+            "accelerate",
+            "huggingface_hub",
+            "bitsandbytes",
+            "peft"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 100
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "clinical reasoning",
+            "diagnostics",
+            "treatment planning"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "T4",
+        "library": [
+            "unsloth",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "chat-bison",
+        "training_technique": "sft",
+        "training_datasets": {},
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "Conversation analysis",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": null,
+        "library": [
+            "google.generativeai"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "tiiuae/falcon-7b",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "medical_llm_model_dataset": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": "CAUSAL_LM",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 2,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_8bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "query_key_value"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "cuda:0",
+        "library": [
+            "bitsandbytes",
+            "transformers",
+            "datasets",
+            "accelerate",
+            "loralib",
+            "einops",
+            "xformers",
+            "peft",
+            "huggingface_hub"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "training_technique": "sft",
+        "training_datasets": {
+            "ruslanmv/ai-medical-chatbot": 1000
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": [
+            "text-generation",
+            "question-answering"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 1,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "GPU",
+        "library": [
+            "datasets",
+            "transformers",
+            "peft",
+            "trl"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "alecocc/mistral-8b-SFT-medqa-graph-cot",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "SyntheticMedicalQA-4336": 4336
+        },
+        "dataset_structure": "pair",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0001,
+        "epochs": 3,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 16,
+        "optimizer": "adamw_torch",
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "",
+        "quantization_method": "int8",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.1,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "bitsandbytes",
+            "peft",
+            "accelerate",
+            "datasets",
+            "transformers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "microsoft/deberta-v3-small",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "openlifescienceai/medmcqa": 29901
+        },
+        "dataset_structure": "qa_choice",
+        "instruct": 1,
+        "task": [
+            "sequence classification"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0003,
+        "epochs": 3,
+        "batch_size": 8,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": 0.01,
+        "mixed_precision": "bf16",
+        "quantization_method": "nf4",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "torch",
+            "transformers",
+            "wandb",
+            "peft",
+            "evaluate",
+            "datasets"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "aboonaji/llama2finetune-v2",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "aboonaji/wiki_medical_terms_llam2_format": 0
+        },
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": "text-generation",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 10,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 1,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": 0.001,
+        "mixed_precision": "",
+        "quantization_method": "nf4",
+        "lora_r": 64.0,
+        "lora_alpha": 16.0,
+        "lora_dropout": 0.1,
+        "target_modules": [],
+        "dpo_beta": 0,
+        "training_hardware": {},
+        "library": [
+            "accelerate",
+            "peft",
+            "bitsandbytes",
+            "transformers",
+            "trl",
+            "huggingface_hub"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "distilbert-base-uncased",
+        "training_technique": "sft",
+        "training_datasets": {
+            "pubmed.csv": 7500
+        },
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": [
+            "multi-label classification"
+        ],
+        "evaluation": {
+            "Hamming Score": 0.812,
+            "Hamming Loss": 0.116
+        },
+        "quantization": 0,
+        "peft": 0,
+        "lr": 1e-05,
+        "epochs": 6,
+        "batch_size": 4,
+        "gradient_accumulation_steps": "",
+        "optimizer": "Adam",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": "",
+        "dpo_beta": "",
+        "training_hardware": "cuda",
+        "library": [
+            "numpy",
+            "pandas",
+            "tqdm",
+            "sklearn",
+            "transformers",
+            "torch"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "Salesforce/blip-image-captioning-base",
+        "training_technique": "sft",
+        "training_datasets": {
+            "roco-dataset": 15
+        },
+        "dataset_structure": "text",
+        "instruct": 0,
+        "task": "image captioning",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": 5e-05,
+        "epochs": 5,
+        "batch_size": 2,
+        "gradient_accumulation_steps": null,
+        "optimizer": "AdamW",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": null,
+        "dpo_beta": null,
+        "training_hardware": "cuda",
+        "library": [
+            "datasets",
+            "transformers",
+            "torch",
+            "albumentations",
+            "nltk",
+            "cv2",
+            "json",
+            "PIL",
+            "requests",
+            "matplotlib",
+            "shutil",
+            "gradio"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/SmolLM2-135M-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "medical_llama3_instruct_dataset_short": 0
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 2,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "",
+        "lora_r": 16.0,
+        "lora_alpha": 16.0,
+        "lora_dropout": 0.0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "GPU = Tesla T4",
+        "library": [
+            "unsloth",
+            "torch",
+            "datasets",
+            "trl",
+            "transformers"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "berkeley-nest/Starling-LM-7B-alpha",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "nlpie/Llama2-MedTuned-Instructions": null
+        },
+        "dataset_structure": "pair",
+        "instruct": 1,
+        "task": [
+            "causal_lm"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 2,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "paged_adamw_32bit",
+        "scheduler": "cosine",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "nf4",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "Multiple GPUs",
+        "library": [
+            "transformers",
+            "bitsandbytes",
+            "accelerate",
+            "datasets",
+            "peft",
+            "trl",
+            "torch"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "meta-textgeneration-llama-2-7b",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": 5,
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "ml.g5.2xlarge",
+        "library": [
+            "sagemaker",
+            "datasets",
+            "boto3"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-unsloth-bnb-4bit",
+        "training_technique": "sft",
+        "training_datasets": {
+            "FreedomIntelligence/medical-o1-reasoning-SFT": 700
+        },
+        "dataset_structure": "text",
+        "instruct": 1,
+        "task": "",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": "",
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": "",
+        "training_hardware": "",
+        "library": [
+            "unsloth",
+            "huggingface_hub",
+            "datasets",
+            "trl",
+            "transformers",
+            "wandb"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "meta-textgeneration-llama-2-7b",
+        "training_technique": "sft",
+        "training_datasets": {
+            "medical": null
+        },
+        "dataset_structure": "",
+        "instruct": 0,
+        "task": "",
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": "",
+        "epochs": 5,
+        "batch_size": "",
+        "gradient_accumulation_steps": "",
+        "optimizer": "",
+        "scheduler": "",
+        "weight_decay": "",
+        "mixed_precision": "",
+        "quantization_method": "",
+        "lora_r": "",
+        "lora_alpha": "",
+        "lora_dropout": "",
+        "target_modules": [],
+        "dpo_beta": "",
+        "training_hardware": "ml.g5.2xlarge",
+        "library": [
+            "sagemaker",
+            "datasets"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/Qwen2-VL-7B-Instruct-bnb-4bit",
+        "training_technique": "sft",
+        "training_datasets": {
+            "adishourya/MEDPIX-ShortQA": null
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0002,
+        "epochs": 2,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 8,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "GPU",
+        "library": [
+            "torch",
+            "datasets",
+            "unsloth",
+            "trl",
+            "bert_score"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "meta-llama/Llama-2-7b-hf",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {},
+        "dataset_structure": "triplet",
+        "instruct": 1,
+        "task": "CAUSAL_LM",
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 0.0003,
+        "epochs": 3,
+        "batch_size": 128,
+        "gradient_accumulation_steps": 32,
+        "optimizer": "adamw_torch",
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": "fp16",
+        "quantization_method": "int8",
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "v_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "",
+        "library": [
+            "huggingface_hub",
+            "transformers",
+            "peft"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "unsloth/llama-3-8b-Instruct-bnb-4bit",
+        "training_technique": [
+            "sft"
+        ],
+        "training_datasets": {
+            "med_dataframe": 4,
+            "gen_QA_dataframe": 2
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 1,
+        "task": [
+            "Question Answering"
+        ],
+        "evaluation": {},
+        "quantization": 1,
+        "peft": 1,
+        "lr": 1e-05,
+        "epochs": 10,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "optimizer": "adamw_8bit",
+        "scheduler": "linear",
+        "weight_decay": 0.01,
+        "mixed_precision": "fp16",
+        "quantization_method": "int4",
+        "lora_r": 16,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+        ],
+        "dpo_beta": null,
+        "training_hardware": "Tesla T4, V100, Ampere+",
+        "library": [
+            "unsloth",
+            "trl",
+            "peft",
+            "accelerate",
+            "bitsandbytes",
+            "triton"
+        ],
+        "domain": "medical"
+    },
+    {
+        "base_model": "vit_b",
+        "training_technique": [],
+        "training_datasets": {
+            "train": null,
+            "valid": null
+        },
+        "dataset_structure": "None of the above",
+        "instruct": 0,
+        "task": [],
+        "evaluation": {},
+        "quantization": 0,
+        "peft": 0,
+        "lr": null,
+        "epochs": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "optimizer": null,
+        "scheduler": "",
+        "weight_decay": null,
+        "mixed_precision": null,
+        "quantization_method": null,
+        "lora_r": null,
+        "lora_alpha": null,
+        "lora_dropout": null,
+        "target_modules": [],
+        "dpo_beta": null,
+        "training_hardware": "CUDA",
+        "library": [],
+        "domain": "medical"
+    }
+]
