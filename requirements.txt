@@ -23,7 +23,7 @@ cmaes
 evaluate
 rouge_score
 bs4
-vllm==0.11.2
+vllm==0.20.0
 ray
 tqdm 
 accelerate
